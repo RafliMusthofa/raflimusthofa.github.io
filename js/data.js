@@ -11,7 +11,7 @@ const CONFIG = {
   education: [['S1 Teknik Informatika', 'Universitas Muhammadiyah Jember', '2024 - Sekarang']],
   skills: ['Laravel', 'React', 'Node.js', 'PHP', 'Flutter', 'Java', 'Kotlin', 'TypeScript', 'Python', 'MySQL', 'REST API', 'UI/UX'],
   tools: ['Figma', 'VS Code', 'Android Studio', 'Git', 'GitHub', 'Termux', 'Linux'],
-  focus: [['Website & Web App', 'Laravel, PHP, Node.js, React', '12 proyek'],
+  focus: [['Website & Web App', 'Laravel, PHP, Node.js, React', '13 proyek'],
           ['Aplikasi Android', 'Java native, WebView, Flutter', '7 aplikasi'],
           ['Desain UI/UX', 'Dari wireframe sampai prototipe', 'Figma']],
   software: ['PHP', 'JS', 'TS', 'PY', 'JV', 'KT', 'SQL', 'GIT', 'FIG'],
@@ -19,10 +19,11 @@ const CONFIG = {
 
 // kartu yang bergeser ke samping: gambar, keterangan kecil, judul, lebar
 const HIGHLIGHTS = [
-  { mosaic: 1, meta: '2026 · Web & Android', title: '19 proyek yang sudah dibuat' },
+  { mosaic: 1, meta: '2026 · Web & Android', title: '20 proyek yang sudah dibuat' },
   { img: 'w-howhy', meta: 'AI Platform', title: 'HoWhy AI Assistant' },
   { img: 'w-sispena', meta: 'LSP BPPP Banyuwangi', title: 'SISPENA Sertifikasi Profesi' },
   { img: 'w-kedaighani', meta: 'Point of Sale · v3.3.0', title: 'Kasir Kedai Ghani' },
+  { img: 'w-unitip', meta: 'Proyek Tim · Laravel', title: 'UniTip Penitipan Mahasiswa' },
   { img: 'w-eastjava', meta: 'UAS Pemrograman Web Lanjut', title: 'Explore EastJava' },
   { img: 'w-soramask', meta: 'Toko Online', title: 'SoRa Mask by Pama' },
   { img: 'w-javaheritage', meta: 'Tour & Travel', title: 'Java Heritage Path' },
@@ -65,6 +66,7 @@ const WEBS = [
   { img: 'w-howhy', a: 'HoWhy', b: 'AI', url: 'howhyai.me', desc: 'Platform AI multi-model dalam satu akun: chat, merangkum dokumen, bantuan coding, sampai ngobrol lewat suara.', tags: ['AI', 'Node.js', 'MySQL'], link: 'https://howhyai.me' },
   { img: 'w-sispena', a: 'SIS', b: 'PENA', url: 'bpppbanyuwangi.com/sispena', desc: 'Sistem informasi sertifikasi profesi kelautan dan perikanan: lacak status dengan NIK, cek sertifikat, dan daftar online.', tags: ['Web App', 'Database', 'Dark Mode'], link: 'https://bpppbanyuwangi.com/sispena/' },
   { img: 'w-kedaighani', a: 'Kedai', b: 'Ghani', url: 'kedaighani.web.id', desc: 'Kasir untuk warung makan: tekan menu, terima uang, cetak nota. Stok dan laporan tercatat otomatis.', tags: ['POS', 'PWA', 'Inventory'], link: 'https://kedaighani.web.id' },
+  { img: 'w-unitip', a: 'Uni', b: 'Tip', url: 'unitip.ct.ws', desc: 'Penitipan barang untuk mahasiswa yang mudik, KKN, atau pindah kos, dengan biaya otomatis dan pengambilan lewat kode QR. Dikerjakan bertiga, saya memegang bagian tampilan.', tags: ['Laravel 13', 'MySQL', 'Tailwind', 'QR Code'], link: 'https://unitip.ct.ws' },
   { img: 'w-eastjava', a: 'Explore', b: 'EastJava', url: 'explore-eastjava', desc: 'Website paket wisata alam Jawa Timur dengan 47 destinasi, peta satelit, pemesanan online, dan dashboard admin.', tags: ['Laravel 12', 'MySQL', 'Tailwind'], link: SITE + 'demo/eastjava/', repo: 'explore-eastjava' },
   { img: 'w-soramask', a: 'SoRa', b: 'Mask', url: 'soramask', desc: 'Toko online masker beras dan kopi dengan kuis jenis kulit, voucher, dan pelacakan pesanan.', tags: ['Laravel 12', 'Chart.js', 'Blade'], link: SITE + 'demo/sora/', repo: 'soramask' },
   { img: 'w-simsurat', a: 'SIM', b: 'Surat', url: 'sim-surat', desc: 'Arsip surat masuk dan keluar dengan peran petugas dan pembaca, lampiran, pencarian, serta filter.', tags: ['Laravel 12', 'SQLite', 'Vite'], link: SITE + 'demo/simsurat/', repo: 'Projek_laravel' },
@@ -80,8 +82,8 @@ const WEBS_MORE = [
 
 // sel ke-5 = bintang, sel ke-9 = foto yang membesar
 const FACTS = [
-  ['19', 'PROYEK', 'WEB & ANDROID', 'Semuanya bisa dibuka di halaman ini'],
-  ['12', 'WEBSITE', 'DARI KASIR SAMPAI KLINIK', ''],
+  ['20', 'PROYEK', 'WEB & ANDROID', 'Semuanya bisa dibuka di halaman ini'],
+  ['13', 'WEBSITE', 'DARI KASIR SAMPAI KLINIK', ''],
   ['7', 'APLIKASI', 'JAVA, FLUTTER & PWA', ''],
   ['133', 'HERO DIANALISIS', 'DRAFTPICK', 'Enam tingkat rank'],
   ['*'],
@@ -102,7 +104,7 @@ const SERVICES = [
     list: [['Java Heritage Path', 'agen tour & travel'], ['Trooper', 'wisata jeep Banyuwangi'], ['JekPin', 'layanan jasa serba bisa'], ['PP Hidayatul Mubtadi-in', 'pondok pesantren di Jember']],
     grid: ['w-javaheritage', 'w-trooper', 'w-pesantren', 'w-jekpin', 'w-javaheritage-2', 'w-trooper-2', 'w-pesantren-2', 'w-eastjava-2', 'w-jekpin-2'], pics: [['w-javaheritage-3', 'Java Heritage Path'], ['w-pesantren-3', 'PP Hidayatul Mubtadi-in'], ['w-trooper-3', 'Trooper Banyuwangi']] },
 ];
-const GALLERY = ['w-howhy', 'w-eastjava-3', 'w-trooper', 'w-soramask', 'w-javaheritage-4', 'w-sispena', 'w-pesantren', 'w-jekpin', 'w-kedaighani', 'w-eastjava', 'w-griya', 'w-trooper-4', 'w-soramask-3', 'w-inventaris', 'w-javaheritage', 'w-pesantren-4', 'w-simsurat', 'w-howhy-4', 'w-eastjava-4', 'w-soramask-4'];
+const GALLERY = ['w-howhy', 'w-eastjava-3', 'w-trooper', 'w-soramask', 'w-unitip', 'w-javaheritage-4', 'w-sispena', 'w-pesantren', 'w-jekpin', 'w-kedaighani', 'w-eastjava', 'w-griya', 'w-trooper-4', 'w-soramask-3', 'w-inventaris', 'w-javaheritage', 'w-pesantren-4', 'w-simsurat', 'w-howhy-4', 'w-unitip-4', 'w-eastjava-4', 'w-soramask-4'];
 
 // ====== CHAT DI HALAMAN AWAL ====== 'me' = pengunjung (kanan), 'r' = Rafli (kiri). img = nama gambar di folder img
 const CHAT = [

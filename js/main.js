@@ -14,7 +14,7 @@ $('.nav-logo').textContent = C.initials;
 const cv = $('.nav-cv'); cv.textContent = C.cv ? 'CV ↓' : 'GitHub ↗'; cv.href = C.cv || `https://github.com/${C.github}`;
 $('.role.l span').textContent = C.roleLeft; $('.role.r span').textContent = C.roleRight; $('.by h1').textContent = $('.card-name').textContent = C.name;
 $$('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', ICON[e.dataset.i]));
-const order = [...GALLERY, 'w-howhy-2', 'w-sispena-2', 'w-jekpin-2', 'w-javaheritage-2', 'w-pesantren-2', 'w-griya-2', 'w-trooper-2', 'w-soramask-2', 'w-inventaris-2', 'w-simsurat-2', 'w-jekpin-3', 'w-eastjava-2', 'w-howhy-3'];
+const order = [...GALLERY, 'w-howhy-2', 'w-sispena-2', 'w-jekpin-2', 'w-javaheritage-2', 'w-pesantren-2', 'w-griya-2', 'w-trooper-2', 'w-soramask-2', 'w-inventaris-2', 'w-simsurat-2', 'w-jekpin-3', 'w-eastjava-2', 'w-howhy-3', 'w-unitip-2', 'w-unitip-3'];
 $('#collage').innerHTML = `<img class="main" ${set('w-javaheritage')} sizes="(max-width:820px) 100vw, 50vw" src="${im('w-javaheritage')}" alt="">` + order.filter(x => x !== 'w-javaheritage').slice(0, 32).map(n => `<img src="${im(n + '-s')}" alt="" decoding="async">`).join('');
 
 function letters(paths, vb, cls, bar) {
@@ -149,7 +149,7 @@ const trW = traveller(websBox, stk, '.win', n => [...stk.children].forEach((c, i
 
 /* ---------- galeri melengkung ---------- */
 const ring = $('#ring'), N = GALLERY.length; ring.innerHTML = GALLERY.map(n => `<figure>${img(n, '', '', '(max-width:820px) 80vw, 31vw')}</figure>`).join('');
-let gK = -1; const GI = n => { const id = n.replace(/-\d$/, ''), w = WEBS.find(x => x.img === id); if (w) return [w.a + (/^(SIS|Si)$/.test(w.a) ? '' : ' ') + w.b, w.tags.join(' · '), w.link]; const q = { 'w-trooper': 'Trooper', 'w-jekpin': 'JekPin', 'w-inventaris': 'Inventaris', 'w-pesantren': 'PP Hid' }[id]; return WEBS_MORE.find(x => x[0].startsWith(q)); };
+let gK = -1; const GI = n => { const id = n.replace(/-\d$/, ''), w = WEBS.find(x => x.img === id); if (w) return [w.a + (/^(SIS|Si|Uni)$/.test(w.a) ? '' : ' ') + w.b, w.tags.join(' · '), w.link]; const q = { 'w-trooper': 'Trooper', 'w-jekpin': 'JekPin', 'w-inventaris': 'Inventaris', 'w-pesantren': 'PP Hid' }[id]; return WEBS_MORE.find(x => x[0].startsWith(q)); };
 const figs = $$('figure', ring); let gOff = 0, gCur = 0, gScroll = 0, gW = 0, gR = 0, gLast = NaN; const TH = 17;
 const ringMeasure = () => { gW = small.matches ? Math.min(innerWidth * .8, 440) : Math.min(innerWidth * .31, 560, innerHeight * .72); gR = gW / 2 / Math.tan(TH / 2 * Math.PI / 180); ring.style.setProperty('--w', gW + 'px'); gLast = NaN; };
 // pegas teredam: kartu menempel di jari, ikut kecepatan usapan saat dilepas, lalu berhenti pas di tengah
