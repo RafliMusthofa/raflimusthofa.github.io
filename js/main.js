@@ -1,0 +1,238 @@
+(() => {
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const C = CONFIG, im = n => `img/${n}.webp`;
+// layar website punya 3 ukuran (480, 1080, 1920) supaya tajam di layar HP tanpa boros kuota
+const HALF = '(max-width:820px) 45vw, 34vw', BIG = '(max-width:820px) 92vw, 64vw', set = n => n[0] === 'w' ? `srcset="img/${n}-s.webp 480w, img/${n}-m.webp 1080w, img/${n}.webp 1920w"` : '';
+const img = (n, c = '', a = '', z = HALF) => `<img ${c && `class="${c}"`} ${set(n)} sizes="${z}" src="${im(n)}" alt="${a}" loading="lazy" decoding="async">`;
+const ext = 'target="_blank" rel="noopener"', gh = r => `https://github.com/${C.github}/${r}`;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, small = matchMedia('(max-width:820px)');
+const chips = (a, o = '') => `<div class="chips ${o}">${a.map(x => `<span>${x}</span>`).join('')}</div>`;
+
+/* ---------- isi halaman ---------- */
+$('.nav-logo').textContent = C.initials;
+const cv = $('.nav-cv'); cv.textContent = C.cv ? 'CV ↓' : 'GitHub ↗'; cv.href = C.cv || `https://github.com/${C.github}`;
+$('.role.l span').textContent = C.roleLeft; $('.role.r span').textContent = C.roleRight; $('.by h1').textContent = $('.card-name').textContent = C.name;
+$$('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', ICON[e.dataset.i]));
+const order = [...GALLERY, 'w-howhy-2', 'w-sispena-2', 'w-jekpin-2', 'w-javaheritage-2', 'w-pesantren-2', 'w-griya-2', 'w-trooper-2', 'w-soramask-2', 'w-inventaris-2', 'w-simsurat-2', 'w-jekpin-3', 'w-eastjava-2', 'w-howhy-3'];
+$('#collage').innerHTML = `<img class="main" ${set('w-javaheritage')} sizes="(max-width:820px) 100vw, 50vw" src="${im('w-javaheritage')}" alt="">` + order.filter(x => x !== 'w-javaheritage').slice(0, 32).map(n => `<img src="${im(n + '-s')}" alt="" decoding="async">`).join('');
+
+function letters(paths, vb, cls, bar) {
+  const all = [...paths]; if (bar) all[3] += bar;
+  const ex = p => [...Array(5)].map((_, i) => `<path class="ex" d="${p}" transform="translate(${(i + 1) * 1.7} ${(i + 1) * 2.4})"/>`).join('');
+  return `<svg class="${cls}" viewBox="${vb}" preserveAspectRatio="${cls === 'mob' ? 'none' : 'xMidYMid'}">${all.map((p, i) => `<g class="lt" style="--i:${i}">${ex(p)}<path class="fc" d="${p}"/></g>`).join('')}</svg>`;
+}
+$('#word').innerHTML = letters(LETTERS.desk, '20 20 1570 472', 'desk', 'M440 30H1130V114.5H440Z') + letters(LETTERS.mob, '10 10 950 1040', 'mob', 'M590 20H946V110H590Z');
+$('#ty').innerHTML = letters(LETTERS.ty, '10 10 860 356', '');
+
+$('#hzTrack').insertAdjacentHTML('beforeend', HIGHLIGHTS.map(h => {
+  if (h.mosaic) return `<article class="hz-card mz"><div class="im">${[...Array(5)].map((_, c) => `<div>${[0, 1, 2].map(r => img(order[c * 3 + r])).join('')}</div>`).join('')}</div><small>${h.meta}</small><h3>${h.title}</h3></article>`;
+  const w = { ...WEBS.find(x => x.img === h.img), ...h };
+  return `<article class="hz-card"><div class="fr"><div class="bar"><i></i><i></i><i></i><span>${w.url}</span></div><div class="im">${img(w.img, '', w.title, BIG)}</div></div><small>${w.meta}</small><h3>${w.title}</h3><p>${w.desc}</p><div class="tg">${w.tags.map(t => `<span>${t}</span>`).join('')}</div><a class="go" href="${w.link}" target="_blank" rel="noopener">Buka website ↗</a></article>`;
+}).join(''));
+
+$$('.band').forEach(b => { const s = `<span>${b.dataset.band}</span>`.repeat(12); b.innerHTML = `<div class="checker"></div><div class="mq" aria-hidden="true"><div>${s}${s}</div></div>`; });
+
+const item = ([a, b, c]) => `<div class="item"><b>${a}</b>${b}<br><em>${c}</em></div>`;
+$('#aboutBody').innerHTML = `<div><h2 class="split">Meet the <mark>Developer</mark></h2>${C.bio.map(p => `<p class="bio rv">${p}</p>`).join('')}</div>
+<div class="rule"><i class="clover"></i></div>
+<div class="h rv"><h3>EDUCATION ${ICON.cap}</h3>${C.education.map(item).join('')}</div>
+<div class="h rv"><h3>SKILLS ${ICON.chipS}</h3>${chips(C.skills)}<h4>TOOLS</h4>${chips(C.tools, 'o')}</div>
+<div class="hob rv"><h3>HOBBY</h3><div>${HOBBY.map(h => `<article><img class="shot" src="img/g-${h.art}.webp" alt="Tampilan permainan ${h.name}" loading="lazy"><div><img src="img/i-${h.art}.webp" alt="" loading="lazy"><p><b>${h.name}</b><small>${h.kind}</small></p></div><p>${h.text}</p><em>Gambar © ${h.dev}</em></article>`).join('')}</div></div>
+<div class="rule"></div>
+<div class="t rv"><h3>FOCUS</h3>${C.focus.map(item).join('')}</div>
+<div class="t rv"><h3>STACK</h3><div class="soft">${C.software.map(s => `<span>${s}</span>`).join('')}</div></div>
+<div class="t rv"><div class="conn"><i class="clover"></i><h3>LET'S CONNECT!</h3><a class="dia" href="mailto:${C.email}">${C.email}</a><a class="dia" ${ext} href="https://instagram.com/${C.ig}">${C.ig}</a><a class="dia" ${ext} href="https://github.com/${C.github}">${C.github}</a></div></div>`;
+
+const FD = [['Mobile Apps', 'Java · Flutter · PWA', 'phone3d', ['a-finora', 'a-draftpick', 'a-patungan']], ['Web Development', 'Live Websites', 'code3d', ['w-howhy', 'w-soramask', 'w-eastjava']], ['Facts & Cases', 'Angka & Studi Kasus', 'cup', ['w-howhy-2', 'w-eastjava-3', 'w-griya']], ['What I Do', 'Web · Wisata · Usaha', 'bag', ['w-simsurat', 'w-trooper', 'w-javaheritage']]];
+$('#folders').innerHTML = FD.map((f, i) => `<a class="fd rv" style="--d:${i * .1}s" href="#s${i + 1}"><div class="bx">${f[3].map(n => img(n, n[0] === 'w' ? 'pp w' : 'pp')).join('')}<div class="fr">0${i + 1}</div><span class="ob">${ICON[f[2]]}</span></div><h3>${f[0]}</h3><p>${f[1]}</p></a>`).join('');
+$$('.folder').forEach(s => s.insertAdjacentHTML('afterbegin', `<div class="tabs">${[1, 2, 3, 4].map(n => `<a href="#s${n}" class="${n == s.dataset.n ? 'me' : ''}" aria-label="${FD[n - 1][0]}">0${n}</a>`).join('')}</div>`));
+
+const screen = a => a.screen ? `<div class="fs" style="background:${a.bar}">${img(a.screen, 'full', 'Tampilan aplikasi ' + a.name)}</div>` : a.splash ? `<div class="splash"><img src="img/${a.splash[0]}" alt=""><b>${a.splash[1]}</b><small>${a.splash[2]}</small></div>` : `<div class="isl"><i>Pesan baru · Halo!</i><b>09.41</b>Dynamic Island</div>`;
+const STK = ['laptop', 'rocket', 'chipS', 'trophy', 'cap'];
+$('#apps').innerHTML = APPS.map((a, i) => `<article class="app"><div class="txt"><span class="chip rv">${a.chip}</span><h3 class="rv">${appIcon(a.icon)}${a.name}</h3>
+<div class="rv"><div class="lbl">About the project:</div>${a.about.map(p => `<p>${p}</p>`).join('')}<div class="lbl">${a.label}</div><p>${a.text}</p>${chips(a.tags)}</div>
+${a.apk ? `<a class="apk rv" href="${a.apk}">${ICON.phone3d}<span><small>DOWNLOAD APK · ANDROID</small><b>${a.apkInfo} ↓</b></span></a>` : ''}
+<div class="acts rv"><a class="btn" ${ext} href="${a.site || (a.link ? SITE + a.link : gh(a.repo))}">${a.link || a.site ? 'Explore project' : 'Lihat di GitHub'}${ICON.arrow}</a>${a.link || a.site ? `<a class="lnk" ${ext} href="${gh(a.repo)}">Lihat kode ↗</a>` : ''}</div></div>
+<div class="stage"><span class="spk">${ICON.spike}</span><span class="stick">${ICON[STK[i % 5]]}</span><div class="slot"><div class="phone own"><div class="bd">${screen(a)}</div></div></div>${a.shots ? `<a class="shots rv" ${ext} href="${SITE + a.link}" aria-label="Coba demo ${a.name}">${[1, 2, 3].map(k => `<span>${img(a.shots + '-' + k)}</span>`).join('')}<b>Coba demo</b>${ICON.cursor}</a>` : ''}</div></article>`).join('');
+$('#apps').insertAdjacentHTML('afterbegin', `<svg class="path"><path/></svg><div class="glow"></div>`);
+$('#apps').insertAdjacentHTML('beforeend', `<div class="trav ph"><div class="phone"><div class="bd">${APPS.map(a => `<div class="sc">${screen(a)}</div>`).join('')}</div></div></div>`);
+
+$('#webs').innerHTML = WEBS.map(w => `<article class="web"><div class="win"><div class="bar"><i></i><i></i><i></i><span>${w.url}</span></div><div class="v">${img(w.img, '', 'Tampilan ' + w.a + ' ' + w.b, BIG)}</div>${'<u></u>'.repeat(8)}</div>
+<div class="txt"><h3>${w.a} <mark>${w.b}</mark></h3><p>${w.desc}</p><div class="lbl">Built with</div>${chips(w.tags)}<div class="acts"><a class="btn" ${ext} href="${w.link}">Explore project${ICON.arrow}</a>${w.repo ? `<a class="lnk" ${ext} href="${gh(w.repo)}">Lihat kode ↗</a>` : ''}</div></div></article>`).join('') + `<svg class="path"><path/></svg><div class="trav st"></div>`;
+$('#more>div').innerHTML = WEBS_MORE.map(m => `<a class="dia" ${ext} href="${m[2]}"><b>${m[0]}</b><small>${m[1]}</small></a>`).join('');
+
+$('#grid9').innerHTML = FACTS.map((f, i) => `<div class="cell ${[0, 1, 3, 4].includes(i) ? 'd' : ''}">${f[0] === '*' ? `<div class="burst">${ICON.burst}<em>Fakta</em></div>` : `<b>${f[0]}</b><strong>${f[1]}</strong><span>${f[2]}</span>${f[3] ? `<small>${f[3]}</small>` : ''}`}</div>`).join('') + `<div class="cell ph"><picture><source media="(max-width:820px)" srcset="img/m-eastjava.webp"><img src="${im('w-eastjava')}" alt="Tampilan Explore EastJava"></picture><p><em>LARAVEL · NODE.JS</em>STUDI KASUS ↓</p></div>`;
+$('#cases').innerHTML = CASES.map(c => `<article class="case"><div class="cv">${img(c.img, '', 'Tampilan ' + c.name, '92vw')}<h3 class="rv">${c.name}</h3><p class="q rv">${c.quote}</p><div class="lbl">About the project:</div><p class="rv">${c.text}</p></div><p class="ft">${c.foot}</p><div class="trio">${c.pics.map(p => img(p, 'rv')).join('')}</div></article>`).join('');
+$('#services').innerHTML = SERVICES.map(s => `<article class="srv"><div class="top"><div><h3 class="rv">${s.title} <span>${ICON[s.icon]}</span></h3>${chips([s.chip])}<div class="rv"><div class="lbl">About:</div><p>${s.about}</p><div class="lbl">Highlights</div><ul>${s.list.map(l => `<li>• <b>${l[0]}</b> — ${l[1]}</li>`).join('')}</ul></div></div><div class="g">${s.grid.map((g, i) => `<div class="rv" style="--d:${i * .06}s">${img(g)}</div>`).join('')}</div></div><div class="tri">${s.pics.map(p => `<figure class="rv">${img(p[0], '', p[1])}<figcaption>${p[1]}</figcaption></figure>`).join('')}</div></article>`).join('');
+
+$('.ig').href = `https://instagram.com/${C.ig}`; $('.connect').href = $('#chat').href = `mailto:${C.email}`;
+
+/* ---------- chat ala WhatsApp ---------- */
+const jam = () => new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
+const bub = ([who, text, pic]) => `<div class="bb ${who}${pic ? ' pic' : ''}">${pic ? `<img src="img/${pic}.webp" alt="">` : ''}<span>${text}</span><time>${jam()}${who === 'me' ? WAI.tick : ''}</time></div>`;
+const waHTML = (body, tulis) => `<div class="wh">${WAI.bk}<i><img src="img/foto.webp" alt=""></i><div><b>${C.name}</b><small>online</small></div>${WAI.tel}${WAI.dot}</div><div class="wb"><div class="wl"><em>Hari ini</em>${body}</div></div><div class="wf"><span>${WAI.smile}<u>${tulis}</u>${WAI.clip}</span><i>${WAI.mic}</i></div>`;
+$('#chat').innerHTML = `<div class="wa">${waHTML([['r', 'Makasih sudah mampir! 🙌'], ['r', 'Punya ide website atau aplikasi?'], ['me', 'Ada, boleh ngobrol?'], ['r', 'Boleh, kirim email saja ya.'], ['r', 'Atau kalau mau mabar juga boleh 😄']].map(bub).join(''), 'Tulis email')}</div>`;
+(() => {
+  const wa = $('#wa'), heroE = $('.hero'); wa.innerHTML = waHTML('', 'Ketik pesan');
+  const list = $('.wl', wa), st = $('.wh small', wa), wait = ms => new Promise(r => setTimeout(r, ms));
+  if (calm) { list.insertAdjacentHTML('beforeend', CHAT.map(bub).join('')); return; }
+  // jeda saat chat tidak terlihat, supaya baterai hemat
+  const rest = async ms => { await wait(ms); while (document.hidden || heroE.classList.contains('off')) await wait(400); };
+  // pesan lama bergeser naik dengan halus saat pesan baru masuk
+  const put = (html, drop) => {
+    while (list.children.length > 12) list.firstElementChild.remove();
+    const before = list.offsetHeight; drop?.remove(); list.insertAdjacentHTML('beforeend', html);
+    const e = list.lastElementChild, dy = list.offsetHeight - before, o = { duration: 380, easing: 'cubic-bezier(.2,.9,.25,1)' };
+    list.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], o);
+    e.animate([{ opacity: 0, scale: .8 }, { opacity: 1, scale: 1 }], o); return e;
+  };
+  (async () => {
+    list.insertAdjacentHTML('beforeend', CHAT.slice(0, 2).map(bub).join('')); await rest(1500);
+    for (let from = 2; ; from = 0) {
+      for (const c of CHAT.slice(from)) {
+        if (c[0] === 'me') { await rest(1100); put(bub(c)); await rest(500); continue; }
+        st.textContent = 'mengetik...'; st.className = 'ty-on';
+        const dots = put('<div class="bb r dots"><s></s><s></s><s></s></div>'); await rest(700 + c[1].length * 14);
+        st.textContent = 'online'; st.className = ''; put(bub(c), dots); await rest(650 + c[1].length * 16);
+      }
+      await rest(6000); await list.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished;
+      list.innerHTML = '<em>Hari ini</em>'; list.getAnimations().forEach(a => a.cancel()); await rest(500);
+    }
+  })();
+})();
+$('#fContact').insertAdjacentHTML('beforeend', `<a href="mailto:${C.email}">Email</a><a ${ext} href="https://instagram.com/${C.ig}">Instagram ↗</a><a ${ext} href="https://github.com/${C.github}">GitHub ↗</a>`);
+$('#fCity').textContent = C.city; $('#fCopy').textContent = `© 2026 ${C.name}`;
+const tick = () => $('#clock').textContent = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }) + ' WIB'; tick(); setInterval(tick, 15000);
+
+/* ---------- judul per huruf ---------- */
+$$('.big,.split,.f-head h2').forEach(h => { let i = 0; h.classList.add('rvh');
+  const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createElement('span'); f.innerHTML = c.data.split(/(\s+)/).map(w => w.trim() ? `<span class="nw">${[...w].map(x => `<span class="ch" style="--i:${i++}">${x}</span>`).join('')}</span>` : w && ' ').join(''); c.replaceWith(...f.childNodes); } else if (c.nodeType === 1 && !c.matches('.curl,br')) walk(c); });
+  h.setAttribute('aria-label', h.innerText.replace(/\s+/g, ' ').trim()); walk(h); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -9% 0px' });
+$$('.rv,.rvh').forEach(e => io.observe(e));
+const ao = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('act', e.isIntersecting)), { rootMargin: '-34% 0px -34% 0px' });
+$$('.web').forEach(e => ao.observe(e));
+
+/* ---------- gulir halus, menu, tautan ---------- */
+const lenis = !calm && matchMedia('(pointer:fine)').matches && window.Lenis ? new Lenis({ lerp: .085 }) : null;
+const menu = $('#menu'), fab = $('#fab');
+$('nav', menu).innerHTML = [['Home', 'home'], ['About', 'about'], ['Mobile Apps', 's1'], ['Web Development', 's2'], ['Facts & Cases', 's3'], ['What I Do', 's4'], ['Gallery', 'gallery'], ['Contact', 'contact']].map(([a, b]) => `<a href="#${b}">${a}</a>`).join('');
+$('p', menu).textContent = C.email;
+const setMenu = o => { menu.classList.toggle('on', o); menu.inert = !o; fab.setAttribute('aria-expanded', o); fab.setAttribute('aria-label', o ? 'Tutup menu' : 'Buka menu'); o ? lenis?.stop() : lenis?.start(); document.documentElement.style.overflow = o ? 'hidden' : ''; };
+fab.onclick = () => setMenu(!menu.classList.contains('on')); addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+// posisi asli (elemen sticky dihitung dari alur dokumennya)
+function flowTop(el) { const st = $('#stack'); if (el.parentElement === st) { let y = st.getBoundingClientRect().top + scrollY; for (const c of st.children) { if (c === el) break; y += c.offsetHeight + parseFloat(getComputedStyle(c.nextElementSibling).marginTop); } return y; } return el.getBoundingClientRect().top + scrollY; }
+const go = (id, now) => { const el = document.getElementById(id); if (!el) return; const y = id === 'home' ? 0 : flowTop(el) - (el.matches('.folder') ? 52 : 0); if (lenis) lenis.scrollTo(y, { immediate: now, duration: 1.4 }); else scrollTo({ top: y, behavior: now || calm ? 'instant' : 'smooth' }); };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); setMenu(false); const id = a.getAttribute('href').slice(1); history.replaceState(null, '', '#' + id); go(id); });
+
+/* ---------- benda yang berpindah antar proyek ---------- */
+function traveller(box, el, slotSel, onSwap, spin, ay = .5) {
+  let last = NaN;
+  let pts = [], cur = -1; const slots = $$(slotSel, box), path = $('.path path', box);
+  const measure = () => { last = NaN; const b = box.getBoundingClientRect(), k = b.width / box.offsetWidth || 1; pts = slots.map(s => { const r = s.getBoundingClientRect(); return { x: (r.left + r.width / 2 - b.left) / k, y: (r.top + r.height * ay - b.top) / k, r: parseFloat(getComputedStyle(s).rotate) || 0 }; });
+    path.setAttribute('d', pts.map((p, i) => { if (!i) return `M${p.x} ${p.y}`; const q = pts[i - 1], m = (p.y + q.y) / 2; return `C${q.x} ${m} ${p.x} ${m} ${p.x} ${p.y}`; }).join('')); };
+  const frame = (top, h) => { if (small.matches || !pts.length || top === last || top + h < -200 || top > H + 200) return; last = top;
+    const v = H * .52 - top; let i = 0; while (i < pts.length - 2 && v > pts[i + 1].y) i++;
+    const p = pts[i], q = pts[i + 1], t = smooth(clamp(((v - p.y) / (q.y - p.y) - .22) / .56)), n = t < .5 ? i : i + 1;
+    if (n !== cur) { cur = n; onSwap(n); }
+    const m = (p.y + q.y) / 2, u = 1 - t, y = u * u * u * p.y + 3 * u * u * t * m + 3 * u * t * t * m + t * t * t * q.y, x = u * u * u * p.x + 3 * u * u * t * p.x + 3 * u * t * t * q.x + t * t * t * q.x;
+    spin(el, x, y, t, lerp(p.r, q.r, t)); };
+  return { measure, frame };
+}
+const appsBox = $('#apps'), ph = $('.trav.ph'), phb = $('.bd', ph), scs = $$('.sc', ph), glow = $('.glow');
+const trA = traveller(appsBox, ph, '.slot', n => { scs.forEach((s, i) => s.classList.toggle('on', i === n)); glow.style.color = APPS[n].color; }, (el, x, y, t, r) => {
+  el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg)`; phb.style.transform = `rotateY(${t < .5 ? t * 180 : (t - 1) * 180}deg) scale(${1 - .16 * Math.sin(Math.PI * t)})`; glow.style.transform = `translate(${x}px,${y}px)`; });
+const websBox = $('#webs'), stk = $('.trav.st'), WS = ['chipS', 'trophy', 'laptop', 'cap', 'rocket'];
+stk.innerHTML = WS.map(s => ICON[s]).join('');
+const trW = traveller(websBox, stk, '.win', n => [...stk.children].forEach((c, i) => c.style.display = i === n % 5 ? '' : 'none'), (el, x, y, t) => el.style.transform = `translate(${x}px,${y}px) rotate(${t * 360 - 8}deg)`, .97);
+
+/* ---------- galeri melengkung ---------- */
+const ring = $('#ring'), N = GALLERY.length; ring.innerHTML = GALLERY.map(n => `<figure>${img(n, '', '', '(max-width:820px) 80vw, 31vw')}</figure>`).join('');
+let gK = -1; const GI = n => { const id = n.replace(/-\d$/, ''), w = WEBS.find(x => x.img === id); if (w) return [w.a + (/^(SIS|Si)$/.test(w.a) ? '' : ' ') + w.b, w.tags.join(' · '), w.link]; const q = { 'w-trooper': 'Trooper', 'w-jekpin': 'JekPin', 'w-inventaris': 'Inventaris', 'w-pesantren': 'PP Hid' }[id]; return WEBS_MORE.find(x => x[0].startsWith(q)); };
+const figs = $$('figure', ring); let gOff = 0, gCur = 0, gScroll = 0, gW = 0, gR = 0, gLast = NaN; const TH = 17;
+const ringMeasure = () => { gW = small.matches ? Math.min(innerWidth * .8, 440) : Math.min(innerWidth * .31, 560, innerHeight * .72); gR = gW / 2 / Math.tan(TH / 2 * Math.PI / 180); ring.style.setProperty('--w', gW + 'px'); gLast = NaN; };
+// pegas teredam: kartu menempel di jari, ikut kecepatan usapan saat dilepas, lalu berhenti pas di tengah
+let gVel = 0, gStill = 1e3, gPrevS = NaN;
+function ringDraw(dt) {
+  gStill = Math.abs(gScroll - gPrevS) > 1e-4 ? 0 : gStill + dt; gPrevS = gScroll;
+  const raw = gScroll + gOff, target = drag || gStill < 110 ? raw : Math.round(raw), w = drag ? 48 : gStill < 110 ? 16 : 9, s = dt / 1000, x = gCur - target, j = (gVel + w * x) * s, e = Math.exp(-w * s);
+  gVel = (gVel - w * j) * e; gCur = target + (x + j) * e; if (calm || (Math.abs(target - gCur) < .0008 && Math.abs(gVel) < .01)) { gCur = target; gVel = 0; }
+  if (gCur === gLast) return; gLast = gCur; const c = Math.round(gCur);
+  figs.forEach((f, i) => { let d = ((i - gCur) % N + N * 1.5) % N - N / 2; const on = Math.abs(d) < 4.7; f.style.visibility = on ? '' : 'hidden'; if (on) f.style.transform = `translateZ(${-gR}px) rotateY(${d * TH}deg) translateZ(${gR}px)`; f.style.zIndex = 20 - Math.round(Math.abs(d)); f.classList.toggle('c', i === ((c % N) + N) % N); });
+  const k = ((c % N) + N) % N; $('#galCount').textContent = `${String(k + 1).padStart(2, '0')} / ${N}`; $('#galBar').style.transform = `scaleX(${(k + 1) / N})`; if (k !== gK) { gK = k; const g = GI(GALLERY[k]); $('#galT').textContent = g[0]; $('#galD').textContent = g[1]; $('#galL').href = g[2]; } }
+$('#gPrev').onclick = () => gOff = Math.round(gScroll + gOff) - 1 - gScroll; $('#gNext').onclick = () => gOff = Math.round(gScroll + gOff) + 1 - gScroll;
+let drag = null;
+ring.onpointerdown = e => { if (drag || e.button) return; gOff = gCur - gScroll; drag = { id: e.pointerId, x: e.clientX, off: gOff, from: Math.round(gCur), px: e.clientX, pt: e.timeStamp, v: 0 }; ring.setPointerCapture(e.pointerId); };
+ring.onpointermove = e => { if (!drag || e.pointerId !== drag.id) return; gOff = drag.off - (e.clientX - drag.x) / gW; const d = e.timeStamp - drag.pt; if (d > 4) { drag.v = lerp(drag.v, -(e.clientX - drag.px) / gW / d * 1000, .6); drag.px = e.clientX; drag.pt = e.timeStamp; } };
+const drop = e => { if (!drag || e.pointerId !== drag.id) return; const v = e.type === 'pointerup' && e.timeStamp - drag.pt < 90 ? clamp(drag.v, -14, 14) : 0, raw = gScroll + gOff; let to = Math.round(raw + clamp(v * .2, -3, 3)); if (to === drag.from && Math.abs(v) > .6) to += Math.sign(v); if (v) gVel = v; gOff = to - gScroll; drag = null; };
+ring.onpointerup = ring.onpointercancel = drop;
+// gambar disiapkan sebelum galeri terlihat supaya tidak tersendat saat pertama muncul
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); $$('img', ring).forEach(m => { m.loading = 'eager'; m.decode?.().catch(() => {}); }); } }, { rootMargin: '150% 0px' }).observe(ring);
+
+/* ---------- mesin gulir ---------- */
+const hero = $('.hero'), pin = $('.hero-pin'), col = $('#collage'), hs = $$('.hs'), hb = $('.hero-burst'), nav = $('#nav');
+const hz = $('.hz'), track = $('#hzTrack'), hzN = HIGHLIGHTS.length, lan = $('#lanyard'), sheets = $$('.sheet'), ins = sheets.map(s => $('.sheet-in', s)), zoom = $('#zoom'), g9 = $('#grid9'), cell = $('.cell.ph'), cellP = $('p', cell), gal = $('.gal');
+let hzMax = 0, H = innerHeight, zs = 1, zx = 0, zy = 0, zp = [0, 0, 1];
+const masc = $('.mascot'), word = $('#word'), hbE = $('em', hb), hzC = $('#hzCount'); let navI = -2;
+function measure() {
+  H = pin.offsetHeight; hzMax = Math.max(0, track.scrollWidth - innerWidth); hz.style.height = H + hzMax * (small.matches ? .9 : 1) + 'px';
+  sheets.forEach(s => s.style.setProperty('--top', Math.min(0, H - s.offsetHeight) + 'px'));
+  const gw = g9.offsetWidth, gh = g9.offsetHeight, P = g9.parentElement; zs = Math.max(P.offsetWidth / cell.offsetWidth, P.offsetHeight / cell.offsetHeight) * 1.004; cell.style.setProperty('--zs', zs.toFixed(4));
+  const cx = cell.offsetLeft - g9.offsetLeft * (cell.offsetParent === g9 ? 0 : 1) + cell.offsetWidth / 2, cy = cell.offsetTop - g9.offsetTop * (cell.offsetParent === g9 ? 0 : 1) + cell.offsetHeight / 2;
+  zx = P.offsetWidth / 2 - (g9.offsetLeft - (P.offsetLeft && g9.offsetParent !== P ? P.offsetLeft : 0)) - cx; zy = P.offsetHeight / 2 - (g9.offsetTop - (g9.offsetParent !== P ? P.offsetTop : 0)) - cy; { const pw = cellP.offsetWidth, sw = P.offsetWidth / zs, cut = (cell.offsetWidth - sw) / 2, cutY = (cell.offsetHeight - P.offsetHeight / zs) / 2; zx += cut * zs; zp = [sw * .06 - cellP.offsetLeft, -cutY, Math.min(1, sw * .62 / pw)]; }
+  g9.style.transformOrigin = `${cx}px ${cy}px`;
+  if (!small.matches) { const s = $('.slot'); ph.style.width = s.offsetWidth + 'px'; ph.style.height = s.offsetHeight + 'px'; trA.measure(); trW.measure(); }
+  $$('.own').forEach(o => o.style.visibility = small.matches ? '' : 'hidden'); ph.style.display = stk.style.display = small.matches ? 'none' : '';
+  ringMeasure(); cache();
+}
+const navA = $$('.nav nav a'), owns = $$('.own').map(o => ({ bd: o.firstChild, slot: o.parentElement }));
+// tirai gelap saat lembar tertutup lembar berikutnya (jauh lebih ringan daripada filter)
+const shades = ins.map((h, i) => { if (i === ins.length - 1) return null; const e = document.createElement('i'); e.className = 'shade'; h.append(e); return e; });
+/* Semua posisi dihitung sekali di sini, jadi saat menggulir browser tidak perlu mengukur ulang halaman. */
+let P = {}, dirty = true;
+function cache() {
+  const y = scrollY, box = e => { const r = e.getBoundingClientRect(); return { y: r.top + y, h: r.height }; };
+  P = { hero: box(hero), hz: box(hz), gal: box(gal), about: box($('.about')) };
+  P.sheets = sheets.map(s => ({ y: flowTop(s), stick: Math.min(0, H - s.offsetHeight) }));
+  const inside = (e, k) => { const r = e.getBoundingClientRect(); return { k, off: r.top - sheets[k].getBoundingClientRect().top, h: r.height }; };
+  P.zoom = inside(zoom, 3); P.apps = inside(appsBox, 1); P.webs = inside(websBox, 2);
+  owns.forEach(o => o.p = inside(o.slot, 1));
+  P.nav = navA.map(a => flowTop(document.getElementById(a.hash.slice(1))));
+  dirty = true;
+}
+const sheetTop = (i, y) => Math.max(P.sheets[i].y - y, P.sheets[i].stick), topOf = (b, y) => sheetTop(b.k, y) + b.off, pr = (top, h) => clamp(-top / Math.max(1, h - H));
+let lastT = 0, lastY = scrollY, sy = scrollY, seen = NaN, sway = 0, vel = 0, navOn = null, hzTxt = '', px = 0, py = 0, mx = 0, my = 0;
+if (!calm && matchMedia('(pointer:fine)').matches) pin.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / H - .5; }, { passive: true });
+function frame(t) {
+  requestAnimationFrame(frame);
+  lenis?.raf(t); const dt = Math.min(50, t - lastT || 16), y = scrollY, vv = y - lastY; lastT = t; lastY = y;
+  // di HP, animasi mengejar posisi jari dengan halus; di laptop Lenis sudah menghaluskan gulirannya
+  sy = lenis || calm || Math.abs(y - sy) > H * 2 ? y : sy + (y - sy) * (1 - Math.exp(-dt / 75)); if (Math.abs(y - sy) < .3) sy = y;
+  // kartu nama berayun
+  if (!calm && P.about.y < y + H && P.about.y + P.about.h > y) { const k = dt / 16.7; vel += (clamp(vv, -60, 60) - sway * 1.1) * .035 * k; vel *= Math.pow(.93, k); sway += vel * k; lan.style.transform = `rotate(${(clamp(sway, -14, 14) * .7 + Math.sin(t / 1300) * 1.6 - 2).toFixed(2)}deg)`; }
+  // galeri tetap bergerak saat digeser atau ditekan
+  const gt = P.gal.y - sy; if (gt < H && gt + P.gal.h > 0) { gScroll = pr(gt, P.gal.h) * (N - 1); ringDraw(dt); }
+  const inHero = y < P.hero.h, moved = Math.abs(mx - px) + Math.abs(my - py) > .001;
+  if (inHero && (moved || dirty || seen !== sy)) { const e = 1 - Math.exp(-dt / 160); px += (mx - px) * e; py += (my - py) * e; const p = pr(P.hero.y - sy, P.hero.h);
+    masc.style.translate = `calc(-50% + ${(px * 22).toFixed(2)}px) ${(py * 8).toFixed(2)}px`; word.style.transform = `translate3d(${(-px * 14).toFixed(2)}px,${(-p * H * .02).toFixed(2)}px,0)`; }
+  if (seen === sy && !dirty) return; seen = sy; const first = dirty; dirty = false;
+  if (inHero || first) { const p = pr(P.hero.y - sy, P.hero.h), q = smooth(clamp((p - .04) / .5)), k = (1 - q) * 50;
+    col.style.clipPath = `inset(${k * .8}% ${k}% ${k * .8}% ${k}% round ${(1 - q) * 20}px)`; col.style.visibility = q > .002 ? '' : 'hidden'; pin.classList.toggle('lit', q > .72); hs.forEach(h => h.classList.toggle('on', q > .8)); hb.style.transform = `translate3d(0,${-p * H * .13}px,0) rotate(${p * 70}deg)`; hbE.style.transform = `rotate(${-p * 70}deg)`; }
+  const on = y > H * .12; if (on !== navOn) nav.classList.toggle('on', navOn = on);
+  let now = -1; P.nav.forEach((v, i) => { if (v - H * .5 <= y) now = i; }); if (now !== navI) { navI = now; navA.forEach((a, i) => a.classList.toggle('act', i === now)); }
+  const ht = P.hz.y - sy; if (first || (ht < H && ht + P.hz.h > 0)) { const p = pr(ht, P.hz.h), txt = `0${1 + Math.round(p * (hzN - 1))} / 0${hzN}`; track.style.transform = `translate3d(${-p * hzMax}px,0,0)`; if (txt !== hzTxt) hzC.textContent = hzTxt = txt; }
+  shades.forEach((e, i) => { if (!e) return; const nx = sheetTop(i + 1, y), c = clamp((H - nx) / H); if (e._c === c) return; e._c = c; e.style.opacity = (c * .45).toFixed(3); ins[i].style.visibility = nx <= 0 ? 'hidden' : ''; });
+  trA.frame(topOf(P.apps, sy), P.apps.h); trW.frame(topOf(P.webs, sy), P.webs.h);
+  if (small.matches && !calm) owns.forEach(o => { const v = topOf(o.p, sy); if (v < H + 100 && v + o.p.h > -100) { const k = smooth(clamp((H - v) / (H * .62))); o.bd.style.transform = `rotateY(${((1 - k) * -70).toFixed(2)}deg) scale(${(.86 + .14 * k).toFixed(4)})`; } });
+  const zt = topOf(P.zoom, sy); if (first || (zt < H && zt + P.zoom.h > 0)) { const p = smooth(clamp((pr(zt, P.zoom.h) - .22) / .6)), s = Math.pow(zs, p), m = (s - 1) / (zs - 1); g9.style.willChange = p > 0 && p < 1 ? 'transform' : ''; g9.style.transform = p ? `translate(${zx * m}px,${zy * m}px) scale(${s})` : ''; cellP.style.transform = p ? `translate(${zp[0] * m}px,${zp[1] * m}px) scale(${lerp(1, zp[2], m)})` : ''; }
+}
+// hentikan animasi berulang di bagian yang tidak terlihat
+const off = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '120px 0px' });
+$$('.hero,.band,.about,.folder,.gal,.thanks').forEach(e => off.observe(e));
+measure(); let rw = innerWidth, rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 120); }).observe(document.body);
+addEventListener('resize', () => { if (innerWidth !== rw || !small.matches) { rw = innerWidth; measure(); } });
+document.fonts?.ready.then(() => { measure(); if (location.hash) go(location.hash.slice(1), true); });
+requestAnimationFrame(frame);
+window.__go = go;
+})();
