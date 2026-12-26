@@ -78,7 +78,7 @@ $('#chat').innerHTML = `<div class="wa">${waHTML([['r', 'Makasih sudah mampir! ð
   const list = $('.wl', wa), st = $('.wh small', wa), wait = ms => new Promise(r => setTimeout(r, ms));
   if (calm) { list.insertAdjacentHTML('beforeend', CHAT.map(bub).join('')); return; }
   // jeda saat chat tidak terlihat, supaya baterai hemat
-  const rest = async ms => { await wait(ms); while (document.hidden || heroE.classList.contains('off')) await wait(400); };
+  const rest = async ms => { await wait(ms); while (document.hidden || heroE.classList.contains('off') || document.documentElement.classList.contains('intro')) await wait(400); };
   // pesan lama bergeser naik dengan halus saat pesan baru masuk
   const put = (html, drop) => {
     while (list.children.length > 12) list.firstElementChild.remove();
