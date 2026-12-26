@@ -15,21 +15,16 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/foto.webp" as="image">
 <link rel="stylesheet" href="css/style.css">
-<script>if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro');history.scrollRestoration='manual';setTimeout(function(){document.documentElement.classList.remove('intro')},9000)}</script>
+<script>if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro');history.scrollRestoration='manual';var c=document.createElement('script');c.src='js/catur3d.js';c.async=true;c.onerror=function(){window.__introGagal=1};document.head.appendChild(c);window.__introJaga=setTimeout(function(){document.documentElement.classList.remove('intro')},12000)}</script>
 </head>
 <body>
 <div id="intro" aria-hidden="true" data-lenis-prevent>
+  <canvas class="in-3d"></canvas>
   <div class="in-top"><b>RM.</b><span>Portfolio</span></div>
-  <div class="in-pic"><img src="img/w-soramask-s.webp" alt=""></div>
-  <div class="in-pic"><img src="img/w-griya-s.webp" alt=""></div>
-  <div class="in-pic"><img src="img/w-kedaighani-s.webp" alt=""></div>
-  <div class="in-pic"><img src="img/w-jekpin-s.webp" alt=""></div>
-  <div class="in-pic"><img src="img/w-howhy-s.webp" alt=""></div>
-  <div class="in-pic"><img src="img/w-eastjava-s.webp" alt=""></div>
-  <div class="in-name"></div>
-  <div class="in-bot"><span class="in-num">0</span><span>Ketuk untuk lewati</span></div>
+  <div class="in-judul"><div class="in-name"></div><p class="in-sub">Fullstack Developer</p></div>
+  <div class="in-bot"><span>Ketuk untuk lewati</span></div>
   <div class="in-bar"><b></b></div>
-  <canvas></canvas>
+  <canvas class="in-cv"></canvas>
 </div>
 <header class="nav" id="nav">
   <a class="nav-logo" href="#home"></a>
