@@ -171,21 +171,39 @@ ring.onpointerup = ring.onpointercancel = drop;
 new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); $$('img', ring).forEach(m => { m.loading = 'eager'; m.decode?.().catch(() => {}); }); } }, { rootMargin: '150% 0px' }).observe(ring);
 
 /* ---------- bidak tersusun mengikuti guliran (gambar: tools/catur-hd/susun.py) ---------- */
-const sus = $('.sus'), susC = $('#susun'), susX = susC.getContext('2d', { alpha: false }), susT = $$('.sus-t p'), susB = $('.sus-b b'), SN = 48, susI = []; let susD = '', susLast = -1, susA = null, susSama = 0;
-const susSiap = i => { for (let k = 0; k < SN; k++) for (const j of [i - k, i + k]) if (susI[j]?.ok) return susI[j]; };
-function susGambar(p) {
-  const a = susSiap(Math.round(p * (SN - 1))); susLast = p;
-  if (a) { const w = susC.width, h = susC.height, s = Math.max(w / a.naturalWidth, h / a.naturalHeight), dw = a.naturalWidth * s, dh = a.naturalHeight * s, x = (w - dw) / 2, y = (h - dh) / 2;
-    if (a !== susA || !susSama) { susX.drawImage(a, x, y, dw, dh); susA = a; susSama = 1; } }
-  const n = p < .3 ? 0 : p < .72 ? 1 : 2; susT.forEach((e, k) => { e.classList.toggle('on', k === n); e.classList.toggle('lewat', k < n); }); susB.style.transform = `scaleX(${p})`;
+// Gambar di sekitar posisi sekarang dibuka lebih dulu di luar jalur utama (ImageBitmap), dan dua gambar bersebelahan dilebur, jadi gerakannya menerus.
+const sus = $('.sus'), susC = $('#susun'), susX = susC.getContext('2d', { alpha: false }), susT = $$('.sus-t p'), susB = $('.sus-b b'), SN = 95, SJ = 14;
+let susD = '', susF = [], susM = [], susBuka = 0, susP = -1, susKunci = '', susN = -1;
+const susSiap = i => { for (let k = 0; k < SN; k++) for (const j of [i - k, i + k]) if (susM[j]?.width) return j; return -1; };
+function susLukis(m, alfa) { const w = susC.width, h = susC.height, s = Math.max(w / m.width, h / m.height), dw = m.width * s, dh = m.height * s; susX.globalAlpha = alfa; susX.drawImage(m, (w - dw) / 2, (h - dh) / 2, dw, dh); }
+function susGambar() {
+  if (susP < 0) return; const f = susP * (SN - 1), i = Math.floor(f), t = Math.round((f - i) * 20) / 20;
+  let a = i, b = i + 1, c = t; if (!susM[a]?.width || (c && !susM[b]?.width)) { a = susSiap(Math.round(f)); c = 0; }
+  const kunci = a + '/' + c; if (a >= 0 && kunci !== susKunci) { susKunci = kunci; susLukis(susM[a], 1); if (c) susLukis(susM[b], c); }
+  const n = susP < .3 ? 0 : susP < .72 ? 1 : 2; if (n !== susN) { susN = n; susT.forEach((e, k) => { e.classList.toggle('on', k === n); e.classList.toggle('lewat', k < n); }); }
+  susB.style.transform = `scaleX(${susP.toFixed(4)})`;
+}
+// buka gambar terdekat dulu, tutup yang sudah jauh supaya memori HP tetap kecil
+function susAtur() {
+  if (!susD) return; const p = Math.round(Math.max(0, susP) * (SN - 1)), d = susD;
+  susM.forEach((m, i) => { if (m?.width && Math.abs(i - p) > SJ + 6 && i % 16) { m.close(); susM[i] = null; } });
+  for (let k = 0; k <= SJ && susBuka < 4; k++) for (const i of k ? [p + k, p - k] : [p]) if (susF[i] && !susM[i] && susBuka < 4) {
+    susBuka++; susM[i] = {}; createImageBitmap(susF[i]).then(m => { if (susD === d) susM[i] = m; else m.close(); }, () => { if (susD === d) susF[i] = null; }).finally(() => { susBuka--; susGambar(); susAtur(); }); }
 }
 function susMuat() {
-  const d = innerWidth / innerHeight < .9 ? 'h' : 'd'; if (susD === d) return; susD = d; susI.length = 0;
-  // urutan loncat (0, 8, 16, ... lalu sisanya) supaya gerakan sudah bisa dilihat walau jaringan lambat
-  const urut = calm ? [SN - 1] : [8, 4, 2, 1].flatMap((s, q) => [...Array(SN).keys()].filter(i => i % s === 0 && (!q || i % (s * 2)))), daftar = susI;
-  urut.forEach(i => { const m = new Image(); m.decoding = 'async'; m.onload = () => { if (susD !== d) return; m.ok = 1; susGambar(Math.max(0, susLast)); }; m.src = `img/susun/${d}${String(i).padStart(2, '0')}.webp`; daftar[i] = m; });
+  const d = innerWidth / innerHeight < .9 ? 'h' : 'd'; if (susD === d) return; susM.forEach(m => m?.close?.()); susD = d; susF = []; susM = []; susKunci = '';
+  // urutan loncat (0, 16, 32, ... lalu sisanya) supaya gerakan sudah bisa dilihat walau jaringan lambat
+  const urut = calm ? [SN - 1] : [16, 8, 4, 2, 1].flatMap((s, q) => [...Array(SN).keys()].filter(i => i % s === 0 && (!q || i % (s * 2))));
+  const ambil = async () => { while (urut.length && susD === d) { const i = urut.shift(); try { const r = await fetch(`img/bidak/${d}${String(i).padStart(2, '0')}.webp`); if (!r.ok) continue; const b = await r.blob(); if (susD !== d) return; susF[i] = b;
+    if (i % 16 === 0 || calm) { const m = await createImageBitmap(b); if (susD !== d || susM[i]?.width) m.close(); else { susM[i] = m; susGambar(); } } susAtur(); } catch {} } };
+  for (let k = 0; k < 6; k++) ambil();
 }
-const susUkur = () => { const r = Math.min(devicePixelRatio || 1, small.matches ? 1.5 : 1.25); const w = Math.round(susC.clientWidth * r), h = Math.round(susC.clientHeight * r); if (susC.width !== w || susC.height !== h) { susC.width = w; susC.height = h; susSama = 0; } if (susD) susMuat(); susGambar(calm ? 1 : Math.max(0, susLast)); };
+// dipanggil tiap frame: posisi mengejar guliran dengan halus, lalu berhenti tepat di satu gambar supaya tajam
+function susJalan(p, dt) {
+  const to = Math.round(p * (SN - 1)) / (SN - 1); if (susP === to) return;
+  susP = susP < 0 || Math.abs(to - susP) > .6 ? to : susP + (to - susP) * (1 - Math.exp(-dt / 110)); if (Math.abs(to - susP) < .0006) susP = to; susGambar(); susAtur();
+}
+const susUkur = () => { const r = Math.min(devicePixelRatio || 1, small.matches ? 1.5 : 1.25); const w = Math.round(susC.clientWidth * r), h = Math.round(susC.clientHeight * r); if (susC.width !== w || susC.height !== h) { susC.width = w; susC.height = h; susKunci = ''; } if (susD) susMuat(); if (calm) susP = 1; susGambar(); };
 new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); susMuat(); } }, { rootMargin: '250% 0px' }).observe(sus);
 
 /* ---------- mesin gulir ---------- */
@@ -234,6 +252,8 @@ function frame(t) {
   if (!calm && P.about.y < y + H && P.about.y + P.about.h > y) { const k = dt / 16.7; vel += (clamp(vv, -60, 60) - sway * 1.1) * .035 * k; vel *= Math.pow(.93, k); sway += vel * k; lan.style.transform = `rotate(${(clamp(sway, -14, 14) * .7 + Math.sin(t / 1300) * 1.6 - 2).toFixed(2)}deg)`; }
   // galeri tetap bergerak saat digeser atau ditekan
   const gt = P.gal.y - sy; if (gt < H && gt + P.gal.h > 0) { gScroll = pr(gt, P.gal.h) * (N - 1); ringDraw(dt); }
+  // adegan catur punya penghalus sendiri, jadi tetap meluncur sebentar setelah guliran berhenti
+  const st = P.sus.y - sy; if (!calm && (susP < 0 || (st < H && st + P.sus.h > 0))) susJalan(clamp((pr(st, P.sus.h) - .03) / .9), dt);
   const inHero = y < P.hero.h, moved = Math.abs(mx - px) + Math.abs(my - py) > .001;
   if (inHero && (moved || dirty || seen !== sy)) { const e = 1 - Math.exp(-dt / 160); px += (mx - px) * e; py += (my - py) * e; const p = pr(P.hero.y - sy, P.hero.h);
     masc.style.translate = `calc(-50% + ${(px * 22).toFixed(2)}px) ${(py * 8).toFixed(2)}px`; masc.style.transform = `perspective(900px) rotateX(${(-py * 26).toFixed(2)}deg) rotateY(${(px * 40).toFixed(2)}deg)`;
@@ -245,7 +265,6 @@ function frame(t) {
   const on = y > H * .12; if (on !== navOn) nav.classList.toggle('on', navOn = on);
   let now = -1; P.nav.forEach((v, i) => { if (v - H * .5 <= y) now = i; }); if (now !== navI) { navI = now; navA.forEach((a, i) => a.classList.toggle('act', i === now)); }
   const ht = P.hz.y - sy; if (first || (ht < H && ht + P.hz.h > 0)) { const p = pr(ht, P.hz.h), txt = `0${1 + Math.round(p * (hzN - 1))} / 0${hzN}`; track.style.transform = `translate3d(${-p * hzMax}px,0,0)`; if (!calm) hzC3.forEach(o => { const c = clamp((o.x - p * hzMax) / innerWidth - .5, -1, 1); o.e.style.transform = `perspective(1100px) translateZ(${(-Math.abs(c) * 150).toFixed(1)}px) rotateY(${(-c * 46).toFixed(2)}deg)`; }); if (txt !== hzTxt) hzC.textContent = hzTxt = txt; }
-  const st = P.sus.y - sy; if (!calm && (first || (st < H && st + P.sus.h > 0))) susGambar(clamp((pr(st, P.sus.h) - .03) / .9));
   shades.forEach((e, i) => { if (!e) return; const nx = sheetTop(i + 1, y), c = clamp((H - nx) / H); if (e._c === c) return; e._c = c; e.style.opacity = (c * .45).toFixed(3); ins[i].style.visibility = nx <= 0 ? 'hidden' : ''; });
   trA.frame(topOf(P.apps, sy), P.apps.h); trW.frame(topOf(P.webs, sy), P.webs.h);
   if (small.matches && !calm) owns.forEach(o => { const v = topOf(o.p, sy); if (v < H + 100 && v + o.p.h > -100) { const k = smooth(clamp((H - v) / (H * .62))); o.bd.style.transform = `rotateY(${((1 - k) * -70).toFixed(2)}deg) scale(${(.86 + .14 * k).toFixed(4)})`; } });

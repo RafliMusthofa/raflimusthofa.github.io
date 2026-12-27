@@ -1,5 +1,5 @@
-// ====== ANIMASI MASUK (5 detik) ====== video catur HD (tools/catur-hd): ratu menjatuhkan raja. Setelah raja diam,
-// layar dibersihkan, baru huruf PORTFOLIO 3D masuk dan menyusun diri (js/intro3d.js), lalu HP chat mendarat dan memunculkan "Halo!".
+// ====== ANIMASI MASUK (5 detik) ====== video catur HD (tools/catur-hd): ratu menjatuhkan raja. Tepat sebelum raja
+// tumbang, huruf PORTFOLIO 3D sudah masuk di atas video dan menyusun diri (js/intro3d.js); video meredup lalu hilang, HP chat mendarat dan memunculkan "Halo!".
 // Tidak diputar kalau alamatnya memakai #bagian atau HP disetel "kurangi animasi". Ketuk layar untuk melewati.
 (() => {
   const root = document.documentElement, box = document.getElementById('intro'), cv = document.getElementById('in3d'), vid = document.getElementById('invid'), $ = q => document.querySelector(q);
@@ -17,8 +17,8 @@
   // video diunduh utuh dulu supaya tidak tersendat; null = lewati bagian catur
   const muat = async () => { try { const r = await fetch(window.__catur); if (!r.ok) return null; vid.src = URL.createObjectURL(await r.blob()); vid.load();
     await new Promise((y, n) => { vid.oncanplaythrough = y; vid.onerror = n; }); return vid; } catch { return null; } };
-  const JEDA = 220, HAPUS = 480, LAJU = 1.2; // raja diam sebentar (ms), layar dibersihkan (ms), kecepatan adegan huruf
-  const hapus = () => vid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: HAPUS, delay: JEDA, easing: 'ease-in-out', fill: 'forwards' });
+  const MASUK = .85, SURUT = 2150, LAJU = 1.2; // detik video saat huruf mulai masuk, lama video meredup sampai hilang (ms), kecepatan adegan huruf
+  const surut = () => vid.animate([{ opacity: 1, easing: 'ease-out' }, { opacity: .6, offset: .4 }, { opacity: .5, offset: .7, easing: 'ease-in-out' }, { opacity: 0 }], { duration: SURUT, fill: 'forwards' });
   const gerak = (e, k, o) => { if (e) anim.push(e.animate(k, { fill: 'backwards', ...o })); };
   const melesat = ms => { root.classList.add('melesat'); const p = 'perspective(1100px) ';
     gerak(hp, [
@@ -39,15 +39,14 @@
     let film = await v; if (ended) return false; if (film) try { await film.play(); } catch { film = null; } // mode hemat daya bisa menolak video
     if (ended || (!adegan && !film)) return false; // tanpa WebGL dan video: langsung ke animasi beranda biasa
     root.classList.add('adegan'); if (!film) vid.style.display = 'none';
-    if (!adegan) { await new Promise(r => { film.onended = r; setTimeout(r, 4000); }); hapus(); await wait(JEDA + HAPUS); return false; }
+    if (!adegan) { await new Promise(r => { film.onended = r; setTimeout(r, 4000); }); await vid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 480, fill: 'forwards' }).finished; return false; }
     return new Promise(done => {
-      // urutan: raja jatuh sampai diam (video habis) -> layar dibersihkan -> baru huruf masuk
-      const mulai = performance.now(); let bersih = 0, t = 0, last = 0, n = 0, berat = 0, a = false, b = false;
+      // huruf dan catur berjalan bersamaan: huruf masuk di detik MASUK, saat raja mulai tumbang
+      const mulai = performance.now(); let t = 0, last = 0, n = 0, berat = 0, a = false, b = false;
       requestAnimationFrame(function putar(now) {
         if (ended) return done(false);
-        if (film && !bersih && (film.ended || now - mulai > 7000)) { bersih = now + JEDA + HAPUS; hapus(); }
-        if (film && (!bersih || now < bersih)) return requestAnimationFrame(putar);
-        if (!n) cv.style.opacity = 1;
+        if (!n && film && film.currentTime < MASUK && !film.ended && now - mulai < 4000) return requestAnimationFrame(putar);
+        if (!n) { cv.style.opacity = 1; if (film) surut(); }
         const d = last ? now - last : 0; last = now; t = Math.min(K.TUTUP, t + Math.min(d, 50) / 1000 * LAJU); // kalau tersendat, adegan melambat dan tidak melompat
         if (n++ > 4 && n < 60 && d > 26 && ++berat === 8) adegan.ringan(); // HP berat: turunkan ketajaman supaya tetap lancar
         adegan.render(t);
