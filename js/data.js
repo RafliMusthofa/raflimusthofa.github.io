@@ -110,14 +110,14 @@ const GALLERY = ['w-howhy', 'w-eastjava-3', 'w-trooper', 'w-soramask', 'w-unitip
 const CHAT = [
   ['me', 'Halo, ini siapa ya?'],
   ['r', 'Halo! Saya Rafli Musthofa 👋'],
-  ['r', 'Mahasiswa Teknik Informatika di Unmuh Jember, dari Banyuwangi.'],
+  ['me', 'Asalnya dari mana?'],
+  ['r', 'Dari Banyuwangi, Jawa Timur.'],
+  ['me', 'Kuliah di mana? Prodi apa?'],
+  ['r', 'Prodi Teknik Informatika, Universitas Muhammadiyah Jember 🎓'],
   ['me', 'Biasanya bikin apa?'],
   ['r', 'Website dan aplikasi Android. Ini salah satunya:'],
   ['r', 'HoWhy AI, bisa dibuka di howhyai.me', 'w-howhy-s'],
-  ['me', 'Wih, keren. Kalau lagi santai ngapain?'],
-  ['r', 'Main game 🎮 PUBG Mobile sama Mobile Legends.', 'g-duo'],
-  ['r', 'Saking sukanya, saya bikin DraftPick buat bantu draft hero 😄'],
-  ['me', 'Boleh lihat karya lainnya?'],
+  ['me', 'Wih, keren. Boleh lihat karya lainnya?'],
   ['r', 'Boleh banget, geser ke bawah ya 👇'],
 ];
 const HOBBY = [

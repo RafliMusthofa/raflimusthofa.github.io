@@ -72,7 +72,7 @@ $('.ig').href = `https://instagram.com/${C.ig}`; $('.connect').href = $('#chat')
 const jam = () => new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
 const bub = ([who, text, pic]) => `<div class="bb ${who}${pic ? ' pic' : ''}">${pic ? `<img src="img/${pic}.webp" alt="">` : ''}<span>${text}</span><time>${jam()}${who === 'me' ? WAI.tick : ''}</time></div>`;
 const waHTML = (body, tulis) => `<div class="wh">${WAI.bk}<i><img src="img/foto.webp" alt=""></i><div><b>${C.name}</b><small>online</small></div>${WAI.tel}${WAI.dot}</div><div class="wb"><div class="wl"><em>Hari ini</em>${body}</div></div><div class="wf"><span>${WAI.smile}<u>${tulis}</u>${WAI.clip}</span><i>${WAI.mic}</i></div>`;
-$('#chat').innerHTML = `<div class="wa">${waHTML([['r', 'Makasih sudah mampir! 🙌'], ['r', 'Punya ide website atau aplikasi?'], ['me', 'Ada, boleh ngobrol?'], ['r', 'Boleh, kirim email saja ya.'], ['r', 'Atau kalau mau mabar juga boleh 😄']].map(bub).join(''), 'Tulis email')}</div>`;
+$('#chat').innerHTML = `<div class="wa">${waHTML([['r', 'Makasih sudah mampir! 🙌'], ['r', 'Punya ide website atau aplikasi?'], ['me', 'Ada, boleh ngobrol?'], ['r', 'Boleh, kirim email saja ya.'], ['r', 'Saya tunggu ya 😄']].map(bub).join(''), 'Tulis email')}</div>`;
 (() => {
   const wa = $('#wa'), heroE = $('.hero'); wa.innerHTML = waHTML('', 'Ketik pesan');
   const list = $('.wl', wa), st = $('.wh small', wa), wait = ms => new Promise(r => setTimeout(r, ms));
