@@ -239,15 +239,13 @@ main{overflow-x:clip}
 .ring figure:before{top:-13px;height:11px}.ring figure:after{box-shadow:0 0 0 1px #101010,0 0 0 3px var(--lime),8px 9px 0 2px #8a8a88}
 /* animasi masuk (js/intro.js) */
 .intro{overflow:hidden}.intro .lt,.intro .mascot,.intro .hero-burst{animation-play-state:paused}.intro .fab{visibility:hidden}
-#intro{display:none}.intro #intro,#intro.open{display:block}
-#intro{position:fixed;inset:0;height:var(--lvh);z-index:99;background:#101010;color:var(--ink);overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
-#intro.open{pointer-events:none}.pas .lt{animation:none}
-#intro canvas{position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh}
-.in-top,.in-bot{position:absolute;left:var(--g);right:var(--g);display:flex;justify-content:space-between;align-items:center;z-index:3}.in-top{top:26px;font-size:13px}.in-top b{font-size:17px}
-.in-bot{top:calc(var(--vh) - 44px);justify-content:center;font-size:12px;color:#fff;text-shadow:0 0 6px #000,0 0 3px #000,0 1px 2px #000}
-.in-bar{position:absolute;left:0;right:0;top:calc(var(--vh) - 3px);height:3px;background:#2a2a2a;z-index:3}.in-bar b{display:block;height:100%;background:var(--lime);transform:scaleX(0);transform-origin:0 0}
-.in-judul{position:absolute;left:0;right:0;top:calc(var(--vh)*.68);z-index:2;text-align:center}
-.in-name{visibility:hidden;font-weight:800;font-stretch:112%;line-height:.86;letter-spacing:-.03em;color:var(--lime);width:max-content;margin:auto}
-.in-name div{width:max-content;margin:auto;display:flex;align-items:flex-end}.in-name span{display:block;overflow:hidden;padding:.06em .07em .1em 0;margin-right:-.07em}.in-name i{display:block;font-style:normal;transform-origin:50% 100%;text-shadow:.012em .016em #505050,.024em .032em #505050,.036em .048em #505050,.048em .064em #505050,.06em .08em #505050}.in-name .k{font-size:.64em}
-@media(min-aspect-ratio:1/1){.in-judul{top:calc(var(--vh)*.68)}}
-.in-sub{visibility:hidden;margin-top:14px;font-size:clamp(11px,1.2vw,16px);letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;color:#cfcfcc;white-space:nowrap}
+#intro{display:none}.intro #intro{display:block}
+#intro{position:fixed;inset:0;height:var(--lvh);z-index:99;background:#101010;color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+#intro b{position:absolute;left:0;right:0;top:calc(var(--vh)/2 - 14px);text-align:center;font-size:22px;animation:tunggu 1s .35s ease-in-out infinite alternate both}@keyframes tunggu{from{opacity:0}to{opacity:.7}}
+#intro span{position:absolute;left:0;right:0;top:calc(var(--vh) - 44px);text-align:center;font-size:12px;color:#aaa;transition:opacity .3s}
+/* adegan berjalan: tirai jadi bening, isi beranda asli yang bergerak */
+.adegan #intro{background:none}.adegan #intro b{display:none}.mendarat #intro span{opacity:0}
+.in-3d{left:0;top:0;width:100%;height:100vh;height:100dvh;pointer-events:none;display:none}.adegan .in-3d{display:block}
+.in-vid{left:0;top:0;width:100%;height:100vh;height:100dvh;object-fit:cover;pointer-events:none;display:none;background:#000}.adegan .in-vid{display:block}
+.adegan .word{visibility:hidden}.adegan:not(.mendarat) .role,.adegan:not(.mendarat) .by{opacity:0}.adegan:not(.melesat) .mascot{opacity:0}
+.pas .lt,.pas .mascot,.melesat .mascot,.mendarat .mascot{animation:none}.mendarat .hero-burst{animation-delay:0s;animation-play-state:running!important}
