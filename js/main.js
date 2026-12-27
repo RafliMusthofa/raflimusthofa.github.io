@@ -173,10 +173,11 @@ new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.di
 /* ---------- mesin gulir ---------- */
 const hero = $('.hero'), pin = $('.hero-pin'), col = $('#collage'), hs = $$('.hs'), hb = $('.hero-burst'), nav = $('#nav');
 const hz = $('.hz'), track = $('#hzTrack'), hzN = HIGHLIGHTS.length, lan = $('#lanyard'), sheets = $$('.sheet'), ins = sheets.map(s => $('.sheet-in', s)), zoom = $('#zoom'), g9 = $('#grid9'), cell = $('.cell.ph'), cellP = $('p', cell), gal = $('.gal');
-let hzMax = 0, H = innerHeight, zs = 1, zx = 0, zy = 0, zp = [0, 0, 1];
+let hzC3 = [], hzMax = 0, H = innerHeight, zs = 1, zx = 0, zy = 0, zp = [0, 0, 1];
 const masc = $('.mascot'), word = $('#word'), hbE = $('em', hb), hzC = $('#hzCount'); let navI = -2;
 function measure() {
   H = pin.offsetHeight; hzMax = Math.max(0, track.scrollWidth - innerWidth); hz.style.height = H + hzMax * (small.matches ? .9 : 1) + 'px';
+  hzC3 = $$('.hz-card', track).map(c => ({ e: c.firstElementChild, x: c.offsetLeft - (c.offsetParent === track ? 0 : track.offsetLeft) + c.offsetWidth / 2 }));
   sheets.forEach(s => s.style.setProperty('--top', Math.min(0, H - s.offsetHeight) + 'px'));
   const gw = g9.offsetWidth, gh = g9.offsetHeight, P = g9.parentElement; zs = Math.max(P.offsetWidth / cell.offsetWidth, P.offsetHeight / cell.offsetHeight) * 1.004; cell.style.setProperty('--zs', zs.toFixed(4));
   const cx = cell.offsetLeft - g9.offsetLeft * (cell.offsetParent === g9 ? 0 : 1) + cell.offsetWidth / 2, cy = cell.offsetTop - g9.offsetTop * (cell.offsetParent === g9 ? 0 : 1) + cell.offsetHeight / 2;
@@ -204,6 +205,8 @@ function cache() {
 const sheetTop = (i, y) => Math.max(P.sheets[i].y - y, P.sheets[i].stick), topOf = (b, y) => sheetTop(b.k, y) + b.off, pr = (top, h) => clamp(-top / Math.max(1, h - H));
 let lastT = 0, lastY = scrollY, sy = scrollY, seen = NaN, sway = 0, vel = 0, navOn = null, hzTxt = '', px = 0, py = 0, mx = 0, my = 0;
 if (!calm && matchMedia('(pointer:fine)').matches) pin.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / H - .5; }, { passive: true });
+// HP: isi beranda ikut miring mengikuti gerakan tangan (posisi pegang biasa dianggap tegak)
+if (!calm && matchMedia('(pointer:coarse)').matches) { let g0 = null, b0 = 0; addEventListener('deviceorientation', e => { if (e.gamma === null || scrollY > H * 2.5) return; if (g0 === null) { g0 = e.gamma; b0 = e.beta; } g0 += (e.gamma - g0) * .012; b0 += (e.beta - b0) * .012; mx = clamp((e.gamma - g0) / 45, -.5, .5); my = clamp((e.beta - b0) / 45, -.5, .5); }, { passive: true }); }
 function frame(t) {
   requestAnimationFrame(frame);
   lenis?.raf(t); const dt = Math.min(50, t - lastT || 16), y = scrollY, vv = y - lastY; lastT = t; lastY = y;
@@ -215,13 +218,14 @@ function frame(t) {
   const gt = P.gal.y - sy; if (gt < H && gt + P.gal.h > 0) { gScroll = pr(gt, P.gal.h) * (N - 1); ringDraw(dt); }
   const inHero = y < P.hero.h, moved = Math.abs(mx - px) + Math.abs(my - py) > .001;
   if (inHero && (moved || dirty || seen !== sy)) { const e = 1 - Math.exp(-dt / 160); px += (mx - px) * e; py += (my - py) * e; const p = pr(P.hero.y - sy, P.hero.h);
-    masc.style.translate = `calc(-50% + ${(px * 22).toFixed(2)}px) ${(py * 8).toFixed(2)}px`; word.style.transform = `translate3d(${(-px * 14).toFixed(2)}px,${(-p * H * .02).toFixed(2)}px,0)`; }
+    masc.style.translate = `calc(-50% + ${(px * 22).toFixed(2)}px) ${(py * 8).toFixed(2)}px`; masc.style.transform = `perspective(900px) rotateX(${(-py * 26).toFixed(2)}deg) rotateY(${(px * 40).toFixed(2)}deg)`;
+    word.style.transform = `perspective(1300px) translate3d(${(-px * 14).toFixed(2)}px,${(-p * H * .02).toFixed(2)}px,0) rotateX(${(-py * 14).toFixed(2)}deg) rotateY(${(px * 13).toFixed(2)}deg)`; }
   if (seen === sy && !dirty) return; seen = sy; const first = dirty; dirty = false;
   if (inHero || first) { const p = pr(P.hero.y - sy, P.hero.h), q = smooth(clamp((p - .04) / .5)), k = (1 - q) * 50;
     col.style.clipPath = `inset(${k * .8}% ${k}% ${k * .8}% ${k}% round ${(1 - q) * 20}px)`; col.style.visibility = q > .002 ? '' : 'hidden'; pin.classList.toggle('lit', q > .72); hs.forEach(h => h.classList.toggle('on', q > .8)); hb.style.transform = `translate3d(0,${-p * H * .13}px,0) rotate(${p * 70}deg)`; hbE.style.transform = `rotate(${-p * 70}deg)`; }
   const on = y > H * .12; if (on !== navOn) nav.classList.toggle('on', navOn = on);
   let now = -1; P.nav.forEach((v, i) => { if (v - H * .5 <= y) now = i; }); if (now !== navI) { navI = now; navA.forEach((a, i) => a.classList.toggle('act', i === now)); }
-  const ht = P.hz.y - sy; if (first || (ht < H && ht + P.hz.h > 0)) { const p = pr(ht, P.hz.h), txt = `0${1 + Math.round(p * (hzN - 1))} / 0${hzN}`; track.style.transform = `translate3d(${-p * hzMax}px,0,0)`; if (txt !== hzTxt) hzC.textContent = hzTxt = txt; }
+  const ht = P.hz.y - sy; if (first || (ht < H && ht + P.hz.h > 0)) { const p = pr(ht, P.hz.h), txt = `0${1 + Math.round(p * (hzN - 1))} / 0${hzN}`; track.style.transform = `translate3d(${-p * hzMax}px,0,0)`; if (!calm) hzC3.forEach(o => { const c = clamp((o.x - p * hzMax) / innerWidth - .5, -1, 1); o.e.style.transform = `perspective(1100px) translateZ(${(-Math.abs(c) * 150).toFixed(1)}px) rotateY(${(-c * 46).toFixed(2)}deg)`; }); if (txt !== hzTxt) hzC.textContent = hzTxt = txt; }
   shades.forEach((e, i) => { if (!e) return; const nx = sheetTop(i + 1, y), c = clamp((H - nx) / H); if (e._c === c) return; e._c = c; e.style.opacity = (c * .45).toFixed(3); ins[i].style.visibility = nx <= 0 ? 'hidden' : ''; });
   trA.frame(topOf(P.apps, sy), P.apps.h); trW.frame(topOf(P.webs, sy), P.webs.h);
   if (small.matches && !calm) owns.forEach(o => { const v = topOf(o.p, sy); if (v < H + 100 && v + o.p.h > -100) { const k = smooth(clamp((H - v) / (H * .62))); o.bd.style.transform = `rotateY(${((1 - k) * -70).toFixed(2)}deg) scale(${(.86 + .14 * k).toFixed(4)})`; } });
