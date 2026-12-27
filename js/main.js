@@ -45,16 +45,16 @@ $('#aboutBody').innerHTML = `<div><h2 class="split">Meet the <mark>Developer</ma
 <div class="t rv"><div class="conn"><i class="clover"></i><h3>LET'S CONNECT!</h3><a class="dia" href="mailto:${C.email}">${C.email}</a><a class="dia" ${ext} href="https://instagram.com/${C.ig}">${C.ig}</a><a class="dia" ${ext} href="https://github.com/${C.github}">${C.github}</a></div></div>`;
 
 const FD = [['Mobile Apps', 'Java · Flutter · PWA', 'phone3d', ['a-finora', 'a-draftpick', 'a-patungan']], ['Web Development', 'Live Websites', 'code3d', ['w-howhy', 'w-soramask', 'w-eastjava']], ['Facts & Cases', 'Angka & Studi Kasus', 'cup', ['w-howhy-2', 'w-eastjava-3', 'w-griya']], ['What I Do', 'Web · Wisata · Usaha', 'bag', ['w-simsurat', 'w-trooper', 'w-javaheritage']]];
-$('#folders').innerHTML = FD.map((f, i) => `<a class="fd rv" style="--d:${i * .1}s" href="#s${i + 1}"><div class="bx">${f[3].map(n => img(n, n[0] === 'w' ? 'pp w' : 'pp')).join('')}<div class="fr">0${i + 1}</div><span class="ob">${ICON[f[2]]}</span></div><h3>${f[0]}</h3><p>${f[1]}</p></a>`).join('');
+$('#folders').innerHTML = FD.map((f, i) => `<a class="fd rv" style="--d:${i * .1}s" href="#s${i + 1}"><div class="bx" style="--n:${i}">${f[3].map(n => img(n, n[0] === 'w' ? 'pp w' : 'pp')).join('')}<div class="fr">0${i + 1}</div><span class="ob">${ICON[f[2]]}</span></div><h3>${f[0]}</h3><p>${f[1]}</p></a>`).join('');
 $$('.folder').forEach(s => s.insertAdjacentHTML('afterbegin', `<div class="tabs">${[1, 2, 3, 4].map(n => `<a href="#s${n}" class="${n == s.dataset.n ? 'me' : ''}" aria-label="${FD[n - 1][0]}">0${n}</a>`).join('')}</div>`));
 
 const screen = a => a.screen ? `<div class="fs" style="background:${a.bar}">${img(a.screen, 'full', 'Tampilan aplikasi ' + a.name)}</div>` : a.splash ? `<div class="splash"><img src="img/${a.splash[0]}" alt=""><b>${a.splash[1]}</b><small>${a.splash[2]}</small></div>` : `<div class="isl"><i>Pesan baru · Halo!</i><b>09.41</b>Dynamic Island</div>`;
 const STK = ['laptop', 'rocket', 'chipS', 'trophy', 'cap'];
 $('#apps').innerHTML = APPS.map((a, i) => `<article class="app"><div class="txt"><span class="chip rv">${a.chip}</span><h3 class="rv">${appIcon(a.icon)}${a.name}</h3>
 <div class="rv"><div class="lbl">About the project:</div>${a.about.map(p => `<p>${p}</p>`).join('')}<div class="lbl">${a.label}</div><p>${a.text}</p>${chips(a.tags)}</div>
-${a.apk ? `<a class="apk rv" href="${a.apk}">${ICON.phone3d}<span><small>DOWNLOAD APK · ANDROID</small><b>${a.apkInfo} ↓</b></span></a>` : ''}
+${a.apk ? `<a class="apk rv" href="${a.apk}">${ICON.unduh}<span><small>DOWNLOAD APK · ANDROID</small><b>${a.apkInfo} ↓</b></span></a>` : ''}
 <div class="acts rv"><a class="btn" ${ext} href="${a.site || (a.link ? SITE + a.link : gh(a.repo))}">${a.link || a.site ? 'Explore project' : 'Lihat di GitHub'}${ICON.arrow}</a>${a.link || a.site ? `<a class="lnk" ${ext} href="${gh(a.repo)}">Lihat kode ↗</a>` : ''}</div></div>
-<div class="stage"><span class="spk">${ICON.spike}</span><span class="stick">${ICON[STK[i % 5]]}</span><div class="slot"><div class="phone own"><div class="bd">${screen(a)}</div></div></div>${a.shots ? `<a class="shots rv" ${ext} href="${SITE + a.link}" aria-label="Coba demo ${a.name}">${[1, 2, 3].map(k => `<span>${img(a.shots + '-' + k)}</span>`).join('')}<b>Coba demo</b>${ICON.cursor}</a>` : ''}</div></article>`).join('');
+<div class="stage"><span class="stick">${ICON[STK[i % 5]]}</span><div class="slot"><div class="phone own"><div class="bd">${screen(a)}</div></div></div>${a.shots ? `<a class="shots rv" ${ext} href="${SITE + a.link}" aria-label="Coba demo ${a.name}">${[1, 2, 3].map(k => `<span>${img(a.shots + '-' + k)}</span>`).join('')}<b>Coba demo</b>${ICON.cursor}</a>` : ''}</div></article>`).join('');
 $('#apps').insertAdjacentHTML('afterbegin', `<svg class="path"><path/></svg><div class="glow"></div>`);
 $('#apps').insertAdjacentHTML('beforeend', `<div class="trav ph"><div class="phone"><div class="bd">${APPS.map(a => `<div class="sc">${screen(a)}</div>`).join('')}</div></div></div>`);
 
@@ -62,7 +62,7 @@ $('#webs').innerHTML = WEBS.map(w => `<article class="web"><div class="win"><div
 <div class="txt"><h3>${w.a} <mark>${w.b}</mark></h3><p>${w.desc}</p><div class="lbl">Built with</div>${chips(w.tags)}<div class="acts"><a class="btn" ${ext} href="${w.link}">Explore project${ICON.arrow}</a>${w.repo ? `<a class="lnk" ${ext} href="${gh(w.repo)}">Lihat kode ↗</a>` : ''}</div></div></article>`).join('') + `<svg class="path"><path/></svg><div class="trav st"></div>`;
 $('#more>div').innerHTML = WEBS_MORE.map(m => `<a class="dia" ${ext} href="${m[2]}"><b>${m[0]}</b><small>${m[1]}</small></a>`).join('');
 
-$('#grid9').innerHTML = FACTS.map((f, i) => `<div class="cell ${[0, 1, 3, 4].includes(i) ? 'd' : ''}">${f[0] === '*' ? `<div class="burst">${ICON.burst}<em>Fakta</em></div>` : `<b>${f[0]}</b><strong>${f[1]}</strong><span>${f[2]}</span>${f[3] ? `<small>${f[3]}</small>` : ''}`}</div>`).join('') + `<div class="cell ph"><picture><source media="(max-width:820px)" srcset="img/m-eastjava.webp"><img src="${im('w-eastjava')}" alt="Tampilan Explore EastJava"></picture><p><em>LARAVEL · NODE.JS</em>STUDI KASUS ↓</p></div>`;
+$('#grid9').innerHTML = FACTS.map((f, i) => `<div class="cell ${[0, 1, 3, 4].includes(i) ? 'd' : ''}">${f[0] === '*' ? `<div class="raja">${ICON.mega}</div>` : `<b>${f[0]}</b><strong>${f[1]}</strong><span>${f[2]}</span>${f[3] ? `<small>${f[3]}</small>` : ''}`}</div>`).join('') + `<div class="cell ph"><picture><source media="(max-width:820px)" srcset="img/m-eastjava.webp"><img src="${im('w-eastjava')}" alt="Tampilan Explore EastJava"></picture><p><em>LARAVEL · NODE.JS</em>STUDI KASUS ↓</p></div>`;
 $('#cases').innerHTML = CASES.map(c => `<article class="case"><div class="cv">${img(c.img, '', 'Tampilan ' + c.name, '92vw')}<h3 class="rv">${c.name}</h3><p class="q rv">${c.quote}</p><div class="lbl">About the project:</div><p class="rv">${c.text}</p></div><p class="ft">${c.foot}</p><div class="trio">${c.pics.map(p => img(p, 'rv')).join('')}</div></article>`).join('');
 $('#services').innerHTML = SERVICES.map(s => `<article class="srv"><div class="top"><div><h3 class="rv">${s.title} <span>${ICON[s.icon]}</span></h3>${chips([s.chip])}<div class="rv"><div class="lbl">About:</div><p>${s.about}</p><div class="lbl">Highlights</div><ul>${s.list.map(l => `<li>• <b>${l[0]}</b> — ${l[1]}</li>`).join('')}</ul></div></div><div class="g">${s.grid.map((g, i) => `<div class="rv" style="--d:${i * .06}s">${img(g)}</div>`).join('')}</div></div><div class="tri">${s.pics.map(p => `<figure class="rv">${img(p[0], '', p[1])}<figcaption>${p[1]}</figcaption></figure>`).join('')}</div></article>`).join('');
 
@@ -145,7 +145,7 @@ const trA = traveller(appsBox, ph, '.slot', n => { scs.forEach((s, i) => s.class
   el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg)`; phb.style.transform = `rotateY(${t < .5 ? t * 180 : (t - 1) * 180}deg) scale(${1 - .16 * Math.sin(Math.PI * t)})`; glow.style.transform = `translate(${x}px,${y}px)`; });
 const websBox = $('#webs'), stk = $('.trav.st'), WS = ['chipS', 'trophy', 'laptop', 'cap', 'rocket'];
 stk.innerHTML = WS.map(s => ICON[s]).join('');
-const trW = traveller(websBox, stk, '.win', n => [...stk.children].forEach((c, i) => c.style.display = i === n % 5 ? '' : 'none'), (el, x, y, t) => el.style.transform = `translate(${x}px,${y}px) rotate(${t * 360 - 8}deg)`, .97);
+const trW = traveller(websBox, stk, '.win', n => [...stk.children].forEach((c, i) => c.style.display = i === n % 5 ? '' : 'none'), (el, x, y, t) => el.style.transform = `translate(${x}px,${y}px) rotate(${Math.sin(Math.PI * t) * 24}deg) scale(${1 + .25 * Math.sin(Math.PI * t)})`, .97);
 
 /* ---------- galeri melengkung ---------- */
 const ring = $('#ring'), N = GALLERY.length; ring.innerHTML = GALLERY.map(n => `<figure>${img(n, '', '', '(max-width:820px) 80vw, 31vw')}</figure>`).join('');
@@ -170,11 +170,29 @@ ring.onpointerup = ring.onpointercancel = drop;
 // gambar disiapkan sebelum galeri terlihat supaya tidak tersendat saat pertama muncul
 new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); $$('img', ring).forEach(m => { m.loading = 'eager'; m.decode?.().catch(() => {}); }); } }, { rootMargin: '150% 0px' }).observe(ring);
 
+/* ---------- bidak tersusun mengikuti guliran (gambar: tools/catur-hd/susun.py) ---------- */
+const sus = $('.sus'), susC = $('#susun'), susX = susC.getContext('2d', { alpha: false }), susT = $$('.sus-t p'), susB = $('.sus-b b'), SN = 48, susI = []; let susD = '', susLast = -1, susA = null, susSama = 0;
+const susSiap = i => { for (let k = 0; k < SN; k++) for (const j of [i - k, i + k]) if (susI[j]?.ok) return susI[j]; };
+function susGambar(p) {
+  const a = susSiap(Math.round(p * (SN - 1))); susLast = p;
+  if (a) { const w = susC.width, h = susC.height, s = Math.max(w / a.naturalWidth, h / a.naturalHeight), dw = a.naturalWidth * s, dh = a.naturalHeight * s, x = (w - dw) / 2, y = (h - dh) / 2;
+    if (a !== susA || !susSama) { susX.drawImage(a, x, y, dw, dh); susA = a; susSama = 1; } }
+  const n = p < .3 ? 0 : p < .72 ? 1 : 2; susT.forEach((e, k) => { e.classList.toggle('on', k === n); e.classList.toggle('lewat', k < n); }); susB.style.transform = `scaleX(${p})`;
+}
+function susMuat() {
+  const d = innerWidth / innerHeight < .9 ? 'h' : 'd'; if (susD === d) return; susD = d; susI.length = 0;
+  // urutan loncat (0, 8, 16, ... lalu sisanya) supaya gerakan sudah bisa dilihat walau jaringan lambat
+  const urut = calm ? [SN - 1] : [8, 4, 2, 1].flatMap((s, q) => [...Array(SN).keys()].filter(i => i % s === 0 && (!q || i % (s * 2)))), daftar = susI;
+  urut.forEach(i => { const m = new Image(); m.decoding = 'async'; m.onload = () => { if (susD !== d) return; m.ok = 1; susGambar(Math.max(0, susLast)); }; m.src = `img/susun/${d}${String(i).padStart(2, '0')}.webp`; daftar[i] = m; });
+}
+const susUkur = () => { const r = Math.min(devicePixelRatio || 1, small.matches ? 1.5 : 1.25); const w = Math.round(susC.clientWidth * r), h = Math.round(susC.clientHeight * r); if (susC.width !== w || susC.height !== h) { susC.width = w; susC.height = h; susSama = 0; } if (susD) susMuat(); susGambar(calm ? 1 : Math.max(0, susLast)); };
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); susMuat(); } }, { rootMargin: '250% 0px' }).observe(sus);
+
 /* ---------- mesin gulir ---------- */
 const hero = $('.hero'), pin = $('.hero-pin'), col = $('#collage'), hs = $$('.hs'), hb = $('.hero-burst'), nav = $('#nav');
 const hz = $('.hz'), track = $('#hzTrack'), hzN = HIGHLIGHTS.length, lan = $('#lanyard'), sheets = $$('.sheet'), ins = sheets.map(s => $('.sheet-in', s)), zoom = $('#zoom'), g9 = $('#grid9'), cell = $('.cell.ph'), cellP = $('p', cell), gal = $('.gal');
 let hzC3 = [], hzMax = 0, H = innerHeight, zs = 1, zx = 0, zy = 0, zp = [0, 0, 1];
-const masc = $('.mascot'), word = $('#word'), hbE = $('em', hb), hzC = $('#hzCount'); let navI = -2;
+const masc = $('.mascot'), word = $('#word'), bgE = $('.hero-bg'), hzC = $('#hzCount'); let navI = -2;
 function measure() {
   H = pin.offsetHeight; hzMax = Math.max(0, track.scrollWidth - innerWidth); hz.style.height = H + hzMax * (small.matches ? .9 : 1) + 'px';
   hzC3 = $$('.hz-card', track).map(c => ({ e: c.firstElementChild, x: c.offsetLeft - (c.offsetParent === track ? 0 : track.offsetLeft) + c.offsetWidth / 2 }));
@@ -185,7 +203,7 @@ function measure() {
   g9.style.transformOrigin = `${cx}px ${cy}px`;
   if (!small.matches) { const s = $('.slot'); ph.style.width = s.offsetWidth + 'px'; ph.style.height = s.offsetHeight + 'px'; trA.measure(); trW.measure(); }
   $$('.own').forEach(o => o.style.visibility = small.matches ? '' : 'hidden'); ph.style.display = stk.style.display = small.matches ? 'none' : '';
-  ringMeasure(); cache();
+  ringMeasure(); susUkur(); cache();
 }
 const navA = $$('.nav nav a'), owns = $$('.own').map(o => ({ bd: o.firstChild, slot: o.parentElement }));
 // tirai gelap saat lembar tertutup lembar berikutnya (jauh lebih ringan daripada filter)
@@ -194,7 +212,7 @@ const shades = ins.map((h, i) => { if (i === ins.length - 1) return null; const 
 let P = {}, dirty = true;
 function cache() {
   const y = scrollY, box = e => { const r = e.getBoundingClientRect(); return { y: r.top + y, h: r.height }; };
-  P = { hero: box(hero), hz: box(hz), gal: box(gal), about: box($('.about')) };
+  P = { hero: box(hero), hz: box(hz), gal: box(gal), sus: box(sus), about: box($('.about')) };
   P.sheets = sheets.map(s => ({ y: flowTop(s), stick: Math.min(0, H - s.offsetHeight) }));
   const inside = (e, k) => { const r = e.getBoundingClientRect(); return { k, off: r.top - sheets[k].getBoundingClientRect().top, h: r.height }; };
   P.zoom = inside(zoom, 3); P.apps = inside(appsBox, 1); P.webs = inside(websBox, 2);
@@ -219,13 +237,15 @@ function frame(t) {
   const inHero = y < P.hero.h, moved = Math.abs(mx - px) + Math.abs(my - py) > .001;
   if (inHero && (moved || dirty || seen !== sy)) { const e = 1 - Math.exp(-dt / 160); px += (mx - px) * e; py += (my - py) * e; const p = pr(P.hero.y - sy, P.hero.h);
     masc.style.translate = `calc(-50% + ${(px * 22).toFixed(2)}px) ${(py * 8).toFixed(2)}px`; masc.style.transform = `perspective(900px) rotateX(${(-py * 26).toFixed(2)}deg) rotateY(${(px * 40).toFixed(2)}deg)`;
+    bgE.style.transform = `translate3d(${(px * -20).toFixed(2)}px,${(py * -12).toFixed(2)}px,0) scale(${(1 + p * .12).toFixed(4)})`;
     word.style.transform = `perspective(1300px) translate3d(${(-px * 14).toFixed(2)}px,${(-p * H * .02).toFixed(2)}px,0) rotateX(${(-py * 14).toFixed(2)}deg) rotateY(${(px * 13).toFixed(2)}deg)`; }
   if (seen === sy && !dirty) return; seen = sy; const first = dirty; dirty = false;
   if (inHero || first) { const p = pr(P.hero.y - sy, P.hero.h), q = smooth(clamp((p - .04) / .5)), k = (1 - q) * 50;
-    col.style.clipPath = `inset(${k * .8}% ${k}% ${k * .8}% ${k}% round ${(1 - q) * 20}px)`; col.style.visibility = q > .002 ? '' : 'hidden'; pin.classList.toggle('lit', q > .72); hs.forEach(h => h.classList.toggle('on', q > .8)); hb.style.transform = `translate3d(0,${-p * H * .13}px,0) rotate(${p * 70}deg)`; hbE.style.transform = `rotate(${-p * 70}deg)`; }
+    col.style.clipPath = `inset(${k * .8}% ${k}% ${k * .8}% ${k}% round ${(1 - q) * 20}px)`; col.style.visibility = q > .002 ? '' : 'hidden'; pin.classList.toggle('lit', q > .72); hs.forEach(h => h.classList.toggle('on', q > .8)); hb.style.transform = `translate3d(0,${-p * H * .13}px,0)`; }
   const on = y > H * .12; if (on !== navOn) nav.classList.toggle('on', navOn = on);
   let now = -1; P.nav.forEach((v, i) => { if (v - H * .5 <= y) now = i; }); if (now !== navI) { navI = now; navA.forEach((a, i) => a.classList.toggle('act', i === now)); }
   const ht = P.hz.y - sy; if (first || (ht < H && ht + P.hz.h > 0)) { const p = pr(ht, P.hz.h), txt = `0${1 + Math.round(p * (hzN - 1))} / 0${hzN}`; track.style.transform = `translate3d(${-p * hzMax}px,0,0)`; if (!calm) hzC3.forEach(o => { const c = clamp((o.x - p * hzMax) / innerWidth - .5, -1, 1); o.e.style.transform = `perspective(1100px) translateZ(${(-Math.abs(c) * 150).toFixed(1)}px) rotateY(${(-c * 46).toFixed(2)}deg)`; }); if (txt !== hzTxt) hzC.textContent = hzTxt = txt; }
+  const st = P.sus.y - sy; if (!calm && (first || (st < H && st + P.sus.h > 0))) susGambar(clamp((pr(st, P.sus.h) - .03) / .9));
   shades.forEach((e, i) => { if (!e) return; const nx = sheetTop(i + 1, y), c = clamp((H - nx) / H); if (e._c === c) return; e._c = c; e.style.opacity = (c * .45).toFixed(3); ins[i].style.visibility = nx <= 0 ? 'hidden' : ''; });
   trA.frame(topOf(P.apps, sy), P.apps.h); trW.frame(topOf(P.webs, sy), P.webs.h);
   if (small.matches && !calm) owns.forEach(o => { const v = topOf(o.p, sy); if (v < H + 100 && v + o.p.h > -100) { const k = smooth(clamp((H - v) / (H * .62))); o.bd.style.transform = `rotateY(${((1 - k) * -70).toFixed(2)}deg) scale(${(.86 + .14 * k).toFixed(4)})`; } });

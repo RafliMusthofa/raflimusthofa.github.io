@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rafli Musthofa · Portfolio</title>
 <meta name="description" content="Portfolio Rafli Musthofa: website, web app, dan aplikasi Android.">
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rafli Musthofa · Portfolio">
 <meta property="og:description" content="Website, web app, dan aplikasi Android buatan Rafli Musthofa.">
@@ -15,6 +15,7 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/foto.webp" as="image">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/catur.css">
 <script>if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro');history.scrollRestoration='manual';var c=document.createElement('script');c.src='js/intro3d.js';c.async=true;c.onerror=function(){window.__introGagal=1};document.head.appendChild(c);var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='';l.href=window.__catur='img/catur-'+(innerWidth/innerHeight<.9?'h':'d')+'.mp4';document.head.appendChild(l);window.__introJaga=setTimeout(function(){document.documentElement.classList.remove('intro')},12000)}</script>
 </head>
 <body>
@@ -29,22 +30,29 @@
 
 <main>
 <section class="hero" id="home"><div class="hero-pin">
+  <picture class="hero-bg" aria-hidden="true"><source media="(max-aspect-ratio:9/10)" srcset="img/akhir-h.webp"><img src="img/akhir-d.webp" alt=""></picture>
   <div class="collage" id="collage"></div>
   <span class="hs cam" data-i="camera"></span><span class="hs meg" data-i="mega"></span>
   <p class="role l"><span></span><b data-i="curl"></b></p>
-  <p class="role r"><span></span><b data-i="chip"></b></p>
+  <p class="role r"><span></span></p>
   <div class="word" id="word" role="img" aria-label="Portfolio"></div>
   <video class="in-vid" id="invid" muted playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
   <canvas class="in-3d" id="in3d" aria-hidden="true"></canvas>
   <div class="mascot" aria-hidden="true"><div class="hp a"><div class="wa" id="wa"></div></div></div>
-  <div class="burst hero-burst" data-i="burst"><em>Halo!</em></div>
+  <div class="halo hero-burst"><em>Halo!</em></div>
   <div class="by"><small>PORTFOLIO BY</small><h1></h1></div>
 </div></section>
 
 <section class="hz" id="highlights"><div class="hz-pin">
   <div class="checker"></div>
-  <div class="hz-track" id="hzTrack"><h2 class="hz-title">Project<br>&amp; Release</h2></div>
+  <div class="hz-track" id="hzTrack"><img class="bdk hz-bdk" src="img/b-raja.webp" alt="" loading="lazy"><h2 class="hz-title">Project<br>&amp; Release</h2></div>
   <p class="count" id="hzCount"></p>
+</div></section>
+
+<section class="sus" id="proses" aria-label="Cara saya bekerja"><div class="sus-pin">
+  <canvas id="susun" aria-hidden="true"></canvas>
+  <div class="sus-t"><p>Berawal dari ide yang <b>berantakan.</b></p><p>Disusun <b>satu per satu.</b></p><p>Sampai semuanya <b>di tempatnya.</b></p></div>
+  <i class="sus-b"><b></b></i>
 </div></section>
 
 <div class="band" data-band="About Me"></div>
@@ -55,7 +63,7 @@
       <b class="card-name"></b>
       <dl><div><dt>STATUS</dt><dd>S1 Teknik Informatika</dd></div><div><dt>COUNTRY</dt><dd>Indonesia</dd></div></dl>
       <div class="checker sm"></div>
-      <i class="clv c1"></i><i class="clv c2"></i><span class="hello">Halo!</span><span class="mini-burst" data-i="burst"></span></div>
+      <i class="clv c1"></i><i class="clv c2"></i><span class="hello">Halo!</span></div>
   </div></div>
   <div class="about-body" id="aboutBody"></div>
 </section>
@@ -95,10 +103,11 @@
 
 <div class="band" data-band="Thank You"></div>
 <section class="thanks" id="contact">
+  <picture class="ty-bg" aria-hidden="true"><source media="(max-aspect-ratio:9/10)" srcset="img/tutup-h.webp"><img src="img/tutup-d.webp" alt="" loading="lazy"></picture>
   <div class="ty" id="ty" role="img" aria-label="Thank You"></div>
   <h3>For <mark>Visiting</mark></h3>
   <a class="ig" target="_blank" rel="noopener" aria-label="Instagram" data-i="ig"></a>
-  <a class="burst connect" data-i="burst"><em>Let's<br>Connect</em></a>
+  <a class="halo connect"><em>Let's<br> Connect</em></a>
   <div class="mascot2"><a class="hp" id="chat" aria-label="Kirim email ke Rafli"><span class="chat"></span></a></div>
 </section>
 </main>

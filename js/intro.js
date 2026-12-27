@@ -25,7 +25,7 @@
       { transform: p + 'translate3d(0px,-26px,190px) rotateX(-14deg) rotateY(26deg) rotateZ(-10deg)', offset: .72, easing: 'cubic-bezier(.6,0,.9,.5)' },
       { transform: p + 'translate3d(0px,0px,0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)' }], { duration: ms }); };
   const mendarat = () => { root.classList.add('mendarat'); const p = 'perspective(1100px) ';
-    gerak(hp, [{ transform: p + 'translateZ(0px) rotateX(0deg)' }, { transform: p + 'translateZ(-70px) rotateX(7deg)', offset: .22 }, { transform: p + 'translateZ(18px) rotateX(-2deg)', offset: .55 }, { transform: p + 'translateZ(0px) rotateX(0deg)' }], { duration: 620, easing: 'ease-out' });
+    gerak(hp, [{ transform: p + 'translateZ(0px) rotateX(0deg)' }, { transform: p + 'translateZ(-70px) rotateX(7deg)', offset: .22 }, { transform: p + 'translateZ(18px) rotateX(-2deg)', offset: .55 }, { transform: p + 'translateZ(0px) rotateX(0deg)' }], { duration: 520, delay: 260, easing: 'ease-out' });
     document.querySelectorAll('.role').forEach((e, i) => gerak(e, [{ opacity: 0, transform: `translateX(${i ? 60 : -60}px)` }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 60, easing: 'cubic-bezier(.16,1,.3,1)' }));
     gerak($('.by'), [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 140, easing: 'cubic-bezier(.16,1,.3,1)' }); };
 
@@ -40,11 +40,14 @@
     root.classList.add('adegan'); if (!film) vid.style.display = 'none';
     if (!adegan) { await new Promise(r => { film.onended = r; setTimeout(r, 4000); }); return false; }
     return new Promise(done => {
-      let t = 0, last = 0, n = 0, berat = 0, a = false, b = false;
+      // waktu gambar yang benar-benar sudah tampil: di HP, jam video bisa lebih cepat daripada gambarnya
+      let tampil = 0; const rv = film && film.requestVideoFrameCallback, lihat = (_, m) => { tampil = m.mediaTime; film.requestVideoFrameCallback(lihat); }; if (rv) film.requestVideoFrameCallback(lihat);
+      let usai = 0, t = 0, last = 0, n = 0, berat = 0, a = false, b = false;
       requestAnimationFrame(function putar(now) {
         if (ended) return done(false);
-        if (film && film.currentTime < MULAI && !film.ended) return requestAnimationFrame(putar);
-        if (film && !n) film.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 620, easing: 'ease-in', fill: 'forwards' });
+        if (film && film.ended && !usai) usai = now;
+        if (film && !n && (rv ? tampil : film.currentTime) < MULAI && !(usai && now - usai > 500)) return requestAnimationFrame(putar);
+        if (film && !n) film.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, delay: 260, easing: 'ease-in', fill: 'forwards' });
         const d = last ? now - last : 0; last = now; t = Math.min(K.TUTUP, t + Math.min(d, 50) / 1000); // kalau tersendat, adegan melambat dan tidak melompat
         if (n++ > 4 && n < 60 && d > 26 && ++berat === 8) adegan.ringan(); // HP berat: turunkan ketajaman supaya tetap lancar
         adegan.render(t);
