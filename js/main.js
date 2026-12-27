@@ -79,13 +79,22 @@ $('#chat').innerHTML = `<div class="wa">${waHTML([['r', 'Makasih sudah mampir! ð
   if (calm) { list.insertAdjacentHTML('beforeend', CHAT.map(bub).join('')); return; }
   // jeda saat chat tidak terlihat, supaya baterai hemat
   const rest = async ms => { await wait(ms); while (document.hidden || heroE.classList.contains('off') || document.documentElement.classList.contains('intro')) await wait(400); };
-  // pesan lama bergeser naik dengan halus saat pesan baru masuk
+  // gambar chat disiapkan dulu, supaya tidak muncul belakangan di tengah gerakan
+  CHAT.forEach(c => { if (c[2]) { const i = new Image(); i.src = `img/${c[2]}.webp`; c.siap = i.decode().catch(() => {}); } });
+  // pesan lama bergeser naik dengan halus; gelembung titik (drop) melebar menjadi pesan, tanpa hilang dulu. Ukuran pecahan piksel, supaya tidak ada lompatan
+  const uk = (e, k) => parseFloat(getComputedStyle(e)[k]), o = { duration: 440, easing: 'cubic-bezier(.3,.7,.2,1)' };
   const put = (html, drop) => {
     while (list.children.length > 12) list.firstElementChild.remove();
-    const before = list.offsetHeight; drop?.remove(); list.insertAdjacentHTML('beforeend', html);
-    const e = list.lastElementChild, dy = list.offsetHeight - before, o = { duration: 380, easing: 'cubic-bezier(.2,.9,.25,1)' };
-    list.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], o);
-    e.animate([{ opacity: 0, scale: .8 }, { opacity: 1, scale: 1 }], o); return e;
+    const before = uk(list, 'height'), dw = drop && uk(drop, 'width'), dh = drop && uk(drop, 'height');
+    drop?.remove(); list.insertAdjacentHTML('beforeend', html);
+    const e = list.lastElementChild, dy = uk(list, 'height') - before;
+    list.animate([{ transform: `translateY(${dy}px)` }, { transform: 'translateY(0px)' }], o);
+    if (!drop) { e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' }); return e; }
+    const r = '-.45em round 0 .75em .75em .75em';
+    e.animate([{ clipPath: `inset(0px ${uk(e, 'width') - dw}px ${uk(e, 'height') - dh}px ${r}` + ')' }, { clipPath: `inset(0px 0px 0px ${r})` }], o);
+    [...e.children].forEach(c => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 90, fill: 'backwards', easing: 'ease-out' }));
+    drop.className = 'dots sisa'; e.append(drop); drop.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).finished.then(() => drop.remove(), () => {});
+    return e;
   };
   (async () => {
     list.insertAdjacentHTML('beforeend', CHAT.slice(0, 2).map(bub).join('')); await rest(1500);
@@ -93,11 +102,11 @@ $('#chat').innerHTML = `<div class="wa">${waHTML([['r', 'Makasih sudah mampir! ð
       for (const c of CHAT.slice(from)) {
         if (c[0] === 'me') { await rest(1100); put(bub(c)); await rest(500); continue; }
         st.textContent = 'mengetik...'; st.className = 'ty-on';
-        const dots = put('<div class="bb r dots"><s></s><s></s><s></s></div>'); await rest(700 + c[1].length * 14);
+        const dots = put('<div class="bb r dots"><s></s><s></s><s></s></div>'); await rest(700 + c[1].length * 14); await c.siap;
         st.textContent = 'online'; st.className = ''; put(bub(c), dots); await rest(650 + c[1].length * 16);
       }
       await rest(6000); await list.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished;
-      list.innerHTML = '<em>Hari ini</em>'; list.getAnimations().forEach(a => a.cancel()); await rest(500);
+      list.innerHTML = '<em>Hari ini</em>'; list.getAnimations().forEach(a => a.cancel()); list.animate([{ opacity: 0 }, { opacity: 1 }], 400); await rest(500);
     }
   })();
 })();
