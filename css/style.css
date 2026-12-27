@@ -248,4 +248,4 @@ main{overflow-x:clip}
 .in-3d{left:0;top:0;width:100%;height:100vh;height:100dvh;pointer-events:none;display:none}.adegan .in-3d{display:block}
 .in-vid{left:0;top:0;width:100%;height:100vh;height:100dvh;object-fit:cover;pointer-events:none;display:none;background:#000}.adegan .in-vid{display:block}
 .adegan .word{visibility:hidden}.adegan:not(.mendarat) .role,.adegan:not(.mendarat) .by{opacity:0}.adegan:not(.melesat) .mascot{opacity:0}
-.pas .lt,.pas .mascot,.melesat .mascot,.mendarat .mascot{animation:none}.mendarat .hero-burst{animation-delay:0s;animation-play-state:running!important}
+.pas .lt,.pas .mascot,.melesat .mascot,.mendarat .mascot{animation:none}.mendarat .hero-burst{animation-delay:.5s;animation-play-state:running!important}
