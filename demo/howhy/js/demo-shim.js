@@ -127,7 +127,7 @@ Coba tanyakan: *"Kenapa langit berwarna biru?"* atau *"Bagaimana cara kerja inte
     pembuat: `Aku dibuat oleh **Rafli Musthofa**, mahasiswa **Program Studi Teknik Informatika** 👨‍💻
 
 Kalau mau kenalan atau lihat karya-karya lainnya, mampir ke portofolionya:
-🔗 [rafli-mus.github.io](https://rafli-mus.github.io)`,
+🔗 [raflimusthofa.github.io](https://raflimusthofa.github.io)`,
     salam: `Halo juga! 😊 Aku HoWhy. Mau tanya apa hari ini? Aku paling suka pertanyaan yang diawali **"bagaimana"** atau **"kenapa"**.
 
 _(Ini versi demo — jawabannya disimulasikan.)_`,

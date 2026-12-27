@@ -1,10 +1,10 @@
 // ====== SEMUA ISI WEBSITE ADA DI SINI ======
-const SITE = 'https://rafli-mus.github.io/';
+const SITE = 'https://raflimusthofa.github.io/';
 const CONFIG = {
   name: 'Rafli Musthofa', initials: 'RM.',
   roleLeft: 'Fullstack Developer', roleRight: 'Android & AI Builder',
   cv: '',                       // isi mis. 'cv.pdf' -> tombol navbar otomatis jadi "CV ↓"
-  email: 'raflimusthofa9@gmail.com', ig: 'msthofaa_', github: 'rafli-mus',
+  email: 'raflimusthofa9@gmail.com', ig: 'msthofaa_', github: 'raflimusthofa',
   city: 'Banyuwangi, Indonesia',
   bio: ['Halo, saya Rafli, mahasiswa Teknik Informatika di Unmuh Jember. Saya senang membuat website dan aplikasi Android yang berangkat dari kebutuhan nyata di sekitar saya, dari kasir kedai sampai website pondok pesantren.',
         'Biasanya saya mengerjakan semuanya sendiri, mulai dari tampilan hingga database-nya. Saya masih terus belajar, dan proyek-proyek di bawah ini adalah bagian dari proses itu.'],
@@ -43,15 +43,15 @@ const APPS = [
   { name: 'FINORA', chip: 'Pencatat Keuangan', icon: 'wallet', color: '#3f9d6c', screen: 'a-finora', bar: '#f5f6f1', shots: 's-finora',
     about: ['Catat pemasukan dan pengeluaran, atur anggaran per kategori dengan peringatan, lalu lihat arus kasnya dalam grafik.', 'Datanya tersimpan offline di HP dengan SQLite.'],
     label: 'Dibuat dengan:', text: 'Flutter, Riverpod, dan Material 3, lengkap dengan mode terang dan gelap.',
-    tags: ['Flutter', 'Riverpod', 'SQLite'], apk: 'https://github.com/rafli-mus/finora/releases/latest/download/FINORA.apk', apkInfo: 'v1.0.0 · 20 MB', link: 'demo/finora/index.html', repo: 'finora' },
+    tags: ['Flutter', 'Riverpod', 'SQLite'], apk: 'https://github.com/raflimusthofa/finora/releases/latest/download/FINORA.apk', apkInfo: 'v1.0.0 · 20 MB', link: 'demo/finora/index.html', repo: 'finora' },
   { name: 'PATUNGAN', chip: 'Split Bill App', icon: 'coins', color: '#e8b33a', screen: 'a-patungan', bar: '#f4f2ee', shots: 's-patungan',
     about: ['Catat pengeluaran bersama saat trip, di kos, atau nongkrong, lalu aplikasi menghitung siapa transfer ke siapa.', 'Bisa dibagi rata, per nominal, atau per porsi.'],
     label: 'Algoritma:', text: 'Jumlah transfer dibuat sesedikit mungkin supaya tidak bolak-balik.',
-    tags: ['Flutter', 'SQLite', 'Algoritma'], apk: 'https://github.com/rafli-mus/arenix/releases/latest/download/Patungan.apk', apkInfo: 'v1.0.0 · 20 MB', link: 'demo/patungan/index.html', repo: 'arenix' },
+    tags: ['Flutter', 'SQLite', 'Algoritma'], apk: 'https://github.com/raflimusthofa/arenix/releases/latest/download/Patungan.apk', apkInfo: 'v1.0.0 · 20 MB', link: 'demo/patungan/index.html', repo: 'arenix' },
   { name: 'LOKALIN', chip: 'Etalase UMKM Lokal', icon: 'store', color: '#c65f30', screen: 'a-lokalin', bar: '#221c17', shots: 's-lokalin',
     about: ['Tempat mendaftarkan dan mencari UMKM di sekitar, mulai dari batik, kuliner, kopi, sampai kerajinan.', 'Pembeli bisa langsung menghubungi penjual lewat WhatsApp. Data UMKM di dalamnya masih contoh.'],
     label: 'Alur:', text: 'Pemilik usaha mengisi profil dan katalog lewat formulir 4 langkah.',
-    tags: ['Flutter', 'Material 3', 'Dart'], apk: 'https://github.com/rafli-mus/lokalin/releases/latest/download/LOKALIN.apk', apkInfo: 'v1.0.0 · 18 MB', link: 'demo/lokalin/index.html', repo: 'lokalin' },
+    tags: ['Flutter', 'Material 3', 'Dart'], apk: 'https://github.com/raflimusthofa/lokalin/releases/latest/download/LOKALIN.apk', apkInfo: 'v1.0.0 · 18 MB', link: 'demo/lokalin/index.html', repo: 'lokalin' },
   { name: 'SIBERSIH', chip: 'PWA Kampus UIMSYA', icon: 'leaf', color: '#1f9a4b', screen: 'a-sibersih', bar: '#0d6233',
     about: ['Tempat sampah penuh? Pindai QR-nya dan laporan langsung masuk, lengkap dengan foto bukti.', 'Tetap jalan saat offline, datanya terkirim sendiri begitu online lagi.'],
     label: 'Untuk pengelola:', text: 'Dashboard berisi grafik, peta kondisi, dan ekspor CSV.',
@@ -59,7 +59,7 @@ const APPS = [
   { name: 'DYNAMIC ISLAND', chip: 'Android System UI', icon: 'pill', color: '#8b5cf6', island: 1,
     about: ['Pil hitam di sekitar kamera yang melebar saat notifikasi masuk dan bisa ditekan, dibuat untuk Poco F7.', 'Sembunyi otomatis saat bermain game atau menonton video.'],
     label: 'Status:', text: 'APK terbaru dibangun otomatis lewat GitHub Actions.',
-    tags: ['Java', 'Accessibility', 'Overlay'], apk: 'https://github.com/rafli-mus/DynamicIsland/releases/latest/download/DynamicIsland.apk', apkInfo: 'Android 8+', repo: 'DynamicIsland' },
+    tags: ['Java', 'Accessibility', 'Overlay'], apk: 'https://github.com/raflimusthofa/DynamicIsland/releases/latest/download/DynamicIsland.apk', apkInfo: 'Android 8+', repo: 'DynamicIsland' },
 ];
 
 const WEBS = [

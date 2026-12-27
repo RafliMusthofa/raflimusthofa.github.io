@@ -40,7 +40,7 @@ function siteFooter() {
         col('Perusahaan', [['/about', 'Tentang'], ['/features', 'Fitur'], ['/faq', 'FAQ'], ['/contact', 'Kontak']]),
         col('Legal', [['/terms', 'Syarat & Ketentuan'], ['/privacy', 'Kebijakan Privasi']])),
       h('div.ft-bottom', h('span', `© ${new Date().getFullYear()} ${brandName()}. Semua hak dilindungi.`),
-        h('span.ft-right', h('span.ft-made', 'Dibuat dengan ', h('b', '❤'), ' di Indonesia'), h('i.ft-sep', '·'), h('a.ft-dev2', { href: 'https://github.com/rafli-mus', target: '_blank', rel: 'noopener noreferrer', title: 'GitHub developer' }, h('code', '</>'), 'GitHub developer')))),
+        h('span.ft-right', h('span.ft-made', 'Dibuat dengan ', h('b', '❤'), ' di Indonesia'), h('i.ft-sep', '·'), h('a.ft-dev2', { href: 'https://github.com/raflimusthofa', target: '_blank', rel: 'noopener noreferrer', title: 'GitHub developer' }, h('code', '</>'), 'GitHub developer')))),
     h('div.ft-word', { 'aria-hidden': 'true' }, 'HoWhy'));
 }
 const siteLayout = {

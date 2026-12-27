@@ -495,7 +495,7 @@
         ${honestNote('LAGZERO bekerja tanpa root, tanpa VPN/proxy palsu, tanpa Accessibility. Semua optimasi dapat dijelaskan. Tidak ada klaim yang tak bisa dibuktikan.')}
         <div class="credit">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 22.9c.6.1.8-.25.8-.56v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.1c0 .31.2.66.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-          Dikembangkan oleh <a href="https://github.com/rafli-mus" rel="noopener">@rafli-mus</a>
+          Dikembangkan oleh <a href="https://github.com/raflimusthofa" rel="noopener">@raflimusthofa</a>
         </div>
       `;
     },
