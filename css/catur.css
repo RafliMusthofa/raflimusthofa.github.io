@@ -35,7 +35,7 @@ mark{background:none;color:#fffaf0;padding:0;margin:0}.big,.split,.web h3,.more 
 .hz-bdk{flex:none;align-self:flex-end;height:66vh;margin-bottom:9vh;margin-right:-1vw}
 .hz-card .fr{border:1px solid var(--bd);border-radius:14px;box-shadow:var(--jatuh)}.hz-card.mz .im img{border:1px solid var(--bd);box-shadow:0 12px 24px #0009}.hz-card .bar,.win .bar{border-bottom:1px solid #ece6da1c;background:#111110}.bar i,.bar i:first-child{border:0;background:#4a4742}
 /* bidak tersusun mengikuti guliran */
-.sus{position:relative;z-index:2;height:calc(var(--vh)*3.6);background:#050505}.sus-pin{position:sticky;top:0;height:var(--vh);overflow:hidden;background:#050505}
+.sus{position:relative;z-index:2;height:calc(var(--vh)*4.4);background:#050505}.sus-pin{position:sticky;top:0;height:var(--vh);overflow:hidden;background:#050505}
 .sus canvas{position:absolute;inset:0;width:100%;height:100%}.sus-pin:after{content:"";position:absolute;inset:0;background:linear-gradient(#050505,#050505e0 20%,#050505c4 29%,#05050500 48% 80%,#0a0a0a);pointer-events:none}
 .sus-t{position:absolute;z-index:1;left:var(--g);right:var(--g);top:15vh;perspective:900px}.sus-t p{position:absolute;left:0;top:0;max-width:13ch;font-size:clamp(36px,5vw,78px);font-weight:600;font-stretch:116%;letter-spacing:-.03em;line-height:1.04;color:#b8b3a9;opacity:0;transform:translateY(50px) rotateX(-55deg);transform-origin:50% 0;transition:opacity .45s,transform .8s cubic-bezier(.16,1,.3,1)}
 .sus-t b{color:#fffaf0;font-weight:650;display:block}.sus-t p.on{opacity:1;transform:none}.sus-t p.lewat{transform:translateY(-50px) rotateX(55deg)}

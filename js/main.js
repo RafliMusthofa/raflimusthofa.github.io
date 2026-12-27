@@ -180,37 +180,47 @@ ring.onpointerup = ring.onpointercancel = drop;
 new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); $$('img', ring).forEach(m => { m.loading = 'eager'; m.decode?.().catch(() => {}); }); } }, { rootMargin: '150% 0px' }).observe(ring);
 
 /* ---------- bidak tersusun mengikuti guliran (gambar: tools/catur-hd/susun.py) ---------- */
-// Gambar di sekitar posisi sekarang dibuka lebih dulu di luar jalur utama (ImageBitmap), dan dua gambar bersebelahan dilebur, jadi gerakannya menerus.
-const sus = $('.sus'), susC = $('#susun'), susX = susC.getContext('2d', { alpha: false }), susT = $$('.sus-t p'), susB = $('.sus-b b'), SN = 95, SJ = 14;
-let susD = '', susF = [], susM = [], susBuka = 0, susP = -1, susKunci = '', susN = -1;
-const susSiap = i => { for (let k = 0; k < SN; k++) for (const j of [i - k, i + k]) if (susM[j]?.width) return j; return -1; };
+// Gerakannya memakai pegas dengan batas kecepatan, jadi guliran jari yang tersentak tetap menjadi gerakan yang mengalir.
+// SUSJ = besar gerak antara dua gambar bersebelahan (dibuat oleh rakit.py): waktu dibagi menurut gerak, supaya kecepatannya rata dari awal sampai akhir.
+const SUSJ = { h: [23,30,37,42,45,47,47,47,45,43,41,39,38,38,37,37,66,67,68,68,68,67,66,66,65,65,65,65,64,63,62,61,60,61,60,60,60,59,57,57,57,57,58,59,59,59,59,59,59,58,57,57,58,58,58,58,58,58,59,59,59,58,57,56,56,55,55,55,54,54,55,55,56,56,57,56,57,57,59,59,60,60,59,59,58,58,58,58,57,57,58,58,59,59,60,60,60,60,60,60,60,60,59,59,58,58,58,58,58,58,58,58,58,58,57,57,58,58,58,58,57,57,57,56,57,56,56,56,56,55,54,54,54,54,54,54,54,54,53,53,54,53,53,52,53,52,52,51,51,50,49,48,48,48,47,46,46,46,45,45,44,43,43,42,42,42,41,41,40,40,71,69,66,64,61,58,55,52,49,45,42,38,35], d: [24,32,40,46,52,55,57,58,57,55,53,51,50,49,48,49,49,50,50,50,50,50,50,51,51,50,49,48,48,47,46,46,45,44,44,43,43,43,42,42,42,41,41,41,40,40,40,39,39,39,38,38,37,37,37,36,36,36,35,35,64,64,62,62,60,59,58,57,56,56,56,55,56,56,55,55,55,55,55,56,55,56,55,54,54,53,53,53,52,51,52,53,53,53,53,54,55,54,55,55,55,55,56,56,56,57,56,56,55,54,54,54,55,55,55,55,56,56,56,55,55,55,54,54,53,52,52,51,51,51,52,53,53,53,52,52,52,51,51,50,50,50,49,49,48,48,47,47,46,46,46,46,46,47,46,47,46,46,46,46,45,45,45,45,44,44,44,43,43,43,43,43,43,43,42,43,42,42,42,42,42,42,41,40,40,40,40,39,39,38,37,37,66,64,62,59,57,54,51,48,46,43,40,37,34] };
+const SUSW = Object.fromEntries(Object.entries(SUSJ).map(([k, g]) => { let n = 0; const w = [0, ...g.map(x => n += x)]; return [k, w.map(x => x / n)]; }));
+const sus = $('.sus'), susC = $('#susun'), susX = susC.getContext('2d', { alpha: false }), susT = $$('.sus-t p'), susB = $('.sus-b b');
+let susD = '', susW = SUSW.h, SN = susW.length, susF = [], susM = [], susBuka = 0, susP = -1, susV = 0, susKunci = '', susN = -1;
+// posisi 0..1 -> nomor gambar (pecahan)
+const susNo = p => { let a = 0, b = SN - 1; while (b - a > 1) { const m = (a + b) >> 1; susW[m] <= p ? a = m : b = m; } return a + clamp((p - susW[a]) / (susW[b] - susW[a])); };
 function susLukis(m, alfa) { const w = susC.width, h = susC.height, s = Math.max(w / m.width, h / m.height), dw = m.width * s, dh = m.height * s; susX.globalAlpha = alfa; susX.drawImage(m, (w - dw) / 2, (h - dh) / 2, dw, dh); }
 function susGambar() {
-  if (susP < 0) return; const f = susP * (SN - 1), i = Math.floor(f), t = Math.round((f - i) * 20) / 20;
-  let a = i, b = i + 1, c = t; if (!susM[a]?.width || (c && !susM[b]?.width)) { a = susSiap(Math.round(f)); c = 0; }
-  const kunci = a + '/' + c; if (a >= 0 && kunci !== susKunci) { susKunci = kunci; susLukis(susM[a], 1); if (c) susLukis(susM[b], c); }
+  if (susP < 0) return; const f = susNo(susP); let a = Math.floor(f), b = Math.ceil(f);
+  while (a >= 0 && !susM[a]?.width) a--; while (b < SN && !susM[b]?.width) b++;
+  if (a >= 0 || b < SN) {
+    let c = 0; if (a < 0) a = b; else if (b < SN && b > a) { const t = (f - a) / (b - a); if (b - a < 3) c = Math.round(t * 20) / 20; else if (t > .5) a = b; }
+    const kunci = a + '/' + b * !!c + '/' + c; if (kunci !== susKunci) { susKunci = kunci; susLukis(susM[a], 1); if (c) susLukis(susM[b], c); }
+  }
   const n = susP < .3 ? 0 : susP < .72 ? 1 : 2; if (n !== susN) { susN = n; susT.forEach((e, k) => { e.classList.toggle('on', k === n); e.classList.toggle('lewat', k < n); }); }
   susB.style.transform = `scaleX(${susP.toFixed(4)})`;
 }
-// buka gambar terdekat dulu, tutup yang sudah jauh supaya memori HP tetap kecil
+// buka gambar yang akan dilewati lebih dulu (searah gerakan; saat cepat, berselang), tutup yang sudah jauh supaya memori HP tetap kecil
 function susAtur() {
-  if (!susD) return; const p = Math.round(Math.max(0, susP) * (SN - 1)), d = susD;
-  susM.forEach((m, i) => { if (m?.width && Math.abs(i - p) > SJ + 6 && i % 16) { m.close(); susM[i] = null; } });
-  for (let k = 0; k <= SJ && susBuka < 4; k++) for (const i of k ? [p + k, p - k] : [p]) if (susF[i] && !susM[i] && susBuka < 4) {
-    susBuka++; susM[i] = {}; createImageBitmap(susF[i]).then(m => { if (susD === d) susM[i] = m; else m.close(); }, () => { if (susD === d) susF[i] = null; }).finally(() => { susBuka--; susGambar(); susAtur(); }); }
+  if (!susD) return; const d = susD, p = Math.round(susNo(Math.max(0, susP))), ar = susV < 0 ? -1 : 1, L = Math.abs(susV) * SN > 75 ? 2 : 1;
+  susM.forEach((m, i) => { const j = (i - p) * ar; if (m?.width && (j > 26 || j < -12) && i % 16) { m.close(); susM[i] = null; } });
+  const buka = i => { if (susBuka > 3 || !susF[i] || susM[i]) return; susBuka++; susM[i] = {};
+    createImageBitmap(susF[i]).then(m => { if (susD === d) susM[i] = m; else m.close(); }, () => { if (susD === d) susF[i] = susM[i] = null; }).finally(() => { susBuka--; susGambar(); susAtur(); }); };
+  const p0 = p - p % L; for (let k = 0; k <= 20 && susBuka < 4; k += L) buka(p0 + k * ar); for (let k = 1; k <= 6 && susBuka < 4; k++) buka(p - k * ar);
 }
 function susMuat() {
-  const d = innerWidth / innerHeight < .9 ? 'h' : 'd'; if (susD === d) return; susM.forEach(m => m?.close?.()); susD = d; susF = []; susM = []; susKunci = '';
+  const d = innerWidth / innerHeight < .9 ? 'h' : 'd'; if (susD === d) return; susM.forEach(m => m?.close?.()); susD = d; susW = SUSW[d]; SN = susW.length; susF = []; susM = []; susKunci = '';
   // urutan loncat (0, 16, 32, ... lalu sisanya) supaya gerakan sudah bisa dilihat walau jaringan lambat
   const urut = calm ? [SN - 1] : [16, 8, 4, 2, 1].flatMap((s, q) => [...Array(SN).keys()].filter(i => i % s === 0 && (!q || i % (s * 2))));
-  const ambil = async () => { while (urut.length && susD === d) { const i = urut.shift(); try { const r = await fetch(`img/bidak/${d}${String(i).padStart(2, '0')}.webp`); if (!r.ok) continue; const b = await r.blob(); if (susD !== d) return; susF[i] = b;
+  const ambil = async () => { while (urut.length && susD === d) { const i = urut.shift(); try { const r = await fetch(`img/papan/${d}${String(i).padStart(3, '0')}.webp`); if (!r.ok) continue; const b = await r.blob(); if (susD !== d) return; susF[i] = b;
     if (i % 16 === 0 || calm) { const m = await createImageBitmap(b); if (susD !== d || susM[i]?.width) m.close(); else { susM[i] = m; susGambar(); } } susAtur(); } catch {} } };
   for (let k = 0; k < 6; k++) ambil();
 }
-// dipanggil tiap frame: posisi mengejar guliran dengan halus, lalu berhenti tepat di satu gambar supaya tajam
-function susJalan(p, dt) {
-  const to = Math.round(p * (SN - 1)) / (SN - 1); if (susP === to) return;
-  susP = susP < 0 || Math.abs(to - susP) > .6 ? to : susP + (to - susP) * (1 - Math.exp(-dt / 110)); if (Math.abs(to - susP) < .0006) susP = to; susGambar(); susAtur();
+// dipanggil tiap frame: pegas teredam kritis (tidak memantul), paling cepat satu adegan penuh dalam 1,8 detik
+function susJalan(p, dt, baru) {
+  if (susP < 0 || baru) { susP = p; susV = 0; } else if (susP === p) return;
+  else { const s = dt / 1000, w = 8.5, e = Math.exp(-w * s), j = susP - p, q = (susV + w * j) * s; let n = p + (j + q) * e, v = (susV - w * q) * e; const m = .55 * s;
+    if (Math.abs(n - susP) > m) { v = .55 * Math.sign(n - susP); n = susP + m * Math.sign(n - susP); } susP = clamp(n); susV = v; if (Math.abs(p - susP) < .0002 && Math.abs(v) < .002) { susP = p; susV = 0; } }
+  susGambar(); susAtur();
 }
 const susUkur = () => { const r = Math.min(devicePixelRatio || 1, small.matches ? 1.5 : 1.25); const w = Math.round(susC.clientWidth * r), h = Math.round(susC.clientHeight * r); if (susC.width !== w || susC.height !== h) { susC.width = w; susC.height = h; susKunci = ''; } if (susD) susMuat(); if (calm) susP = 1; susGambar(); };
 new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); susMuat(); } }, { rootMargin: '250% 0px' }).observe(sus);
@@ -248,7 +258,7 @@ function cache() {
   dirty = true;
 }
 const sheetTop = (i, y) => Math.max(P.sheets[i].y - y, P.sheets[i].stick), topOf = (b, y) => sheetTop(b.k, y) + b.off, pr = (top, h) => clamp(-top / Math.max(1, h - H));
-let lastT = 0, lastY = scrollY, sy = scrollY, seen = NaN, sway = 0, vel = 0, navOn = null, hzTxt = '', px = 0, py = 0, mx = 0, my = 0;
+let susL = false, lastT = 0, lastY = scrollY, sy = scrollY, seen = NaN, sway = 0, vel = 0, navOn = null, hzTxt = '', px = 0, py = 0, mx = 0, my = 0;
 if (!calm && matchMedia('(pointer:fine)').matches) pin.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / H - .5; }, { passive: true });
 // HP: isi beranda ikut miring mengikuti gerakan tangan (posisi pegang biasa dianggap tegak)
 if (!calm && matchMedia('(pointer:coarse)').matches) { let g0 = null, b0 = 0; addEventListener('deviceorientation', e => { if (e.gamma === null || scrollY > H * 2.5) return; if (g0 === null) { g0 = e.gamma; b0 = e.beta; } g0 += (e.gamma - g0) * .012; b0 += (e.beta - b0) * .012; mx = clamp((e.gamma - g0) / 45, -.5, .5); my = clamp((e.beta - b0) / 45, -.5, .5); }, { passive: true }); }
@@ -262,7 +272,7 @@ function frame(t) {
   // galeri tetap bergerak saat digeser atau ditekan
   const gt = P.gal.y - sy; if (gt < H && gt + P.gal.h > 0) { gScroll = pr(gt, P.gal.h) * (N - 1); ringDraw(dt); }
   // adegan catur punya penghalus sendiri, jadi tetap meluncur sebentar setelah guliran berhenti
-  const st = P.sus.y - sy; if (!calm && (susP < 0 || (st < H && st + P.sus.h > 0))) susJalan(clamp((pr(st, P.sus.h) - .03) / .9), dt);
+  const st = P.sus.y - sy; const sl = st < H && st + P.sus.h > 0; if (!calm && (susP < 0 || sl)) susJalan(clamp((pr(st, P.sus.h) - .03) / .9), dt, !susL); susL = sl;
   const inHero = y < P.hero.h, moved = Math.abs(mx - px) + Math.abs(my - py) > .001;
   if (inHero && (moved || dirty || seen !== sy)) { const e = 1 - Math.exp(-dt / 160); px += (mx - px) * e; py += (my - py) * e; const p = pr(P.hero.y - sy, P.hero.h);
     masc.style.translate = `calc(-50% + ${(px * 22).toFixed(2)}px) ${(py * 8).toFixed(2)}px`; masc.style.transform = `perspective(900px) rotateX(${(-py * 26).toFixed(2)}deg) rotateY(${(px * 40).toFixed(2)}deg)`;
