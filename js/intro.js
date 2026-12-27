@@ -17,16 +17,16 @@
   // video diunduh utuh dulu supaya tidak tersendat; null = lewati bagian catur
   const muat = async () => { try { const r = await fetch(window.__catur); if (!r.ok) return null; vid.src = URL.createObjectURL(await r.blob()); vid.load();
     await new Promise((y, n) => { vid.oncanplaythrough = y; vid.onerror = n; }); return vid; } catch { return null; } };
-  const MASUK = .85, SURUT = 2150, LAJU = 1.2, NAIK = .5; // detik video saat huruf mulai masuk, lama video meredup sampai hilang (ms), kecepatan adegan huruf, detik adegan saat HP mulai naik
+  const MASUK = .85, SURUT = 2150, LAJU = 1.2, NAIK = .4, LAMA_HP = 3700; // detik video saat huruf mulai masuk, lama video meredup sampai hilang (ms), kecepatan adegan huruf, detik adegan saat HP mulai naik, lama HP naik lalu turun (ms; turunnya berlanjut sesudah tirai intro dibuka)
   const surut = () => vid.animate([{ opacity: 1, easing: 'ease-out' }, { opacity: .6, offset: .4 }, { opacity: .5, offset: .7, easing: 'ease-in-out' }, { opacity: 0 }], { duration: SURUT, fill: 'forwards' });
   const gerak = (e, k, o) => { if (e) anim.push(e.animate(k, { fill: 'backwards', ...o })); };
   // HP naik dari bawah layar, melambat di puncak, lalu turun halus ke tempatnya: satu gerakan tanpa hentakan (kecepatan nol di puncak dan di akhir).
   // Yang digerakkan bungkusnya, jadi kemiringan dari sensor/mouse (.mascot) dan ayunan (.hp) tetap menyambung saat gerakan selesai.
   const naik = document.createElement('div'); naik.style.cssText = 'position:absolute;inset:0;will-change:transform'; naik.append(...hp.childNodes); hp.append(naik);
-  const melesat = ms => { root.classList.add('melesat'); const p = 'perspective(1100px) ', atas = hp.offsetTop, puncak = Math.max(H * .14, atas - H * .06);
+  const melesat = ms => { root.classList.add('melesat'); const p = 'perspective(1100px) ', atas = hp.offsetTop, puncak = Math.min(H * .2, atas - H * .08);
     gerak(naik, [
-      { transform: p + `translate3d(0px,${H - atas + 60}px,0px) rotateX(-24deg) rotateY(-34deg) rotateZ(9deg)`, easing: 'cubic-bezier(.22,.7,.4,1)' },
-      { transform: p + `translate3d(0px,${-puncak}px,0px) rotateX(8deg) rotateY(14deg) rotateZ(-4deg)`, offset: .44, easing: 'cubic-bezier(.45,0,.2,1)' },
+      { transform: p + `translate3d(0px,${H - atas + 60}px,0px) rotateX(-12deg) rotateY(-20deg) rotateZ(5deg)`, easing: 'cubic-bezier(.3,.3,.4,1)' },
+      { transform: p + `translate3d(0px,${-puncak}px,0px) rotateX(4deg) rotateY(7deg) rotateZ(-2deg)`, offset: .48, easing: 'cubic-bezier(.37,0,.5,1)' },
       { transform: p + 'translate3d(0px,0px,0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)' }], { duration: ms }); };
   const mendarat = () => { root.classList.add('mendarat');
     document.querySelectorAll('.role').forEach((e, i) => gerak(e, [{ opacity: 0, transform: `translateX(${i ? 60 : -60}px)` }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 60, easing: 'cubic-bezier(.16,1,.3,1)' }));
@@ -52,7 +52,7 @@
         const d = last ? now - last : 0; last = now; t = Math.min(K.TUTUP, t + Math.min(d, 50) / 1000 * LAJU); // kalau tersendat, adegan melambat dan tidak melompat
         if (n++ > 4 && n < 60 && d > 26 && ++berat === 8) adegan.ringan(); // HP berat: turunkan ketajaman supaya tetap lancar
         adegan.render(t);
-        if (!a && t >= NAIK) { a = true; melesat((K.TUTUP - t) * 1000 / LAJU); } if (!b && t >= K.BENTUR) { b = true; mendarat(); }
+        if (!a && t >= NAIK) { a = true; melesat(LAMA_HP); } if (!b && t >= K.BENTUR) { b = true; mendarat(); }
         t >= K.TUTUP ? done(true) : requestAnimationFrame(putar);
       });
     });
