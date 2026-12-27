@@ -5,22 +5,22 @@ const ICON = (() => {
   const st = b => s('-6 -6 112 112', `<g stroke="#fff" stroke-width="13" fill="#fff">${b.replace(/(fill|stroke|stroke-width)="[^"]*"/g, '')}</g><g fill="#ececea">${b}</g>`, 'stk');
   const burst = (n, R, r, c = 50) => { let p = ''; for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n - Math.PI / 2, q = i % 2 ? r : R; p += (i ? 'L' : 'M') + (c + q * Math.cos(a)).toFixed(1) + ' ' + (c + q * Math.sin(a)).toFixed(1); } return p + 'Z'; };
   let pins = ''; for (const v of [32, 44, 56, 68]) pins += `<path d="M${v} 20V8M${v} 80V92M20 ${v}H8M80 ${v}H92"/>`;
-  // bidak catur hasil render (tools/catur-hd/aset.py)
-  const bdk = n => `<img class="bdk" src="img/b-${n}.webp" alt="" loading="lazy" decoding="async">`;
+  // objek 3D hasil render (tools/catur-hd/benda.py); bidak catur hanya tampil di animasi masuk dan adegan .sus; versi berbidak: tools/lama/catur-isi
+  const bdk = n => `<img class="bdk" src="img/o-${n}.webp" alt="" loading="lazy" decoding="async">`;
   return {
     unduh: s('0 0 24 24', '<g stroke-width="1.7" stroke="#ece6da"><path d="M12 4V15M7.5 10.5L12 15L16.5 10.5M5 19.5H19"/></g>'),
     curl: s('0 0 90 50', '<path d="M4 22C22 2 52 4 48 20C45 33 26 28 32 15C40 2 72 14 80 40M66 36L81 42L86 26"/>'),
-    camera: bdk('ratu'),
-    mega: bdk('raja'),
-    phone3d: bdk('pion'),
-    code3d: bdk('gajah'),
-    cup: bdk('benteng'),
-    bag: bdk('ratu'),
-    laptop: bdk('pion'),
-    rocket: bdk('gajah'),
-    chipS: bdk('benteng'),
-    trophy: bdk('ratu'),
-    cap: bdk('raja'),
+    camera: bdk('kode'),
+    mega: bdk('orbit'),
+    phone3d: bdk('hp'),
+    code3d: bdk('kode'),
+    cup: bdk('grafik'),
+    bag: bdk('kursor'),
+    laptop: bdk('terminal'),
+    rocket: bdk('kursor'),
+    chipS: bdk('orbit'),
+    trophy: bdk('grafik'),
+    cap: bdk('kode'),
     ig: s('0 0 24 24', '<g stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.6" cy="7.4" r=".6"/></g>'),
     arrow: '<svg viewBox="0 0 20 20" class="ar" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10H14M10.5 6.5L14 10L10.5 13.5" fill="none" stroke-width="1.6"/></svg>',
     cursor: '<svg viewBox="0 0 24 28" class="cur" aria-hidden="true"><path d="M3 2L21 15L12.5 16.5L17 25L13 27L8.6 18.4L3 24Z" fill="#fff" stroke="#0b0f0e" stroke-width="1.6" stroke-linejoin="round"/></svg>',
