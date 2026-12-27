@@ -133,7 +133,7 @@ fab.onclick = () => setMenu(!menu.classList.contains('on')); addEventListener('k
 // posisi asli (elemen sticky dihitung dari alur dokumennya)
 function flowTop(el) { const st = $('#stack'); if (el.parentElement === st) { let y = st.getBoundingClientRect().top + scrollY; for (const c of st.children) { if (c === el) break; y += c.offsetHeight + parseFloat(getComputedStyle(c.nextElementSibling).marginTop); } return y; } return el.getBoundingClientRect().top + scrollY; }
 const go = (id, now) => { const el = document.getElementById(id); if (!el) return; const y = id === 'home' ? 0 : flowTop(el) - (el.matches('.folder') ? 52 : 0); if (lenis) lenis.scrollTo(y, { immediate: now, duration: 1.4 }); else scrollTo({ top: y, behavior: now || calm ? 'instant' : 'smooth' }); };
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); setMenu(false); const id = a.getAttribute('href').slice(1); history.replaceState(null, '', '#' + id); go(id); });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); setMenu(false); const id = a.getAttribute('href').slice(1); go(id); /* alamat sengaja tidak diberi #bagian: dengan # animasi masuk dilewati saat dimuat ulang */ });
 
 /* ---------- benda yang berpindah antar proyek ---------- */
 function traveller(box, el, slotSel, onSwap, spin, ay = .5) {
