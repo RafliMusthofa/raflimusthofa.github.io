@@ -90,9 +90,9 @@ mark{background:none;color:#fffaf0;padding:0;margin:0}.big,.split,.web h3,.more 
 /* objek 3D (bentuknya lebih lebar daripada bidak) */
 .fd .ob{width:62%;height:auto;right:-5%;bottom:-3%}.fd .ob .bdk{width:100%;height:auto}.fd:nth-child(1) .ob{width:40%;right:2%}
 .f-obj{height:clamp(130px,16vw,240px)}.hz-bdk{height:34vh;margin-bottom:30vh;margin-right:1vw}
-.hs{height:clamp(110px,20vh,200px);animation:apung 6s ease-in-out infinite alternate}.meg{animation-delay:-3s}@keyframes apung{to{translate:0 -14px}}
+.hs{height:clamp(110px,20vh,200px);animation:melayang 6s ease-in-out infinite alternate}.meg{animation-delay:-3s}@keyframes melayang{to{translate:0 -14px}}
 .stick{height:clamp(100px,10vw,150px)}.trav.st{height:140px;margin:-104px 0 0 calc(-70px - 17vw)}.cell .raja{height:auto;width:62%;max-width:190px}.cell .raja .bdk{width:100%;height:auto}
 .srv h3 span{height:1.35em;vertical-align:-.35em;margin-left:.2em}
-.ty-o{position:absolute;z-index:-1;height:auto;filter:drop-shadow(0 18px 16px #000b);animation:apung 6s ease-in-out infinite alternate}.ty-o.a{width:min(21vw,300px);left:48%;bottom:13%}.ty-o.b{width:min(15vw,220px);left:3%;bottom:22%;animation-delay:-3s}
+.ty-o{position:absolute;z-index:-1;height:auto;filter:drop-shadow(0 18px 16px #000b);animation:melayang 6s ease-in-out infinite alternate}.ty-o.a{width:min(21vw,300px);left:48%;bottom:13%}.ty-o.b{width:min(15vw,220px);left:3%;bottom:22%;animation-delay:-3s}
 @media(max-width:820px){.f-head.center .f-obj,.f-head.hweb .f-obj,.f-head.one .f-obj{height:104px}.hz-bdk{height:150px;margin:0}.hs{height:92px}.stick{height:104px}.fd .ob{height:auto}.ty-o.a{width:150px;left:3%;bottom:30%}.ty-o.b{display:none}}
 .in-3d{opacity:0}
