@@ -101,3 +101,8 @@ mark{background:none;color:#fffaf0;padding:0;margin:0}.big,.split,.web h3,.more 
 .in-nama{position:absolute;left:0;right:0;bottom:0;padding:34vh 5vw calc(100lvh - var(--vh) + 74px);text-align:center;pointer-events:none;color:#f5f5f3;font-weight:900;font-stretch:125%;white-space:nowrap;font-size:min(11.8vw,11vh);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;background:linear-gradient(transparent,rgba(4,4,4,.62) 45%,rgba(4,4,4,.92))}
 .in-nama p{margin:0;overflow:hidden;padding:.06em .05em 0}.in-nama i{display:inline-block;font-style:normal;will-change:transform}
 @media(min-width:821px){.in-nama{font-size:min(8vw,15vh);padding-bottom:70px}.in-nama p{display:inline-block;margin:0 .14em;vertical-align:top}}
+
+/* galeri: tinggi keterangan tetap (cukup untuk judul 2 baris + teks 2 baris), supaya judul, gambar, dan tombol tidak naik-turun saat berganti project */
+.gal-cap{height:calc(clamp(22px,2.2vw,34px)*1.2 + 34px);align-items:flex-start}
+@media(max-width:820px){.gal-cap{height:92px}.gal-cap h3,.gal-cap p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.gal-cap>div{min-width:0}}
+@media(max-width:820px) and (max-height:700px){.gal-cap{height:76px}.gal-pin{gap:22px}}

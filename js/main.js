@@ -168,8 +168,12 @@ function ringDraw(dt) {
   const raw = gScroll + gOff, target = drag || gStill < 110 ? raw : Math.round(raw), w = drag ? 48 : gStill < 110 ? 16 : 9, s = dt / 1000, x = gCur - target, j = (gVel + w * x) * s, e = Math.exp(-w * s);
   gVel = (gVel - w * j) * e; gCur = target + (x + j) * e; if (calm || (Math.abs(target - gCur) < .0008 && Math.abs(gVel) < .01)) { gCur = target; gVel = 0; }
   if (gCur === gLast) return; gLast = gCur; const c = Math.round(gCur);
-  figs.forEach((f, i) => { let d = ((i - gCur) % N + N * 1.5) % N - N / 2; const on = Math.abs(d) < 4.7; f.style.visibility = on ? '' : 'hidden'; if (on) f.style.transform = `translateZ(${-gR}px) rotateY(${d * TH}deg) translateZ(${gR}px)`; f.style.zIndex = 20 - Math.round(Math.abs(d)); f.classList.toggle('c', i === ((c % N) + N) % N); });
-  const k = ((c % N) + N) % N; $('#galCount').textContent = `${String(k + 1).padStart(2, '0')} / ${N}`; $('#galBar').style.transform = `scaleX(${(k + 1) / N})`; if (k !== gK) { gK = k; const g = GI(GALLERY[k]); $('#galT').textContent = g[0]; $('#galD').textContent = g[1]; $('#galL').href = g[2]; } }
+  // hanya kartu yang terlihat yang digambar, dan hanya yang berubah yang ditulis: ringan untuk layar 120 Hz
+  const k = ((c % N) + N) % N, lihat = small.matches ? 2.2 : 4.7;
+  figs.forEach((f, i) => { const d = ((i - gCur) % N + N * 1.5) % N - N / 2, on = Math.abs(d) < lihat, z = 20 - Math.round(Math.abs(d));
+    if (on !== f._on) f.style.visibility = (f._on = on) ? '' : 'hidden'; if (!on) return;
+    f.style.transform = `translateZ(${-gR}px) rotateY(${d * TH}deg) translateZ(${gR}px)`; if (z !== f._z) f.style.zIndex = f._z = z; });
+  if (k !== gK) { figs[gK]?.classList.remove('c'); figs[k].classList.add('c'); gK = k; const g = GI(GALLERY[k]); $('#galCount').textContent = `${String(k + 1).padStart(2, '0')} / ${N}`; $('#galBar').style.transform = `scaleX(${(k + 1) / N})`; $('#galT').textContent = g[0]; $('#galD').textContent = g[1]; $('#galL').href = g[2]; } }
 $('#gPrev').onclick = () => gOff = Math.round(gScroll + gOff) - 1 - gScroll; $('#gNext').onclick = () => gOff = Math.round(gScroll + gOff) + 1 - gScroll;
 let drag = null;
 ring.onpointerdown = e => { if (drag || e.button) return; gOff = gCur - gScroll; drag = { id: e.pointerId, x: e.clientX, off: gOff, from: Math.round(gCur), px: e.clientX, pt: e.timeStamp, v: 0 }; ring.setPointerCapture(e.pointerId); };
