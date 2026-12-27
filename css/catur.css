@@ -96,3 +96,8 @@ mark{background:none;color:#fffaf0;padding:0;margin:0}.big,.split,.web h3,.more 
 .ty-o{position:absolute;z-index:-1;height:auto;filter:drop-shadow(0 18px 16px #000b);animation:melayang 6s ease-in-out infinite alternate}.ty-o.a{width:min(21vw,300px);left:48%;bottom:13%}.ty-o.b{width:min(15vw,220px);left:3%;bottom:22%;animation-delay:-3s}
 @media(max-width:820px){.f-head.center .f-obj,.f-head.hweb .f-obj,.f-head.one .f-obj{height:104px}.hz-bdk{height:150px;margin:0}.hs{height:92px}.stick{height:104px}.fd .ob{height:auto}.ty-o.a{width:150px;left:3%;bottom:30%}.ty-o.b{display:none}}
 .in-3d{opacity:0}
+
+/* nama di animasi masuk (js/intro.js) */
+.in-nama{position:absolute;left:0;right:0;bottom:0;padding:34vh 5vw calc(100lvh - var(--vh) + 74px);text-align:center;pointer-events:none;color:#f5f5f3;font-weight:900;font-stretch:125%;white-space:nowrap;font-size:min(11.8vw,11vh);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;background:linear-gradient(transparent,rgba(4,4,4,.62) 45%,rgba(4,4,4,.92))}
+.in-nama p{margin:0;overflow:hidden;padding:.06em .05em 0}.in-nama i{display:inline-block;font-style:normal;will-change:transform}
+@media(min-width:821px){.in-nama{font-size:min(8vw,15vh);padding-bottom:70px}.in-nama p{display:inline-block;margin:0 .14em;vertical-align:top}}
