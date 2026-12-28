@@ -14,8 +14,8 @@ $('.nav-logo').textContent = C.initials;
 const cv = $('.nav-cv'); cv.textContent = C.cv ? 'CV ↓' : 'GitHub ↗'; cv.href = C.cv || `https://github.com/${C.github}`;
 $('.role.l span').textContent = C.roleLeft; $('.role.r span').textContent = C.roleRight; $('.by h1').textContent = $('.card-name').textContent = C.name;
 $$('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', ICON[e.dataset.i]));
-const order = [...GALLERY, 'w-howhy-2', 'w-sispena-2', 'w-jekpin-2', 'w-javaheritage-2', 'w-pesantren-2', 'w-griya-2', 'w-trooper-2', 'w-soramask-2', 'w-inventaris-2', 'w-simsurat-2', 'w-jekpin-3', 'w-eastjava-2', 'w-howhy-3', 'w-unitip-2', 'w-unitip-3'];
-$('#collage').innerHTML = `<img class="main" ${set('w-javaheritage')} sizes="(max-width:820px) 100vw, 50vw" src="${im('w-javaheritage')}" alt="">` + order.filter(x => x !== 'w-javaheritage').slice(0, 32).map(n => `<img src="${im(n + '-s')}" alt="" decoding="async">`).join('');
+const order = [...GALLERY, 'w-howhy-2', 'w-sispena-2', 'w-jekpin-2', 'w-javaheritagepath-2', 'w-pesantren-2', 'w-griya-2', 'w-trooper-2', 'w-soramask-2', 'w-inventaris-2', 'w-simsurat-2', 'w-jekpin-3', 'w-eastjava-2', 'w-howhy-3', 'w-unitip-2', 'w-unitip-3'];
+$('#collage').innerHTML = `<img class="main" ${set('w-javaheritagepath')} sizes="(max-width:820px) 100vw, 50vw" src="${im('w-javaheritagepath')}" alt="">` + order.filter(x => x !== 'w-javaheritagepath').slice(0, 32).map(n => `<img src="${im(n + '-s')}" alt="" decoding="async">`).join('');
 
 function letters(paths, vb, cls, bar) {
   const all = [...paths]; if (bar) all[3] += bar;
@@ -44,7 +44,7 @@ $('#aboutBody').innerHTML = `<div><h2 class="split">Meet the <mark>Developer</ma
 <div class="t rv"><h3>STACK</h3><div class="soft">${C.software.map(s => `<span>${s}</span>`).join('')}</div></div>
 <div class="t rv"><div class="conn"><i class="clover"></i><h3>LET'S CONNECT!</h3><a class="dia" href="mailto:${C.email}">${C.email}</a><a class="dia" ${ext} href="https://instagram.com/${C.ig}">${C.ig}</a><a class="dia" ${ext} href="https://github.com/${C.github}">${C.github}</a></div></div>`;
 
-const FD = [['Mobile Apps', 'Java · Flutter · PWA', 'phone3d', ['a-finora', 'a-draftpick', 'a-patungan']], ['Web Development', 'Live Websites', 'code3d', ['w-howhy', 'w-soramask', 'w-eastjava']], ['Facts & Cases', 'Angka & Studi Kasus', 'cup', ['w-howhy-2', 'w-eastjava-3', 'w-griya']], ['What I Do', 'Web · Wisata · Usaha', 'bag', ['w-simsurat', 'w-trooper', 'w-javaheritage']]];
+const FD = [['Mobile Apps', 'Java · Flutter · PWA', 'phone3d', ['a-finora', 'a-draftpick', 'a-patungan']], ['Web Development', 'Live Websites', 'code3d', ['w-howhy', 'w-soramask', 'w-eastjava']], ['Facts & Cases', 'Angka & Studi Kasus', 'cup', ['w-howhy-2', 'w-eastjava-3', 'w-griya']], ['What I Do', 'Web · Wisata · Usaha', 'bag', ['w-simsurat', 'w-trooper', 'w-javaheritagepath']]];
 $('#folders').innerHTML = FD.map((f, i) => `<a class="fd rv" style="--d:${i * .1}s" href="#s${i + 1}"><div class="bx" style="--n:${i}">${f[3].map(n => img(n, n[0] === 'w' ? 'pp w' : 'pp')).join('')}<div class="fr">0${i + 1}</div><span class="ob">${ICON[f[2]]}</span></div><h3>${f[0]}</h3><p>${f[1]}</p></a>`).join('');
 $$('.folder').forEach(s => s.insertAdjacentHTML('afterbegin', `<div class="tabs">${[1, 2, 3, 4].map(n => `<a href="#s${n}" class="${n == s.dataset.n ? 'me' : ''}" aria-label="${FD[n - 1][0]}">0${n}</a>`).join('')}</div>`));
 

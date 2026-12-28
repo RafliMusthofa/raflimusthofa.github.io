@@ -26,7 +26,7 @@ const HIGHLIGHTS = [
   { img: 'w-unitip', meta: 'Proyek Tim · Laravel', title: 'UniTip Penitipan Mahasiswa' },
   { img: 'w-eastjava', meta: 'UAS Pemrograman Web Lanjut', title: 'Explore EastJava' },
   { img: 'w-soramask', meta: 'Toko Online', title: 'SoRa Mask by Pama' },
-  { img: 'w-javaheritage', meta: 'Tour & Travel', title: 'Java Heritage Path' },
+  { img: 'w-javaheritagepath', meta: 'Tour & Travel', title: 'Java Heritage Path' },
   { img: 'w-pesantren', meta: 'Website Institusi', title: 'PP Hidayatul Mubtadi-in',
     url: 'pphidayatulmubtadiin.com', desc: 'Website resmi pondok pesantren di Jember.', tags: ['Institusi', 'Pesantren'], link: 'https://pphidayatulmubtadiin.com' },
 ];
@@ -71,7 +71,7 @@ const WEBS = [
   { img: 'w-soramask', a: 'SoRa', b: 'Mask', url: 'soramask', desc: 'Toko online masker beras dan kopi dengan kuis jenis kulit, voucher, dan pelacakan pesanan.', tags: ['Laravel 12', 'Chart.js', 'Blade'], link: SITE + 'demo/sora/', repo: 'soramask' },
   { img: 'w-simsurat', a: 'SIM', b: 'Surat', url: 'sim-surat', desc: 'Arsip surat masuk dan keluar dengan peran petugas dan pembaca, lampiran, pencarian, serta filter.', tags: ['Laravel 12', 'SQLite', 'Vite'], link: SITE + 'demo/simsurat/', repo: 'Projek_laravel' },
   { img: 'w-griya', a: 'Si', b: 'Griya', url: 'sigriya', desc: 'Sistem informasi klinik: janji temu, antrean, rekam medis, resep, sampai kasir. Masih terus saya kerjakan.', tags: ['Node.js', 'SQLite', 'RBAC'], link: SITE + 'demo/griya/', repo: 'griya' },
-  { img: 'w-javaheritage', a: 'Java Heritage', b: 'Path', url: 'javaheritagepath.com', desc: 'Website agen tour dan travel: paket wisata Pulau Jawa, peta wilayah interaktif, 133 bahasa, pemesanan lewat WhatsApp, dan panel admin.', tags: ['PHP', 'SQLite', 'Multi-language'], link: 'https://javaheritagepath.com', repo: 'javaheritagepath' },
+  { img: 'w-javaheritagepath', a: 'Java Heritage', b: 'Path', url: 'javaheritagepath.com', desc: 'Website agen tour dan travel: paket wisata Pulau Jawa, peta wilayah interaktif, 133 bahasa, pemesanan lewat WhatsApp, dan panel admin.', tags: ['PHP', 'SQLite', 'Multi-language'], link: 'https://javaheritagepath.com', repo: 'javaheritagepath' },
 ];
 const WEBS_MORE = [
   ['Inventaris SMAN Ambulu', 'PHP native · aset sekolah', SITE + 'demo/inventaris/'],
@@ -102,9 +102,9 @@ const SERVICES = [
     grid: ['w-simsurat', 'w-inventaris', 'w-griya', 'w-sispena', 'w-soramask', 'w-kedaighani', 'w-simsurat-2', 'w-inventaris-2', 'w-griya-2'], pics: [['w-inventaris-3', 'Data ruang · Inventaris'], ['w-griya-3', 'Layanan · SIGRIYA'], ['w-simsurat-3', 'Detail surat · SIM-Surat']] },
   { title: 'WISATA & USAHA', chip: 'Website untuk usaha lokal', icon: 'rocket', about: 'Membantu usaha dan institusi di sekitar Banyuwangi dan Jember supaya mudah ditemukan orang.',
     list: [['Java Heritage Path', 'agen tour & travel'], ['Trooper', 'wisata jeep Banyuwangi'], ['JekPin', 'layanan jasa serba bisa'], ['PP Hidayatul Mubtadi-in', 'pondok pesantren di Jember']],
-    grid: ['w-javaheritage', 'w-trooper', 'w-pesantren', 'w-jekpin', 'w-javaheritage-2', 'w-trooper-2', 'w-pesantren-2', 'w-eastjava-2', 'w-jekpin-2'], pics: [['w-javaheritage-3', 'Java Heritage Path'], ['w-pesantren-3', 'PP Hidayatul Mubtadi-in'], ['w-trooper-3', 'Trooper Banyuwangi']] },
+    grid: ['w-javaheritagepath', 'w-trooper', 'w-pesantren', 'w-jekpin', 'w-javaheritagepath-2', 'w-trooper-2', 'w-pesantren-2', 'w-eastjava-2', 'w-jekpin-2'], pics: [['w-javaheritagepath-3', 'Java Heritage Path'], ['w-pesantren-3', 'PP Hidayatul Mubtadi-in'], ['w-trooper-3', 'Trooper Banyuwangi']] },
 ];
-const GALLERY = ['w-howhy', 'w-eastjava-3', 'w-trooper', 'w-soramask', 'w-unitip', 'w-javaheritage-4', 'w-sispena', 'w-pesantren', 'w-jekpin', 'w-kedaighani', 'w-eastjava', 'w-griya', 'w-trooper-4', 'w-soramask-3', 'w-inventaris', 'w-javaheritage', 'w-pesantren-4', 'w-simsurat', 'w-howhy-4', 'w-unitip-4', 'w-eastjava-4', 'w-soramask-4'];
+const GALLERY = ['w-howhy', 'w-eastjava-3', 'w-trooper', 'w-soramask', 'w-unitip', 'w-javaheritagepath-4', 'w-sispena', 'w-pesantren', 'w-jekpin', 'w-kedaighani', 'w-eastjava', 'w-griya', 'w-trooper-4', 'w-soramask-3', 'w-inventaris', 'w-javaheritagepath', 'w-pesantren-4', 'w-simsurat', 'w-howhy-4', 'w-unitip-4', 'w-eastjava-4', 'w-soramask-4'];
 
 // ====== CHAT DI HALAMAN AWAL ====== 'me' = pengunjung (kanan), 'r' = Rafli (kiri). img = nama gambar di folder img
 const CHAT = [
