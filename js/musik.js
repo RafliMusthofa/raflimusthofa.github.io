@@ -1,21 +1,21 @@
-// ====== MUSIK LATAR ====== satu komposisi dalam 8 lapisan (tools/musik/buat.cjs), semuanya berputar bersamaan;
-// tiap bagian halaman punya campuran sendiri dan perpindahannya melebur. Browser melarang suara sebelum layar disentuh, jadi musik mulai di ketukan pertama.
+// ====== BACKSOUND ====== suasana tanpa lagu dalam 4 lapisan (tools/musik/buat.cjs), semuanya berputar bersamaan;
+// tiap bagian halaman punya campuran sendiri dan perpindahannya melebur. Browser melarang suara sebelum layar disentuh, jadi suara mulai di ketukan pertama.
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  const V = '?v=28b', PRE = .25, PUTAR = 32 * 60 / 84, VOLUME = .85; // detik ekor di awal berkas, panjang satu putaran, volume utama
+  const V = '?v=28c', PRE = .25, PUTAR = 32 * 60 / 84, VOLUME = .85; // detik ekor di awal berkas, panjang satu putaran, volume utama
   // campuran per bagian: ubah angkanya untuk mengatur rasa (0 = diam, 1 = penuh)
   const CAMPUR = {
-    home: { ruang: .9, piano: 1 },
-    highlights: { ruang: .6, piano: .45, bas: .9, ketuk: .9 },
-    proses: { ruang: .6, detak: 1, gesek: .1 }, // gesek naik mengikuti scroll, lihat campur()
-    about: { ruang: .75, piano: 1, bas: .55, gesek: .3 },
-    contents: { ruang: .7, arp: .6, bas: .7 },
-    s1: { ruang: .45, arp: 1, bas: .95, ketuk: .9 },
-    s2: { ruang: .5, arp: .7, piano: .6, bas: .95, ketuk: 1 },
-    s3: { ruang: .5, detak: .8, bas: .95, ketuk: .8 },
-    s4: { ruang: .6, piano: .8, bas: .85, ketuk: .65 },
-    gallery: { ruang: .85, lonceng: 1, arp: .3, bas: .5 },
-    contact: { ruang: .8, gesek: 1, piano: .85 }
+    home: { suasana: 1, kilau: .3 },
+    highlights: { suasana: .9, kilau: .55 },
+    proses: { suasana: .6, jam: 1, tegang: .1 }, // tegang naik mengikuti scroll, lihat campur()
+    about: { suasana: 1, kilau: .35 },
+    contents: { suasana: .85, kilau: .6 },
+    s1: { suasana: .9, kilau: .5 },
+    s2: { suasana: .9, kilau: .65 },
+    s3: { suasana: .8, tegang: .35 },
+    s4: { suasana: .95, kilau: .4 },
+    gallery: { suasana: .7, kilau: 1 },
+    contact: { suasana: 1, kilau: .7 }
   };
   const bagian = Object.keys(CAMPUR).map(id => document.getElementById(id)).filter(Boolean);
   const simpan = v => { try { localStorage.setItem('musik', v); } catch {} }, pilihan = (() => { try { return localStorage.getItem('musik'); } catch {} })();
@@ -25,8 +25,8 @@
   const lapis = {};
 
   const tombol = document.createElement('button'); tombol.className = 'snd'; tombol.type = 'button';
-  tombol.innerHTML = '<span>Musik</span><i></i><i></i><i></i><i></i>'; document.getElementById('fab').after(tombol);
-  const tampil = () => { tombol.classList.toggle('on', nyala); tombol.setAttribute('aria-pressed', nyala); tombol.setAttribute('aria-label', nyala ? 'Matikan musik' : 'Nyalakan musik'); };
+  tombol.innerHTML = '<span>Suara</span><i></i><i></i><i></i><i></i>'; document.getElementById('fab').after(tombol);
+  const tampil = () => { tombol.classList.toggle('on', nyala); tombol.setAttribute('aria-pressed', nyala); tombol.setAttribute('aria-label', nyala ? 'Matikan suara' : 'Nyalakan suara'); };
   tampil();
 
   const ambil = async n => { const r = await fetch(`audio/${n}.mp3${V}`); if (!r.ok) throw r.status; const d = await r.arrayBuffer(); return new Promise((y, g) => ctx.decodeAudioData(d, y, g)); };
@@ -45,10 +45,10 @@
     const H = innerHeight; let el = bagian[0]; for (const e of bagian) if (e.getBoundingClientRect().top <= H * .55) el = e;
     const id = el.id, m = { ...CAMPUR[id] };
     if (id === 'proses') { const r = el.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - H)));
-      m.gesek = .1 + .9 * p * p; m.detak = 1 - .55 * p; m.ruang = .6 + .3 * p;
+      m.tegang = .1 + .9 * p * p; m.jam = 1 - .4 * p;
     }
-    if (akar.classList.contains('intro')) { m.piano = 0; m.ruang = .55; } // selama animasi masuk hanya suara latar, supaya bunyi catur menonjol
-    const tc = kini === id ? .35 : 1; kini = id;
+    if (akar.classList.contains('intro')) { m.kilau = 0; m.suasana = .55; } // lebih pelan selama animasi masuk, supaya bunyi catur menonjol
+    const tc = kini === id ? .35 : 1.4; kini = id;
     for (const n in m) siapkan(n);
     for (const n in lapis) { const v = m[n] || 0; if (Math.abs(v - lapis[n].v) > .015) arah(lapis[n], v, tc); }
   }
