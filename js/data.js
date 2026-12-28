@@ -71,7 +71,7 @@ const WEBS = [
   { img: 'w-soramask', a: 'SoRa', b: 'Mask', url: 'soramask', desc: 'Toko online masker beras dan kopi dengan kuis jenis kulit, voucher, dan pelacakan pesanan.', tags: ['Laravel 12', 'Chart.js', 'Blade'], link: SITE + 'demo/sora/', repo: 'soramask' },
   { img: 'w-simsurat', a: 'SIM', b: 'Surat', url: 'sim-surat', desc: 'Arsip surat masuk dan keluar dengan peran petugas dan pembaca, lampiran, pencarian, serta filter.', tags: ['Laravel 12', 'SQLite', 'Vite'], link: SITE + 'demo/simsurat/', repo: 'Projek_laravel' },
   { img: 'w-griya', a: 'Si', b: 'Griya', url: 'sigriya', desc: 'Sistem informasi klinik: janji temu, antrean, rekam medis, resep, sampai kasir. Masih terus saya kerjakan.', tags: ['Node.js', 'SQLite', 'RBAC'], link: SITE + 'demo/griya/', repo: 'griya' },
-  { img: 'w-javaheritage', a: 'Java Heritage', b: 'Path', url: 'javaheritagepath.com', desc: 'Website agen tour dan travel: paket wisata Pulau Jawa, peta region interaktif, dan konsultasi lewat WhatsApp.', tags: ['Travel', 'Multi-language', 'WhatsApp'], link: 'https://javaheritagepath.com', repo: 'javaheritagepath' },
+  { img: 'w-javaheritage', a: 'Java Heritage', b: 'Path', url: 'javaheritagepath.com', desc: 'Website agen tour dan travel: paket wisata Pulau Jawa, peta wilayah interaktif, 133 bahasa, pemesanan lewat WhatsApp, dan panel admin.', tags: ['PHP', 'SQLite', 'Multi-language'], link: 'https://javaheritagepath.com', repo: 'javaheritagepath' },
 ];
 const WEBS_MORE = [
   ['Inventaris SMAN Ambulu', 'PHP native · aset sekolah', SITE + 'demo/inventaris/'],
