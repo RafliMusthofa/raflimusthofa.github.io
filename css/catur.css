@@ -115,6 +115,3 @@ mark{background:none;color:#fffaf0;padding:0;margin:0}.big,.split,.web h3,.more 
 .intro .snd{visibility:hidden}
 @media(max-width:820px){.snd{height:44px;min-width:44px;right:12px;top:auto;bottom:70px;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){.snd.on i{animation:none;transform:scaleY(.7)}}
-/* intro menunggu ketukan supaya bunyi catur boleh diputar */
-#intro.siaga span{top:calc(var(--vh)/2 + 34px);font-size:15px;color:var(--ink);animation:ajak-ketuk .5s ease-out both}
-@keyframes ajak-ketuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
