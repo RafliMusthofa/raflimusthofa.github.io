@@ -2,7 +2,7 @@
 // tiap bagian halaman punya campuran sendiri dan perpindahannya melebur. Browser melarang suara sebelum layar disentuh, jadi suara mulai di ketukan pertama.
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  const V = '?v=28g', PRE = .25, PUTAR = 32 * 60 / 84, VOLUME = .85; // detik ekor di awal berkas, panjang satu putaran, volume utama
+  const V = '?v=28h', PRE = .25, PUTAR = 32 * 60 / 84, VOLUME = .85; // detik ekor di awal berkas, panjang satu putaran, volume utama
   // campuran per bagian: ubah angkanya untuk mengatur rasa (0 = diam, 1 = penuh)
   const CAMPUR = {
     home: { suasana: 1, kilau: .3 },
