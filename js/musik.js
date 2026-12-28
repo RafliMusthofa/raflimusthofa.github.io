@@ -2,7 +2,7 @@
 // tiap bagian halaman punya campuran sendiri dan perpindahannya melebur. Browser melarang suara sebelum layar disentuh, jadi suara mulai di ketukan pertama.
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  const V = '?v=28f', PRE = .25, PUTAR = 32 * 60 / 84, VOLUME = .85; // detik ekor di awal berkas, panjang satu putaran, volume utama
+  const V = '?v=28g', PRE = .25, PUTAR = 32 * 60 / 84, VOLUME = .85; // detik ekor di awal berkas, panjang satu putaran, volume utama
   // campuran per bagian: ubah angkanya untuk mengatur rasa (0 = diam, 1 = penuh)
   const CAMPUR = {
     home: { suasana: 1, kilau: .3 },
@@ -66,7 +66,7 @@
   }
   // dipanggil js/main.js tiap kali adegan catur yang digulir maju: satu "tok" untuk tiap bidak yang mendarat
   function langkah(p) {
-    if (maju >= 0 && p > maju && nyala) for (let i = 0; i < 12; i++) if (TIBA[i] > maju && TIBA[i] <= p) bunyi('bidak', { laju: i === 11 ? .72 : 1.2 - .035 * ((i * 5) % 9), keras: i === 11 ? 1.2 : .5 + .02 * i, pan: ((i * 5) % 7 - 3) * .15 });
+    if (maju >= 0 && p > maju && nyala) for (let i = 0; i < 12; i++) if (TIBA[i] > maju && TIBA[i] <= p) bunyi('bidak', { laju: i === 11 ? .72 : 1.2 - .035 * ((i * 5) % 9), keras: i === 11 ? 2.2 : 1.1 + .03 * i, pan: ((i * 5) % 7 - 3) * .15 });
     maju = p;
   }
   // chat(true) = pesan terkirim, chat(false) = pesan masuk; dipanggil js/main.js saat gelembung chat muncul
@@ -74,7 +74,7 @@
   // dipanggil js/intro.js
   window.Musik = {
     menyala: () => nyala && ctx.state === 'running', hidup: () => hidupkan(), langkah, chat,
-    catur: film => { putar = bunyi('catur', { dari: film.currentTime + (ctx?.outputLatency || ctx?.baseLatency || 0), keras: 1.1 }); }, huruf: () => { const a = putar, s = bunyi('huruf', { keras: .8 }); putar = s && { stop() { redup(a); redup(s); } }; },
+    catur: film => { putar = bunyi('catur', { dari: film.currentTime + (ctx?.outputLatency || ctx?.baseLatency || 0), keras: 1.7 }); }, huruf: (dari = 0) => { const a = putar, s = bunyi('huruf', { dari, keras: 1.1 }); putar = s && { stop() { redup(a); redup(s); } }; },
     lewati: () => { if (putar?.g) redup(putar); else putar?.stop(); putar = null; }
   };
   const redup = s => { if (!s) return; const t = ctx.currentTime; s.g.gain.setTargetAtTime(0, t, .08); s.stop(t + .6); };
@@ -82,7 +82,7 @@
   // dipanggil juga oleh statechange: di HP yang lambat audio bisa baru berjalan beberapa saat setelah ketukan
   function mulai() {
     if (nyala || ctx.state !== 'running') return; nyala = true; ['bidak', 'wa-kirim', 'wa-masuk'].forEach(siapEfek);
-    pelan(VOLUME, akar.classList.contains('intro') ? .08 : .7); clearInterval(jam); jam = setInterval(campur, 150); campur(); lepas();
+    pelan(VOLUME, akar.classList.contains('intro') ? .08 : .7); clearInterval(jam); jam = setInterval(campur, 150); campur(); lepas(); dispatchEvent(new Event('suaranyala')); // js/intro.js menyusulkan bunyi catur
   }
   async function hidupkan() {
     buka(); await Promise.race([ctx.resume().catch(() => {}), new Promise(r => setTimeout(r, 400))]); mulai(); return nyala;

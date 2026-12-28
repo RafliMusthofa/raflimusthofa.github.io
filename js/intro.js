@@ -41,7 +41,7 @@
     document.querySelectorAll('.role').forEach((e, i) => gerak(e, [{ opacity: 0, transform: `translateX(${i ? 60 : -60}px)` }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 60, easing: 'cubic-bezier(.16,1,.3,1)' }));
     gerak($('.by'), [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 140, easing: 'cubic-bezier(.16,1,.3,1)' }); };
 
-  const M = () => window.Musik;
+  const M = () => window.Musik; let filmJalan = null, mulaiHuruf = 0;
 
   // hasil: true kalau adegan selesai dengan huruf tepat di tempatnya
   async function scene() {
@@ -49,7 +49,7 @@
     for (let i = 0; i < 60 && !window.Intro3D && !window.__introGagal && !ended; i++) await wait(50); // tunggu paling lama 3 detik di jaringan lambat
     if (ended) return false;
     const K = window.Intro3D; try { adegan = K && K.buat(cv, W, H, window.__huruf = huruf()); if (adegan) await Promise.race([adegan.siap(), wait(2000)]); } catch { adegan = null; }
-    let film = await v; if (ended) return false; if (film) try { await film.play(); M()?.catur(film); } catch { film = null; } // mode hemat daya bisa menolak video
+    let film = await v; if (ended) return false; if (film) try { await film.play(); filmJalan = film; M()?.catur(film); } catch { film = null; } // mode hemat daya bisa menolak video
     if (ended || (!adegan && !film)) return false; // tanpa WebGL dan video: langsung ke animasi beranda biasa
     root.classList.add('adegan'); namaMasuk(); if (!film) vid.style.display = 'none';
     if (!adegan) { await new Promise(r => { film.onended = r; setTimeout(r, 4000); }); namaKeluar(); await vid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 480, fill: 'forwards' }).finished; return false; }
@@ -59,7 +59,7 @@
       requestAnimationFrame(function putar(now) {
         if (ended) return done(false);
         if (!n && (film ? film.currentTime < MASUK && !film.ended && now - mulai < 5000 : now - mulai < MASUK * 1000)) return requestAnimationFrame(putar);
-        if (!n) { cv.style.opacity = 1; M()?.huruf(); namaKeluar(); if (film) surut(); }
+        if (!n) { cv.style.opacity = 1; mulaiHuruf = performance.now(); M()?.huruf(); namaKeluar(); if (film) surut(); }
         const d = last ? now - last : 0; last = now; t = Math.min(K.TUTUP, t + Math.min(d, 50) / 1000 * LAJU); // kalau tersendat, adegan melambat dan tidak melompat
         if (n++ > 4 && n < 60 && d > 26 && ++berat === 8) adegan.ringan(); // HP berat: turunkan ketajaman supaya tetap lancar
         adegan.render(t);
@@ -69,7 +69,11 @@
     });
   }
 
-  const tekan = () => { M()?.lewati(); skip(false); };
+  // suara baru boleh setelah ketukan: ketukan pertama menyalakan suara (js/musik.js) tanpa menghentikan animasi, ketukan berikutnya melewati
+  const teks = box.querySelector('span'); let diketuk = false;
+  const bersuara = () => { teks.textContent = 'Ketuk untuk lewati'; };
+  addEventListener('suaranyala', () => { bersuara(); if (ended) return; if (mulaiHuruf) M().huruf((performance.now() - mulaiHuruf) / 1000); else if (filmJalan && !filmJalan.ended) M().catur(filmJalan); });
+  const tekan = () => { if (M() && !M().menyala() && !diketuk) { diketuk = true; return bersuara(); } M()?.lewati(); skip(false); };
   box.addEventListener('pointerup', tekan); addEventListener('keydown', e => { if (!ended && !e.repeat) tekan(); });
   requestAnimationFrame(() => requestAnimationFrame(async () => {
     const pas = await Promise.race([scene().catch(() => false), skipped, wait(22000).then(() => false)]); ended = true;
