@@ -100,10 +100,10 @@ $('#chat').innerHTML = `<div class="wa">${waHTML([['r', 'Makasih sudah mampir! ð
     list.insertAdjacentHTML('beforeend', CHAT.slice(0, 2).map(bub).join('')); await rest(1500);
     for (let from = 2; ; from = 0) {
       for (const c of CHAT.slice(from)) {
-        if (c[0] === 'me') { await rest(1100); put(bub(c)); await rest(500); continue; }
+        if (c[0] === 'me') { await rest(1100); put(bub(c)); window.Musik?.chat(true); await rest(500); continue; }
         st.textContent = 'mengetik...'; st.className = 'ty-on';
         const dots = put('<div class="bb r dots"><s></s><s></s><s></s></div>'); await rest(700 + c[1].length * 14); await c.siap;
-        st.textContent = 'online'; st.className = ''; put(bub(c), dots); await rest(650 + c[1].length * 16);
+        st.textContent = 'online'; st.className = ''; put(bub(c), dots); window.Musik?.chat(false); await rest(650 + c[1].length * 16);
       }
       await rest(6000); await list.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished;
       list.innerHTML = '<em>Hari ini</em>'; list.getAnimations().forEach(a => a.cancel()); list.animate([{ opacity: 0 }, { opacity: 1 }], 400); await rest(500);

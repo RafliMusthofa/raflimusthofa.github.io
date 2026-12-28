@@ -2,7 +2,7 @@
 // tiap bagian halaman punya campuran sendiri dan perpindahannya melebur. Browser melarang suara sebelum layar disentuh, jadi suara mulai di ketukan pertama.
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  const V = '?v=28d', PRE = .25, PUTAR = 32 * 60 / 84, VOLUME = .85; // detik ekor di awal berkas, panjang satu putaran, volume utama
+  const V = '?v=28e', PRE = .25, PUTAR = 32 * 60 / 84, VOLUME = .85; // detik ekor di awal berkas, panjang satu putaran, volume utama
   // campuran per bagian: ubah angkanya untuk mengatur rasa (0 = diam, 1 = penuh)
   const CAMPUR = {
     home: { suasana: 1, kilau: .3 },
@@ -74,9 +74,11 @@
     if (maju >= 0 && p > maju && nyala) for (let i = 0; i < 12; i++) if (TIBA[i] > maju && TIBA[i] <= p) bunyi('bidak', { laju: i === 11 ? .72 : 1.2 - .035 * ((i * 5) % 9), keras: i === 11 ? 1.2 : .5 + .02 * i, pan: ((i * 5) % 7 - 3) * .15 });
     maju = p;
   }
+  // chat(true) = pesan terkirim, chat(false) = pesan masuk; dipanggil js/main.js saat gelembung chat muncul
+  const chat = kirim => bunyi(kirim ? 'wa-kirim' : 'wa-masuk', { keras: .8 });
   // dipanggil js/intro.js
   window.Musik = {
-    mati: pilihan === 'mati', menyala: () => nyala && ctx.state === 'running', hidup: () => hidupkan(), langkah,
+    mati: pilihan === 'mati', menyala: () => nyala && ctx.state === 'running', hidup: () => hidupkan(), langkah, chat,
     catur: film => { putar = bunyi('catur', { dari: film.currentTime + (ctx?.outputLatency || ctx?.baseLatency || 0), keras: 1.1 }); }, huruf: () => { const a = putar, s = bunyi('huruf', { keras: .8 }); putar = s && { stop() { redup(a); redup(s); } }; },
     lewati: () => { if (putar?.g) redup(putar); else putar?.stop(); putar = null; }
   };
@@ -85,7 +87,7 @@
   async function hidupkan() {
     buka(); clearTimeout(redam); await Promise.race([ctx.resume().catch(() => {}), new Promise(r => setTimeout(r, 400))]);
     if (ctx.state !== 'running') return false;
-    if (!nyala) { nyala = true; siapEfek('bidak'); pelan(VOLUME, akar.classList.contains('intro') ? .08 : .7); clearInterval(jam); jam = setInterval(campur, 150); campur(); tampil(); lepas(); }
+    if (!nyala) { nyala = true; ['bidak', 'wa-kirim', 'wa-masuk'].forEach(siapEfek); pelan(VOLUME, akar.classList.contains('intro') ? .08 : .7); clearInterval(jam); jam = setInterval(campur, 150); campur(); tampil(); lepas(); }
     return true;
   }
   function matikan() { nyala = false; tampil(); clearInterval(jam); pelan(0, .12); redam = setTimeout(() => ctx.suspend(), 700); }
