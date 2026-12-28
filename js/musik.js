@@ -2,7 +2,7 @@
 // tiap bagian halaman punya campuran sendiri dan perpindahannya melebur. Browser melarang suara sebelum layar disentuh, jadi musik mulai di ketukan pertama.
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  const V = '?v=28a', PRE = .25, PUTAR = 32 * 60 / 84, VOLUME = .85; // detik ekor di awal berkas, panjang satu putaran, volume utama
+  const V = '?v=28b', PRE = .25, PUTAR = 32 * 60 / 84, VOLUME = .85; // detik ekor di awal berkas, panjang satu putaran, volume utama
   // campuran per bagian: ubah angkanya untuk mengatur rasa (0 = diam, 1 = penuh)
   const CAMPUR = {
     home: { ruang: .9, piano: 1 },
@@ -19,7 +19,9 @@
   };
   const bagian = Object.keys(CAMPUR).map(id => document.getElementById(id)).filter(Boolean);
   const simpan = v => { try { localStorage.setItem('musik', v); } catch {} }, pilihan = (() => { try { return localStorage.getItem('musik'); } catch {} })();
-  let ctx, induk, t0, jam, nyala = false, kini = '', maju = 0, bidak, redam;
+  let ctx, induk, t0, jam, nyala = false, kini = '', maju = -1, redam, putar = null;
+  // bidak ke-i mendarat di titik ini pada adegan gulir (rumus "tiba" di tools/catur-hd/susun.py)
+  const TIBA = [...Array(12).keys()].map(i => .34 + .5 * i / 11), akar = document.documentElement;
   const lapis = {};
 
   const tombol = document.createElement('button'); tombol.className = 'snd'; tombol.type = 'button';
@@ -44,24 +46,46 @@
     const id = el.id, m = { ...CAMPUR[id] };
     if (id === 'proses') { const r = el.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - H)));
       m.gesek = .1 + .9 * p * p; m.detak = 1 - .55 * p; m.ruang = .6 + .3 * p;
-      if (kini === id && maju < .93 && p >= .93 && bidak) { const s = ctx.createBufferSource(); s.buffer = bidak; s.connect(induk); s.start(); } // bidak terakhir mendarat
-      maju = p; }
+    }
+    if (akar.classList.contains('intro')) { m.piano = 0; m.ruang = .55; } // selama animasi masuk hanya suara latar, supaya bunyi catur menonjol
     const tc = kini === id ? .35 : 1; kini = id;
     for (const n in m) siapkan(n);
     for (const n in lapis) { const v = m[n] || 0; if (Math.abs(v - lapis[n].v) > .015) arah(lapis[n], v, tc); }
   }
 
   function buka() {
-    if (ctx) return; ctx = new AC({ latencyHint: 'playback' });
+    if (ctx) return; ctx = new AC({ latencyHint: 'balanced' });
     const batas = ctx.createDynamicsCompressor(); batas.threshold.value = -10; batas.ratio.value = 6; batas.attack.value = .01; batas.release.value = .25;
     induk = ctx.createGain(); induk.gain.value = 0; induk.connect(batas); batas.connect(ctx.destination); t0 = ctx.currentTime;
-    ambil('bidak').then(b => bidak = b).catch(() => {});
   }
   const pelan = (v, tc) => { const t = ctx.currentTime; induk.gain.cancelScheduledValues(t); induk.gain.setTargetAtTime(v, t, tc); };
+  // ---- bunyi sekali ---- diunduh dan dibuka lebih awal (boleh sebelum layar disentuh) supaya tepat waktu
+  const efek = {}, OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const siapEfek = n => efek[n] ||= fetch(`audio/${n}.mp3${V}`).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); })
+    .then(d => new Promise((y, g) => new OC(2, 1, 44100).decodeAudioData(d, y, g))).then(b => efek[n].b = b).catch(() => {});
+  function bunyi(n, { dari = 0, laju = 1, keras = 1, pan = 0 } = {}) {
+    const b = efek[n]?.b; if (!nyala || !b || ctx.state !== 'running') return null;
+    const s = ctx.createBufferSource(), v = ctx.createGain(); s.buffer = b; s.playbackRate.value = laju; v.gain.value = keras; s.connect(v);
+    if (pan && ctx.createStereoPanner) { const q = ctx.createStereoPanner(); q.pan.value = pan; v.connect(q); q.connect(induk); } else v.connect(induk);
+    s.start(0, Math.max(0, dari)); return s.g = v, s;
+  }
+  // dipanggil js/main.js tiap kali adegan catur yang digulir maju: satu "tok" untuk tiap bidak yang mendarat
+  function langkah(p) {
+    if (maju >= 0 && p > maju && nyala) for (let i = 0; i < 12; i++) if (TIBA[i] > maju && TIBA[i] <= p) bunyi('bidak', { laju: i === 11 ? .72 : 1.2 - .035 * ((i * 5) % 9), keras: i === 11 ? 1.2 : .5 + .02 * i, pan: ((i * 5) % 7 - 3) * .15 });
+    maju = p;
+  }
+  // dipanggil js/intro.js
+  window.Musik = {
+    mati: pilihan === 'mati', menyala: () => nyala && ctx.state === 'running', hidup: () => hidupkan(), langkah,
+    catur: film => { putar = bunyi('catur', { dari: film.currentTime + (ctx?.outputLatency || ctx?.baseLatency || 0), keras: 1.1 }); }, huruf: () => { const a = putar, s = bunyi('huruf', { keras: .8 }); putar = s && { stop() { redup(a); redup(s); } }; },
+    lewati: () => { if (putar?.g) redup(putar); else putar?.stop(); putar = null; }
+  };
+  const redup = s => { if (!s) return; const t = ctx.currentTime; s.g.gain.setTargetAtTime(0, t, .08); s.stop(t + .6); };
+  if (pilihan !== 'mati' && akar.classList.contains('intro')) { siapEfek('catur'); siapEfek('huruf'); }
   async function hidupkan() {
     buka(); clearTimeout(redam); await Promise.race([ctx.resume().catch(() => {}), new Promise(r => setTimeout(r, 400))]);
     if (ctx.state !== 'running') return false;
-    if (!nyala) { nyala = true; pelan(VOLUME, .7); clearInterval(jam); jam = setInterval(campur, 150); campur(); tampil(); lepas(); }
+    if (!nyala) { nyala = true; siapEfek('bidak'); pelan(VOLUME, akar.classList.contains('intro') ? .08 : .7); clearInterval(jam); jam = setInterval(campur, 150); campur(); tampil(); lepas(); }
     return true;
   }
   function matikan() { nyala = false; tampil(); clearInterval(jam); pelan(0, .12); redam = setTimeout(() => ctx.suspend(), 700); }

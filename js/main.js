@@ -224,7 +224,7 @@ function susJalan(p, dt, baru) {
   if (susP < 0 || baru) { susP = p; susV = 0; } else if (susP === p) return;
   else { const s = dt / 1000, w = 8.5, e = Math.exp(-w * s), j = susP - p, q = (susV + w * j) * s; let n = p + (j + q) * e, v = (susV - w * q) * e; const m = .55 * s;
     if (Math.abs(n - susP) > m) { v = .55 * Math.sign(n - susP); n = susP + m * Math.sign(n - susP); } susP = clamp(n); susV = v; if (Math.abs(p - susP) < .0002 && Math.abs(v) < .002) { susP = p; susV = 0; } }
-  susGambar(); susAtur();
+  window.Musik?.langkah(susP); susGambar(); susAtur();
 }
 const susUkur = () => { const r = Math.min(devicePixelRatio || 1, small.matches ? 1.5 : 1.25); const w = Math.round(susC.clientWidth * r), h = Math.round(susC.clientHeight * r); if (susC.width !== w || susC.height !== h) { susC.width = w; susC.height = h; susKunci = ''; } if (susD) susMuat(); if (calm) susP = 1; susGambar(); };
 new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); susMuat(); } }, { rootMargin: '250% 0px' }).observe(sus);
