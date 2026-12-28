@@ -94,6 +94,7 @@ const FACTS = [
 const CASES = [
   { name: 'HOWHY AI', img: 'w-howhy', quote: '“Satu tempat untuk semua rasa penasaranmu.”', text: 'Chat, rangkum dokumen, bantuan coding, suara, hologram, sampai HoWhy Scholar untuk menulis skripsi dan jurnal dengan referensi terverifikasi.', foot: 'Node.js, Express, MySQL · Gemini, Claude, ChatGPT & OpenRouter', pics: ['w-howhy-2', 'w-howhy-3', 'w-howhy-4'] },
   { name: 'EXPLORE EASTJAVA', img: 'w-eastjava', quote: '“Dari Bromo sampai Gili Labak, tinggal pilih paket.”', text: 'Open trip atau private trip dengan harga bertingkat, unggah bukti transfer, e-voucher, ulasan, sampai laporan pendapatan untuk admin.', foot: 'Laravel 12, MySQL, Tailwind · UAS Pemrograman Web Lanjut', pics: ['w-eastjava-2', 'w-eastjava-3', 'w-eastjava-4'] },
+  { name: 'JAVA HERITAGE PATH', img: 'w-javaheritagepath', quote: '“Pilih wilayah di peta, lihat paketnya, lalu pesan lewat WhatsApp.”', text: 'Website agen tour dengan peta wilayah interaktif, jadwal paket per hari, dan 133 bahasa. Tulisan, foto, paket, sampai testimoni bisa diganti sendiri lewat panel admin.', foot: 'PHP, SQLite, JavaScript · Dipakai klien di javaheritagepath.com', pics: ['w-javaheritagepath-2', 'w-javaheritagepath-3', 'w-javaheritagepath-4'] },
 ];
 
 const SERVICES = [
