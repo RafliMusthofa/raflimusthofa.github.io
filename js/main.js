@@ -38,7 +38,6 @@ $('#aboutBody').innerHTML = `<div><h2 class="split">Meet the <mark>Developer</ma
 <div class="rule"><i class="clover"></i></div>
 <div class="h rv"><h3>EDUCATION ${ICON.cap}</h3>${C.education.map(item).join('')}</div>
 <div class="h rv"><h3>SKILLS ${ICON.chipS}</h3>${chips(C.skills)}<h4>TOOLS</h4>${chips(C.tools, 'o')}</div>
-<div class="hob rv"><h3>HOBBY</h3><div>${HOBBY.map(h => `<article><img class="shot" src="img/g-${h.art}.webp" alt="Tampilan permainan ${h.name}" loading="lazy"><div><img src="img/i-${h.art}.webp" alt="" loading="lazy"><p><b>${h.name}</b><small>${h.kind}</small></p></div><p>${h.text}</p><em>Gambar © ${h.dev}</em></article>`).join('')}</div></div>
 <div class="rule"></div>
 <div class="t rv"><h3>FOCUS</h3>${C.focus.map(item).join('')}</div>
 <div class="t rv"><h3>STACK</h3><div class="soft">${C.software.map(s => `<span>${s}</span>`).join('')}</div></div>

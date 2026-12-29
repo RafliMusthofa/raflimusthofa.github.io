@@ -4,31 +4,36 @@
 const S = document.querySelector('.potret'); if (!S) return;
 const $ = q => S.querySelector(q), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const W = ['pagi', 'siang', 'senja', 'malam'], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = t => t * t * (3 - 2 * t);
-const langit = $('.pt-langit'), darat = $('.pt-darat'), sur = $('.pt-surya'), bul = $('.pt-bulan'), foto = $('.pt-foto'), mono = foto.querySelector('img'), cv = foto.querySelector('canvas'), cx = cv.getContext('2d'), inp = $('input'), ket = $('.pt-ket');
+const langit = $('.pt-langit'), darat = $('.pt-darat'), sur = $('.pt-surya'), bul = $('.pt-bulan'), foto = $('.pt-foto'), mono = foto.querySelector('img'), cv = foto.querySelector('canvas'), cx = cv.getContext('2d'), inp = $('input'), ket = $('.pt-ket'), nama = $('.pt-nama'), fase = [...S.querySelectorAll('.pt-fase b')]; let faseI = -1;
 
 /* ---------- cahaya ---------- */
-const K = [[0, 3], [4.6, 3], [6.2, 0], [8, 0], [10.5, 1], [15, 1], [17.4, 2], [18.1, 2], [19.6, 3], [24, 3]], TERANG = [.92, 1.04, .9, .6];
-const lap = W.map(n => [langit, darat].map((p, i) => { const e = new Image(); e.alt = ''; e.decoding = 'async'; e.dataset.src = `img/p-${i ? 'g' : 'l'}-${n}.webp`; e.style.opacity = 0; p.append(e); return e; }));
-const muat = k => lap[k].forEach(e => { if (!e.src) e.src = e.dataset.src; });
+const K = [[0, 3], [4.6, 3], [6.2, 0], [8, 0], [10.5, 1], [15, 1], [17.4, 2], [18.1, 2], [19.6, 3], [24, 3]], 
+  // foto dan nama ikut kena cahaya: [terang, sepia, putar warna, jenuh] dan warna nama
+  FOTO = [[1, .42, -8, 1.25], [1.1, 0, 0, 1], [.94, .7, -32, 1.4], [.5, .55, 175, 1.15]], NAMA = [[252, 231, 206], [255, 253, 247], [252, 203, 166], [190, 202, 226]], camp = (x, y, w) => x + (y - x) * w;
+const lap = W.map(n => [langit, darat].map((p, i) => { const e = new Image(); e.alt = ''; e.decoding = 'async'; e.dataset.src = `img/p-${i ? 'g' : 'l'}-${n}.webp?v=29c`; e.style.opacity = 0; p.append(e); return e; }));
+const muat = k => lap[k].forEach(e => { if (!e.src) { e.src = e.dataset.src; e.decode?.().catch(() => {}); } });
 const jam = h => { const m = Math.round(h * 60) % 1440; return `${String(m / 60 | 0).padStart(2, '0')}.${String(m % 60).padStart(2, '0')}`; };
 let siap = false; const sebut = h => h < 4.5 ? 'Malam' : h < 10 ? 'Pagi' : h < 15 ? 'Siang' : h < 18.5 ? 'Sore' : 'Malam';
 function cahaya(h) {
   let i = 0; while (i < K.length - 2 && h > K[i + 1][0]) i++;
   const a = K[i][1], b = K[i + 1][1], w = a === b ? 0 : sm(clamp((h - K[i][0]) / (K[i + 1][0] - K[i][0]))), atas = Math.max(a, b);
   W.forEach((_, k) => { const o = k === atas ? (a === b ? 1 : k === b ? w : 1 - w) : k === a || k === b ? 1 : 0; if (o && siap) muat(k); lap[k].forEach(e => { e.style.opacity = o; e.style.visibility = o ? '' : 'hidden'; }); });
-  mono.style.filter = `brightness(${(TERANG[a] * (1 - w) + TERANG[b] * w).toFixed(3)})`;
+  { const x = FOTO[a], y = FOTO[b], v = x.map((q, i) => camp(q, y[i], w)); if (a !== b) { const besar = Math.abs(x[2] - y[2]) > 90; if (besar) { v[2] = w < .5 ? x[2] : y[2]; v[1] = camp(w < .5 ? x[1] : 0, w < .5 ? 0 : y[1], w < .5 ? w * 2 : w * 2 - 1); } }
+    mono.style.filter = `sepia(${v[1].toFixed(3)}) hue-rotate(${v[2].toFixed(1)}deg) saturate(${v[3].toFixed(3)}) brightness(${v[0].toFixed(3)})`;
+    nama.style.color = `rgb(${NAMA[a].map((q, i) => Math.round(camp(q, NAMA[b][i], w))).join()})`; }
   const s = (h - 5.2) / 13.4, m = ((h + 24 - 18.4) % 24) / 10.8, letak = (e, t) => { const o = clamp(Math.min(t, 1 - t) * 14); e.style.opacity = o; e.style.transform = `translate(${(8 + 84 * clamp(t)).toFixed(2)}cqw,${(56 - 46 * Math.sin(Math.PI * clamp(t))).toFixed(2)}cqh)`; };
   letak(sur, s); letak(bul, m);
   inp.style.setProperty('--v', h / 24); inp.setAttribute('aria-valuetext', 'pukul ' + jam(h));
-  ket.innerHTML = `<b>${sebut(h)}</b> ${jam(h)}`;
+  ket.textContent = jam(h);
+  const f = ['Pagi', 'Siang', 'Sore', 'Malam'].indexOf(sebut(h)); if (f !== faseI) { faseI = f; fase.forEach((e, i) => e.className = i === f ? 'on' : i < f ? 'lewat' : ''); }
 }
-/* Waktu mengikuti guliran: 05.40 di awal panggung, 22.30 di akhir. Slider tetap bisa digeser; begitu digulir lagi, waktunya kembali ikut guliran. */
-const MULAI = 5.7, AKHIR = 22.5; let kini = MULAI, tuju = MULAI, gerak = false, wkt = 0, gy = scrollY;
-const dariGulir = () => { const r = S.getBoundingClientRect(), p = clamp((-r.top / Math.max(1, r.height - S.firstElementChild.offsetHeight) - .04) / .88); return MULAI + (AKHIR - MULAI) * p; };
+/* Waktu mengikuti guliran: pagi di awal panggung, malam di akhir (titik-titiknya di G4). Slider tetap bisa digeser; begitu digulir lagi, waktunya kembali ikut guliran. */
+const G4 = [[0, 6.6], [.13, 7.4], [.27, 11], [.43, 13.5], [.56, 17.2], [.7, 18], [.83, 20.4], [1, 23]], MULAI = G4[0][1]; let kini = MULAI, tuju = MULAI, gerak = false, wkt = 0, gy = scrollY;
+const dariGulir = () => { const r = S.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - S.firstElementChild.offsetHeight)); let i = 0; while (i < G4.length - 2 && p > G4[i + 1][0]) i++; const [p0, h0] = G4[i], [p1, h1] = G4[i + 1]; return h0 + (h1 - h0) * (p - p0) / (p1 - p0); };
 const pasang = h => { kini = h; inp.value = h; cahaya(h); };
 function kejar(t) { const dt = Math.min(50, t - wkt || 16); wkt = t; const d = tuju - kini; if (Math.abs(d) < .008) { pasang(tuju); gerak = false; return; } pasang(kini + d * (1 - Math.exp(-dt / 130))); requestAnimationFrame(kejar); }
 const gulir = () => { if (Math.abs(scrollY - gy) < 1) return; gy = scrollY; const h = dariGulir(); if (h === tuju && h === kini) return; tuju = h; if (!gerak) { gerak = true; wkt = 0; requestAnimationFrame(kejar); } };
-if (calm) pasang(12); else { pasang(tuju = dariGulir()); addEventListener('scroll', gulir, { passive: true }); }
+pasang(tuju = dariGulir()); addEventListener('scroll', gulir, { passive: true });
 inp.addEventListener('input', () => { tuju = kini = +inp.value; cahaya(kini); });
 
 /* ---------- warna yang mencair ---------- */
@@ -67,6 +72,6 @@ const arah = (x, y) => { const r = foto.getBoundingClientRect(); tx = clamp((x -
 S.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && e.target !== inp) arah(e.clientX, e.clientY); }, { passive: true });
 for (const n of ['touchstart', 'touchmove']) S.addEventListener(n, e => { if (e.target !== inp) arah(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
 new ResizeObserver(ukur).observe(foto);
-new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); siap = true; cahaya(+inp.value); warna.onload = () => (warna.decode ? warna.decode().catch(() => {}) : Promise.resolve()).then(() => { ada = true; mulai(); }); warna.src = 'img/p-warna.webp'; } }, { rootMargin: '150% 0px' }).observe(S);
-new IntersectionObserver(es => { tampak = es[es.length - 1].isIntersecting; if (tampak) { [0, 1, 2, 3].forEach(muat); mulai(); } }).observe(S);
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); siap = true; cahaya(+inp.value); [0, 1, 2, 3].forEach(muat); warna.onload = () => (warna.decode ? warna.decode().catch(() => {}) : Promise.resolve()).then(() => { ada = true; mulai(); }); warna.src = 'img/p-warna.webp?v=29c'; } }, { rootMargin: '150% 0px' }).observe(S);
+new IntersectionObserver(es => { tampak = es[es.length - 1].isIntersecting; if (tampak) mulai(); }).observe(S);
 })();

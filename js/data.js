@@ -121,7 +121,3 @@ const CHAT = [
   ['me', 'Wih, keren. Boleh lihat karya lainnya?'],
   ['r', 'Boleh banget, geser ke bawah ya 👇'],
 ];
-const HOBBY = [
-  { art: 'pubg', dev: 'KRAFTON / Level Infinite', name: 'PUBG Mobile', kind: 'Battle royale', text: 'Turun, cari loot, lalu bertahan sampai zona terakhir.' },
-  { art: 'ml', dev: 'Moonton', name: 'Mobile Legends', kind: 'MOBA 5v5', text: 'Dari hobi ini lahir DraftPick, asisten draft hero buatan saya.' },
-];
