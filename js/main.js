@@ -12,7 +12,7 @@ const chips = (a, o = '') => `<div class="chips ${o}">${a.map(x => `<span>${x}</
 /* ---------- isi halaman ---------- */
 $('.nav-logo').textContent = C.initials;
 const cv = $('.nav-cv'); cv.textContent = C.cv ? 'CV ↓' : 'GitHub ↗'; cv.href = C.cv || `https://github.com/${C.github}`;
-$('.role.l span').textContent = C.roleLeft; $('.role.r span').textContent = C.roleRight; $('.by h1').textContent = $('.card-name').textContent = C.name;
+$('.role.l span').textContent = C.roleLeft; $('.role.r span').textContent = C.roleRight; $('.by h1').textContent = C.name;
 $$('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', ICON[e.dataset.i]));
 const order = [...GALLERY, 'w-howhy-2', 'w-sispena-2', 'w-jekpin-2', 'w-javaheritagepath-2', 'w-pesantren-2', 'w-griya-2', 'w-trooper-2', 'w-soramask-2', 'w-inventaris-2', 'w-simsurat-2', 'w-jekpin-3', 'w-eastjava-2', 'w-howhy-3', 'w-unitip-2', 'w-unitip-3'];
 $('#collage').innerHTML = `<img class="main" ${set('w-javaheritagepath')} sizes="(max-width:820px) 100vw, 50vw" src="${im('w-javaheritagepath')}" alt="">` + order.filter(x => x !== 'w-javaheritagepath').slice(0, 32).map(n => `<img src="${im(n + '-s')}" alt="" decoding="async">`).join('');
@@ -231,7 +231,7 @@ new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.di
 
 /* ---------- mesin gulir ---------- */
 const hero = $('.hero'), pin = $('.hero-pin'), col = $('#collage'), hs = $$('.hs'), hb = $('.hero-burst'), nav = $('#nav');
-const hz = $('.hz'), track = $('#hzTrack'), hzN = HIGHLIGHTS.length, lan = $('#lanyard'), sheets = $$('.sheet'), ins = sheets.map(s => $('.sheet-in', s)), zoom = $('#zoom'), g9 = $('#grid9'), cell = $('.cell.ph'), cellP = $('p', cell), gal = $('.gal');
+const hz = $('.hz'), track = $('#hzTrack'), hzN = HIGHLIGHTS.length, sheets = $$('.sheet'), ins = sheets.map(s => $('.sheet-in', s)), zoom = $('#zoom'), g9 = $('#grid9'), cell = $('.cell.ph'), cellP = $('p', cell), gal = $('.gal');
 let hzC3 = [], hzMax = 0, H = innerHeight, zs = 1, zx = 0, zy = 0, zp = [0, 0, 1];
 const masc = $('.mascot'), word = $('#word'), bgE = $('.hero-bg'), hzC = $('#hzCount'); let navI = -2;
 function measure() {
@@ -253,7 +253,7 @@ const shades = ins.map((h, i) => { if (i === ins.length - 1) return null; const 
 let P = {}, dirty = true;
 function cache() {
   const y = scrollY, box = e => { const r = e.getBoundingClientRect(); return { y: r.top + y, h: r.height }; };
-  P = { hero: box(hero), hz: box(hz), gal: box(gal), sus: box(sus), about: box($('.about')) };
+  P = { hero: box(hero), hz: box(hz), gal: box(gal), sus: box(sus) };
   P.sheets = sheets.map(s => ({ y: flowTop(s), stick: Math.min(0, H - s.offsetHeight) }));
   const inside = (e, k) => { const r = e.getBoundingClientRect(); return { k, off: r.top - sheets[k].getBoundingClientRect().top, h: r.height }; };
   P.zoom = inside(zoom, 3); P.apps = inside(appsBox, 1); P.webs = inside(websBox, 2);
@@ -262,7 +262,7 @@ function cache() {
   dirty = true;
 }
 const sheetTop = (i, y) => Math.max(P.sheets[i].y - y, P.sheets[i].stick), topOf = (b, y) => sheetTop(b.k, y) + b.off, pr = (top, h) => clamp(-top / Math.max(1, h - H));
-let susL = false, lastT = 0, lastY = scrollY, sy = scrollY, seen = NaN, sway = 0, vel = 0, navOn = null, hzTxt = '', px = 0, py = 0, mx = 0, my = 0;
+let susL = false, lastT = 0, lastY = scrollY, sy = scrollY, seen = NaN, navOn = null, hzTxt = '', px = 0, py = 0, mx = 0, my = 0;
 if (!calm && matchMedia('(pointer:fine)').matches) pin.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / H - .5; }, { passive: true });
 // HP: isi beranda ikut miring mengikuti gerakan tangan (posisi pegang biasa dianggap tegak)
 if (!calm && matchMedia('(pointer:coarse)').matches) { let g0 = null, b0 = 0; addEventListener('deviceorientation', e => { if (e.gamma === null || scrollY > H * 2.5) return; if (g0 === null) { g0 = e.gamma; b0 = e.beta; } g0 += (e.gamma - g0) * .012; b0 += (e.beta - b0) * .012; mx = clamp((e.gamma - g0) / 45, -.5, .5); my = clamp((e.beta - b0) / 45, -.5, .5); }, { passive: true }); }
@@ -271,8 +271,6 @@ function frame(t) {
   lenis?.raf(t); const dt = Math.min(50, t - lastT || 16), y = scrollY, vv = y - lastY; lastT = t; lastY = y;
   // di HP, animasi mengejar posisi jari dengan halus; di laptop Lenis sudah menghaluskan gulirannya
   sy = lenis || calm || Math.abs(y - sy) > H * 2 ? y : sy + (y - sy) * (1 - Math.exp(-dt / 75)); if (Math.abs(y - sy) < .3) sy = y;
-  // kartu nama berayun
-  if (!calm && P.about.y < y + H && P.about.y + P.about.h > y) { const k = dt / 16.7; vel += (clamp(vv, -60, 60) - sway * 1.1) * .035 * k; vel *= Math.pow(.93, k); sway += vel * k; lan.style.transform = `rotate(${(clamp(sway, -14, 14) * .7 + Math.sin(t / 1300) * 1.6 - 2).toFixed(2)}deg)`; }
   // galeri tetap bergerak saat digeser atau ditekan
   const gt = P.gal.y - sy; if (gt < H && gt + P.gal.h > 0) { gScroll = pr(gt, P.gal.h) * (N - 1); ringDraw(dt); }
   // adegan catur punya penghalus sendiri, jadi tetap meluncur sebentar setelah guliran berhenti
