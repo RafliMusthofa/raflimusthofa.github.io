@@ -138,14 +138,24 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 function traveller(box, el, slotSel, onSwap, spin, ay = .5, kecil = .36, tepi = false) {
   let last = NaN;
   let pts = [], cur = -1, jalur = 0; const slots = $$(slotSel, box), path = $('.path path', box);
-  const measure = () => { last = NaN; const b = box.getBoundingClientRect(), k = b.width / box.offsetWidth || 1; const sm = small.matches; jalur = box.offsetWidth - (tepi ? 96 : el.offsetWidth) * kecil / 2 - 2; pts = slots.map(s => { const r = s.getBoundingClientRect(); return { h: s.offsetHeight, x: sm && tepi ? jalur : (r.left + r.width / 2 - b.left) / k, y: (r.top + r.height * ay - b.top) / k, r: parseFloat(getComputedStyle(s).rotate) || 0 }; });
+  const measure = () => { last = NaN; const b = box.getBoundingClientRect(), k = b.width / box.offsetWidth || 1; const sm = small.matches; jalur = box.offsetWidth - (tepi ? 96 : el.offsetWidth) * kecil / 2 - 2; pts = slots.map((s, i) => { const r = s.getBoundingClientRect(); return { h: s.offsetHeight, x: sm && tepi ? (i % 2 ? box.offsetWidth - jalur : jalur) : (r.left + r.width / 2 - b.left) / k, y: (r.top + r.height * ay - b.top) / k, r: parseFloat(getComputedStyle(s).rotate) || 0 }; });
     path.setAttribute('d', pts.map((p, i) => { if (!i) return `M${p.x} ${p.y}`; const q = pts[i - 1], m = (p.y + q.y) / 2; return `C${q.x} ${m} ${p.x} ${m} ${p.x} ${p.y}`; }).join('')); };
-  // HP: benda mengecil ke jalur kanan di samping teks, ikut turun bersama guliran, lalu membesar dan berputar masuk ke proyek berikutnya
+  // HP: benda mengecil ke samping teks (kanan dan kiri bergantian), ikut turun bersama guliran, lalu membesar dan berputar masuk ke proyek berikutnya.
+  // Gulirannya hanya menentukan tujuan; bendanya mengejar dengan peredam, jadi gerakannya mengalir walau jari tersentak.
+  const lembut = v => { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); }, T = {}, S = {}; let hidup = false, wkt = 0;
+  const kejar = now => { const dt = Math.min(50, now - wkt || 16), e = 1 - Math.exp(-dt / 125); wkt = now; let sisa = 0;
+    for (const n of ['x', 'k', 't', 'r', 'm']) { const d = T[n] - S[n]; S[n] += d * e; sisa = Math.max(sisa, Math.abs(d) * (n === 'x' || n === 'r' ? .02 : 4)); }
+    if (sisa < .004) Object.assign(S, T);
+    const i = Math.min(pts.length - 1, Math.floor(S.t)), n = Math.round(S.t); if (n !== cur) onSwap(cur = n);
+    spin(el, S.x, T.y, S.t - i, S.r + clamp((T.x - S.x) * .11, -13, 13), 1 - (1 - kecil) * S.k, S.m);
+    if (sisa < .004) hidup = false; else requestAnimationFrame(kejar); };
   const turun = top => { const c = H * .44 - top; let i = 0; while (i < pts.length - 1 && c >= pts[i + 1].y) i++;
     const p = pts[i], q = pts[i + 1]; let y = p.y, k = 0, t = 0, o = p;
-    if (q && c > p.y) { const a = (c - p.y) / (p.h * .45), b = (q.y - c) / (q.h * .54); y = c; k = smooth(clamp(Math.min(a, b))); if (b < a) o = q; t = smooth(clamp(1 - ((q.y - c) / q.h - .04) / .62)); }
-    const n = t < .5 ? i : i + 1; if (n !== cur) { cur = n; onSwap(n); }
-    spin(el, lerp(o.x, jalur, k), y, t, lerp(o.r, 4, k), 1 - (1 - kecil) * k, i || calm ? 1 : smooth(clamp((H - top - p.y + p.h / 2) / (H * .62)))); };
+    if (q && c > p.y) { const a = (c - p.y) / (p.h * .6), b = (q.y - c) / (q.h * .72); y = c; k = lembut(Math.min(a, b)); if (b < a) o = q; t = smooth(clamp(1 - ((q.y - c) / q.h - .04) / .8)); }
+    const sisi = i % 2 ? box.offsetWidth - jalur : jalur;
+    Object.assign(T, { x: lerp(o.x, sisi, k), y, k, t: i + t, r: lerp(o.r, i % 2 ? -5 : 5, k), m: i || calm ? 1 : smooth(clamp((H - top - p.y + p.h / 2) / (H * .62))) });
+    if (!('x' in S) || Math.abs(T.t - S.t) > 1.3) Object.assign(S, T);
+    if (!hidup) { hidup = true; wkt = 0; requestAnimationFrame(kejar); } };
   const frame = (top, h) => { if (!pts.length || top === last || top + h < -200 || top > H + 200) return; last = top; if (small.matches) return turun(top);
     const v = H * .52 - top; let i = 0; while (i < pts.length - 2 && v > pts[i + 1].y) i++;
     const p = pts[i], q = pts[i + 1], t = smooth(clamp(((v - p.y) / (q.y - p.y) - .22) / .56)), n = t < .5 ? i : i + 1;
