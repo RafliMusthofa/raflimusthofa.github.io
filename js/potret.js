@@ -1,15 +1,15 @@
-/* Panggung foto di About: nama di belakang foto, warna asli "mencair" mengikuti jari/kursor, dan ruang kerja di belakangnya berjalan dari pagi sampai malam mengikuti guliran.
+/* Panggung foto di About: warna asli "mencair" mengikuti jari/kursor, dan ruang kerja di belakangnya berjalan dari pagi sampai malam mengikuti guliran.
    Foto: tools/foto. Ruang kerja (render Blender): tools/ruang. */
 (() => {
 const S = document.querySelector('.potret'); if (!S) return;
 const $ = q => S.querySelector(q), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const W = ['pagi', 'siang', 'senja', 'malam'], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = t => t * t * (3 - 2 * t);
-const ruang = $('.pt-ruang'), sur = $('.pt-surya'), kerja = $('.pt-kerja span'), foto = $('.pt-foto'), mono = foto.querySelector('img'), cv = foto.querySelector('canvas'), cx = cv.getContext('2d'), inp = $('input'), ket = $('.pt-ket'), nama = $('.pt-nama'), fase = [...S.querySelectorAll('.pt-fase b')]; let faseI = -1;
+const ruang = $('.pt-ruang'), sur = $('.pt-surya'), kerja = $('.pt-kerja span'), foto = $('.pt-foto'), mono = foto.querySelector('img'), cv = foto.querySelector('canvas'), cx = cv.getContext('2d'), inp = $('input'), ket = $('.pt-ket'), fase = [...S.querySelectorAll('.pt-fase b')]; let faseI = -1;
 
 /* ---------- cahaya ---------- */
 const K = [[0, 3], [4.6, 3], [6.2, 0], [8, 0], [10.5, 1], [15, 1], [17.4, 2], [18.1, 2], [19.6, 3], [24, 3]], 
-  // foto dan nama ikut kena cahaya: [terang, sepia, putar warna, jenuh] dan warna nama
-  FOTO = [[1, .42, -8, 1.25], [1.1, 0, 0, 1], [.94, .7, -32, 1.4], [.5, .55, 175, 1.15]], NAMA = [[252, 231, 206], [255, 253, 247], [252, 203, 166], [190, 202, 226]], camp = (x, y, w) => x + (y - x) * w;
+  // foto ikut kena cahaya: [terang, sepia, putar warna, jenuh]
+  FOTO = [[1, .42, -8, 1.25], [1.1, 0, 0, 1], [.94, .7, -32, 1.4], [.5, .55, 175, 1.15]], camp = (x, y, w) => x + (y - x) * w;
 // ruang kerja: gambar berdiri untuk HP, melebar untuk laptop
 const tegak = matchMedia('(max-aspect-ratio:4/5)'), lap = W.map(() => { const e = new Image(); e.alt = ''; e.decoding = 'async'; e.style.opacity = 0; ruang.append(e); return e; });
 const muat = k => { const u = `img/k-${tegak.matches ? 'h' : 'd'}-${W[k]}.webp?v=30a`, e = lap[k]; if (e.getAttribute('src') !== u) { e.src = u; e.decode?.().catch(() => {}); } };
@@ -25,7 +25,7 @@ function cahaya(h) {
   W.forEach((_, k) => { const o = k === atas ? (a === b ? 1 : k === b ? w : 1 - w) : k === a || k === b ? 1 : 0; if (o && siap) muat(k); lap[k].style.opacity = o; lap[k].style.visibility = o ? '' : 'hidden'; });
   { const x = FOTO[a], y = FOTO[b], v = x.map((q, i) => camp(q, y[i], w)); if (a !== b) { const besar = Math.abs(x[2] - y[2]) > 90; if (besar) { v[2] = w < .5 ? x[2] : y[2]; v[1] = camp(w < .5 ? x[1] : 0, w < .5 ? 0 : y[1], w < .5 ? w * 2 : w * 2 - 1); } }
     mono.style.filter = `sepia(${v[1].toFixed(3)}) hue-rotate(${v[2].toFixed(1)}deg) saturate(${v[3].toFixed(3)}) brightness(${v[0].toFixed(3)})`;
-    nama.style.color = `rgb(${NAMA[a].map((q, i) => Math.round(camp(q, NAMA[b][i], w))).join()})`; }
+  }
   { const t = clamp((h - 5.2) / 13.8), tinggi = Math.sin(Math.PI * t); sur.style.opacity = (clamp(Math.min(t, 1 - t) * 9) * (1 - .45 * tinggi)).toFixed(3); sur.style.setProperty('--sw', `255 ${Math.round(150 + 95 * tinggi)} ${Math.round(70 + 155 * tinggi)}`); sur.style.transform = `translate(${(4 + 92 * t).toFixed(2)}cqw,${(46 - 40 * tinggi).toFixed(2)}cqh)`; }
   inp.style.setProperty('--v', h / 24); inp.setAttribute('aria-valuetext', 'pukul ' + jam(h));
   ket.textContent = jam(h);
