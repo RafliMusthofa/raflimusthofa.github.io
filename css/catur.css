@@ -134,3 +134,8 @@ mark{background:none;color:#fffaf0;padding:0;margin:0}.big,.split,.web h3,.more 
 .app .shots{align-self:flex-start;margin-top:64px}.app:nth-of-type(even) .shots{align-self:flex-end}.shots img{width:18.4vw}.app:last-of-type .shots{align-self:center!important}.glow{display:block;width:560px;height:560px;margin:-280px;opacity:.26}.trav.st{height:96px;margin:-62px 0 0 -48px}}
 @media(max-width:820px) and (prefers-reduced-motion:reduce){.app .txt,.web .txt{padding:0!important}.glow{display:none}}
 .ik-sword .app-ic svg,.ik-sword .app-ic path{stroke:#e9e3d7;fill:none}@media(max-width:820px){.shots b{white-space:nowrap;font-size:min(12.5px,3.1vw)}}
+/* rel HP berjalan: di laptop tidak berpengaruh */
+.rel,.lekat{display:contents}
+@media(max-width:820px){.rel{display:block;position:absolute!important;left:0;right:0;z-index:3;pointer-events:none}.rel.blk{z-index:-2}.lekat{display:block;position:sticky;height:0}
+.glow{transition:none;will-change:transform,opacity}.trav.st{will-change:transform}}
+@media(max-width:820px) and (prefers-reduced-motion:reduce){.rel{display:none}}

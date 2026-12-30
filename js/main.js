@@ -135,26 +135,32 @@ const go = (id, now) => { const el = document.getElementById(id); if (!el) retur
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); setMenu(false); const id = a.getAttribute('href').slice(1); go(id); /* alamat sengaja tidak diberi #bagian: dengan # animasi masuk dilewati saat dimuat ulang */ });
 
 /* ---------- benda yang berpindah antar proyek ---------- */
-function traveller(box, el, slotSel, onSwap, spin, ay = .5, kecil = .36, tepi = false) {
+// rel: jalur setinggi bagian ini dengan isi yang menempel di layar (position:sticky). Naik-turunnya diurus browser sendiri, jadi tidak bergetar dan ikut 120 Hz.
+const rel = (e, belakang) => { const j = document.createElement('div'), l = document.createElement('div'); j.className = 'rel' + (belakang ? ' blk' : ''); l.className = 'lekat'; e.before(j); j.append(l); l.append(e); return j; };
+function traveller(box, el, slotSel, onSwap, spin, ay = .5, kecil = .36, tepi = false, ikut = []) {
+  const rels = [rel(el), ...ikut.map(e => rel(e, true))];
   let last = NaN;
   let pts = [], cur = -1, jalur = 0; const slots = $$(slotSel, box), path = $('.path path', box);
   const measure = () => { last = NaN; const b = box.getBoundingClientRect(), k = b.width / box.offsetWidth || 1; const sm = small.matches; jalur = box.offsetWidth - (tepi ? 96 : el.offsetWidth) * kecil / 2 - 2; pts = slots.map((s, i) => { const r = s.getBoundingClientRect(); return { h: s.offsetHeight, x: sm && tepi ? (i % 2 ? box.offsetWidth - jalur : jalur) : (r.left + r.width / 2 - b.left) / k, y: (r.top + r.height * ay - b.top) / k, r: parseFloat(getComputedStyle(s).rotate) || 0 }; });
+    if (sm && pts.length) rels.forEach(j => { j.style.top = pts[0].y + 'px'; j.style.height = pts.at(-1).y - pts[0].y + 'px'; j.firstChild.style.top = H * .44 + 'px'; });
     path.setAttribute('d', pts.map((p, i) => { if (!i) return `M${p.x} ${p.y}`; const q = pts[i - 1], m = (p.y + q.y) / 2; return `C${q.x} ${m} ${p.x} ${m} ${p.x} ${p.y}`; }).join('')); };
   // HP: benda mengecil ke samping teks (kanan dan kiri bergantian), ikut turun bersama guliran, lalu membesar dan berputar masuk ke proyek berikutnya.
   // Gulirannya hanya menentukan tujuan; bendanya mengejar dengan peredam, jadi gerakannya mengalir walau jari tersentak.
-  const lembut = v => { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); }, T = {}, S = {}; let hidup = false, wkt = 0;
-  const kejar = now => { const dt = Math.min(50, now - wkt || 16), e = 1 - Math.exp(-dt / 125); wkt = now; let sisa = 0;
-    for (const n of ['x', 'k', 't', 'r', 'm']) { const d = T[n] - S[n]; S[n] += d * e; sisa = Math.max(sisa, Math.abs(d) * (n === 'x' || n === 'r' ? .02 : 4)); }
-    if (sisa < .004) Object.assign(S, T);
-    const i = Math.min(pts.length - 1, Math.floor(S.t)), n = Math.round(S.t); if (n !== cur) onSwap(cur = n);
-    spin(el, S.x, T.y, S.t - i, S.r + clamp((T.x - S.x) * .11, -13, 13), 1 - (1 - kecil) * S.k, S.m);
-    if (sisa < .004) hidup = false; else requestAnimationFrame(kejar); };
+  const lembut = v => { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); }, T = {}, S = {}, V = {}, SF = ['x', 'k', 't', 'r', 'm']; let hidup = false, wkt = 0;
+  // pegas teredam kritis: kecepatannya ikut menyambung, tidak ada awal atau akhir yang mendadak; hasilnya sama di 60 maupun 120 Hz
+  const diam = () => { Object.assign(S, T); for (const n of SF) V[n] = 0; };
+  const kejar = now => { const d = Math.min(50, now - wkt || 8) / 1000, w = 13, e = Math.exp(-w * d); wkt = now; let sisa = 0;
+    for (const n of SF) { const a = S[n] - T[n], j = (V[n] + w * a) * d; V[n] = (V[n] - w * j) * e; S[n] = T[n] + (a + j) * e; sisa = Math.max(sisa, (Math.abs(S[n] - T[n]) + Math.abs(V[n]) * .05) * (n === 'x' || n === 'r' ? .02 : 4)); }
+    if (sisa < .003) diam();
+    const i = clamp(Math.floor(S.t), 0, pts.length - 1), n = clamp(Math.round(S.t), 0, pts.length - 1); if (n !== cur) onSwap(cur = n);
+    spin(el, S.x, 0, clamp(S.t - i), S.r + clamp(-V.x * .012, -11, 11), 1 - (1 - kecil) * S.k, S.m);
+    if (sisa < .003) hidup = false; else requestAnimationFrame(kejar); };
   const turun = top => { const c = H * .44 - top; let i = 0; while (i < pts.length - 1 && c >= pts[i + 1].y) i++;
-    const p = pts[i], q = pts[i + 1]; let y = p.y, k = 0, t = 0, o = p;
-    if (q && c > p.y) { const a = (c - p.y) / (p.h * .6), b = (q.y - c) / (q.h * .72); y = c; k = lembut(Math.min(a, b)); if (b < a) o = q; t = smooth(clamp(1 - ((q.y - c) / q.h - .04) / .8)); }
+    const p = pts[i], q = pts[i + 1]; let k = 0, t = 0, o = p;
+    if (q && c > p.y) { const a = (c - p.y) / (p.h * .6), b = (q.y - c) / (q.h * .72); k = lembut(Math.min(a, b)); if (b < a) o = q; t = smooth(clamp(1 - ((q.y - c) / q.h - .04) / .8)); }
     const sisi = i % 2 ? box.offsetWidth - jalur : jalur;
-    Object.assign(T, { x: lerp(o.x, sisi, k), y, k, t: i + t, r: lerp(o.r, i % 2 ? -5 : 5, k), m: i || calm ? 1 : smooth(clamp((H - top - p.y + p.h / 2) / (H * .62))) });
-    if (!('x' in S) || Math.abs(T.t - S.t) > 1.3) Object.assign(S, T);
+    Object.assign(T, { x: lerp(o.x, sisi, k), k, t: i + t, r: lerp(o.r, i % 2 ? -5 : 5, k), m: i || calm ? 1 : smooth(clamp((H - top - p.y + p.h / 2) / (H * .62))) });
+    if (!('x' in S) || Math.abs(T.t - S.t) > 1.3) diam();
     if (!hidup) { hidup = true; wkt = 0; requestAnimationFrame(kejar); } };
   const frame = (top, h) => { if (!pts.length || top === last || top + h < -200 || top > H + 200) return; last = top; if (small.matches) return turun(top);
     const v = H * .52 - top; let i = 0; while (i < pts.length - 2 && v > pts[i + 1].y) i++;
@@ -166,7 +172,9 @@ function traveller(box, el, slotSel, onSwap, spin, ay = .5, kecil = .36, tepi = 
 }
 const appsBox = $('#apps'), ph = $('.trav.ph'), phb = $('.bd', ph), scs = $$('.sc', ph), glow = $('.glow');
 const trA = traveller(appsBox, ph, '.slot', n => { scs.forEach((s, i) => s.classList.toggle('on', i === n)); glow.style.color = APPS[n].color; }, (el, x, y, t, r, s = 1, masuk = 1) => {
-  el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})`; phb.style.transform = `rotateY(${(t < .5 ? t * 180 : (t - 1) * 180) - (1 - masuk) * 70}deg) scale(${(1 - .16 * Math.sin(Math.PI * t)) * (.86 + .14 * masuk)})`; glow.style.transform = `translate(${x}px,${y}px)`; });
+  el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})`; if (small.matches) glow.style.opacity = (.26 * Math.abs(Math.cos(Math.PI * t))).toFixed(3); phb.style.transform = `rotateY(${(t < .5 ? t * 180 : (t - 1) * 180) - (1 - masuk) * 70}deg) scale(${(1 - .16 * Math.sin(Math.PI * t)) * (.86 + .14 * masuk)})`; glow.style.transform = `translate(${x}px,${y}px)`; }, .5, .36, false, [glow]);
+// layar semua aplikasi disiapkan sebelum bagian ini terlihat, supaya tidak tersendat saat HP berputar
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); $$('img', ph).forEach(m => { m.loading = 'eager'; m.decode?.().catch(() => {}); }); } }, { rootMargin: '150% 0px' }).observe(appsBox);
 const websBox = $('#webs'), stk = $('.trav.st'), WS = ['chipS', 'trophy', 'laptop', 'cap', 'rocket'];
 stk.innerHTML = WS.map(s => ICON[s]).join('');
 const trW = traveller(websBox, stk, '.win', n => [...stk.children].forEach((c, i) => c.style.display = i === n % 5 ? '' : 'none'), (el, x, y, t, r, s = 1) => el.style.transform = `translate(${x}px,${y}px) rotate(${Math.sin(Math.PI * t) * 24}deg) scale(${s * (1 + .25 * Math.sin(Math.PI * t))})`, .97, .74, true);
