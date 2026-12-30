@@ -1,31 +1,35 @@
-/* Panggung foto di About: nama di belakang foto, warna asli "mencair" mengikuti jari/kursor, dan cahaya pagi-malam yang mengikuti guliran.
-   Gambar: tools/foto (potong.py, rapikan.py, gunung.py, langit.py, susun.py). */
+/* Panggung foto di About: nama di belakang foto, warna asli "mencair" mengikuti jari/kursor, dan ruang kerja di belakangnya berjalan dari pagi sampai malam mengikuti guliran.
+   Foto: tools/foto. Ruang kerja (render Blender): tools/ruang. */
 (() => {
 const S = document.querySelector('.potret'); if (!S) return;
 const $ = q => S.querySelector(q), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const W = ['pagi', 'siang', 'senja', 'malam'], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = t => t * t * (3 - 2 * t);
-const langit = $('.pt-langit'), darat = $('.pt-darat'), sur = $('.pt-surya'), bul = $('.pt-bulan'), foto = $('.pt-foto'), mono = foto.querySelector('img'), cv = foto.querySelector('canvas'), cx = cv.getContext('2d'), inp = $('input'), ket = $('.pt-ket'), nama = $('.pt-nama'), fase = [...S.querySelectorAll('.pt-fase b')]; let faseI = -1;
+const ruang = $('.pt-ruang'), sur = $('.pt-surya'), kerja = $('.pt-kerja span'), foto = $('.pt-foto'), mono = foto.querySelector('img'), cv = foto.querySelector('canvas'), cx = cv.getContext('2d'), inp = $('input'), ket = $('.pt-ket'), nama = $('.pt-nama'), fase = [...S.querySelectorAll('.pt-fase b')]; let faseI = -1;
 
 /* ---------- cahaya ---------- */
 const K = [[0, 3], [4.6, 3], [6.2, 0], [8, 0], [10.5, 1], [15, 1], [17.4, 2], [18.1, 2], [19.6, 3], [24, 3]], 
   // foto dan nama ikut kena cahaya: [terang, sepia, putar warna, jenuh] dan warna nama
   FOTO = [[1, .42, -8, 1.25], [1.1, 0, 0, 1], [.94, .7, -32, 1.4], [.5, .55, 175, 1.15]], NAMA = [[252, 231, 206], [255, 253, 247], [252, 203, 166], [190, 202, 226]], camp = (x, y, w) => x + (y - x) * w;
-const lap = W.map(n => [langit, darat].map((p, i) => { const e = new Image(); e.alt = ''; e.decoding = 'async'; e.dataset.src = `img/p-${i ? 'g' : 'l'}-${n}.webp?v=29c`; e.style.opacity = 0; p.append(e); return e; }));
-const muat = k => lap[k].forEach(e => { if (!e.src) { e.src = e.dataset.src; e.decode?.().catch(() => {}); } });
+// ruang kerja: gambar berdiri untuk HP, melebar untuk laptop
+const tegak = matchMedia('(max-aspect-ratio:4/5)'), lap = W.map(() => { const e = new Image(); e.alt = ''; e.decoding = 'async'; e.style.opacity = 0; ruang.append(e); return e; });
+const muat = k => { const u = `img/k-${tegak.matches ? 'h' : 'd'}-${W[k]}.webp?v=30a`, e = lap[k]; if (e.getAttribute('src') !== u) { e.src = u; e.decode?.().catch(() => {}); } };
+tegak.addEventListener('change', () => lap.forEach((e, k) => e.src && muat(k)));
+// yang dikerjakan di tiap waktu, diketik satu per satu
+const KERJA = ['git pull', 'npm run dev', 'npm test', 'deploy --prod']; let ketikan = 0;
+const ketik = s => { clearInterval(ketikan); if (calm) { kerja.textContent = s; return; } let n = 0; kerja.textContent = ''; ketikan = setInterval(() => { kerja.textContent = s.slice(0, ++n); if (n >= s.length) clearInterval(ketikan); }, 55); };
 const jam = h => { const m = Math.round(h * 60) % 1440; return `${String(m / 60 | 0).padStart(2, '0')}.${String(m % 60).padStart(2, '0')}`; };
 let siap = false; const sebut = h => h < 4.5 ? 'Malam' : h < 10 ? 'Pagi' : h < 15 ? 'Siang' : h < 18.5 ? 'Sore' : 'Malam';
 function cahaya(h) {
   let i = 0; while (i < K.length - 2 && h > K[i + 1][0]) i++;
   const a = K[i][1], b = K[i + 1][1], w = a === b ? 0 : sm(clamp((h - K[i][0]) / (K[i + 1][0] - K[i][0]))), atas = Math.max(a, b);
-  W.forEach((_, k) => { const o = k === atas ? (a === b ? 1 : k === b ? w : 1 - w) : k === a || k === b ? 1 : 0; if (o && siap) muat(k); lap[k].forEach(e => { e.style.opacity = o; e.style.visibility = o ? '' : 'hidden'; }); });
+  W.forEach((_, k) => { const o = k === atas ? (a === b ? 1 : k === b ? w : 1 - w) : k === a || k === b ? 1 : 0; if (o && siap) muat(k); lap[k].style.opacity = o; lap[k].style.visibility = o ? '' : 'hidden'; });
   { const x = FOTO[a], y = FOTO[b], v = x.map((q, i) => camp(q, y[i], w)); if (a !== b) { const besar = Math.abs(x[2] - y[2]) > 90; if (besar) { v[2] = w < .5 ? x[2] : y[2]; v[1] = camp(w < .5 ? x[1] : 0, w < .5 ? 0 : y[1], w < .5 ? w * 2 : w * 2 - 1); } }
     mono.style.filter = `sepia(${v[1].toFixed(3)}) hue-rotate(${v[2].toFixed(1)}deg) saturate(${v[3].toFixed(3)}) brightness(${v[0].toFixed(3)})`;
     nama.style.color = `rgb(${NAMA[a].map((q, i) => Math.round(camp(q, NAMA[b][i], w))).join()})`; }
-  const s = (h - 5.2) / 13.4, m = ((h + 24 - 18.4) % 24) / 10.8, letak = (e, t) => { const o = clamp(Math.min(t, 1 - t) * 14); e.style.opacity = o; e.style.transform = `translate(${(8 + 84 * clamp(t)).toFixed(2)}cqw,${(56 - 46 * Math.sin(Math.PI * clamp(t))).toFixed(2)}cqh)`; };
-  letak(sur, s); letak(bul, m);
+  { const t = clamp((h - 5.2) / 13.8), tinggi = Math.sin(Math.PI * t); sur.style.opacity = (clamp(Math.min(t, 1 - t) * 9) * (1 - .45 * tinggi)).toFixed(3); sur.style.setProperty('--sw', `255 ${Math.round(150 + 95 * tinggi)} ${Math.round(70 + 155 * tinggi)}`); sur.style.transform = `translate(${(4 + 92 * t).toFixed(2)}cqw,${(46 - 40 * tinggi).toFixed(2)}cqh)`; }
   inp.style.setProperty('--v', h / 24); inp.setAttribute('aria-valuetext', 'pukul ' + jam(h));
   ket.textContent = jam(h);
-  const f = ['Pagi', 'Siang', 'Sore', 'Malam'].indexOf(sebut(h)); if (f !== faseI) { faseI = f; fase.forEach((e, i) => e.className = i === f ? 'on' : i < f ? 'lewat' : ''); }
+  const f = ['Pagi', 'Siang', 'Sore', 'Malam'].indexOf(sebut(h)); if (f !== faseI) { faseI = f; fase.forEach((e, i) => e.className = i === f ? 'on' : i < f ? 'lewat' : ''); ketik(KERJA[f]); }
 }
 /* Waktu mengikuti guliran: pagi di awal panggung, malam di akhir (titik-titiknya di G4). Slider tetap bisa digeser; begitu digulir lagi, waktunya kembali ikut guliran. */
 const G4 = [[0, 6.6], [.13, 7.4], [.27, 11], [.43, 13.5], [.56, 17.2], [.7, 18], [.83, 20.4], [1, 23]], MULAI = G4[0][1]; let kini = MULAI, tuju = MULAI, gerak = false, wkt = 0, gy = scrollY;
