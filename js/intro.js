@@ -30,10 +30,7 @@
       { transform: p + 'translate3d(0px,0px,0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)' }], { duration: ms }); };
   // nama besar: tiap huruf naik dari balik garis, diam, lalu naik keluar saat huruf PORTFOLIO masuk
   const nama = document.createElement('div'); nama.className = 'in-nama';
-  // huruf krom 3D (tools/huruf/buat.sh): satu gambar per kata, dipotong per huruf [kiri, lebar] supaya tiap huruf bisa bergerak sendiri
-  const KATA = [['n-rafli-h-pagi', 2.012, [[.008, .2407], [.2558, .2495], [.5211, .174], [.7144, .1687], [.9094, .0826]]], ['n-musthofa', 4.36, [[.008, .1455], [.1624, .1011], [.2724, .1027], [.3824, .0978], [.4875, .1043], [.6007, .1949], [.8044, .08], [.8772, .1148]]]];
-  nama.innerHTML = KATA.map(([g, r, hh]) => `<p style="aspect-ratio:${r}">${hh.map(([x, l]) => { x -= .003; l += .006; return `<i style="left:${x * 100}%;width:${l * 100}%;background:url(img/${g}.webp?v=30d) ${x / (1 - l) * 100}% 0/${100 / l}% 100%"></i>`; }).join('')}</p>`).join('');
-  KATA.forEach(k => { new Image().src = `img/${k[0]}.webp?v=30d`; });
+  nama.innerHTML = CONFIG.name.split(' ').map(k => `<p>${[...k].map(h => `<i>${h}</i>`).join('')}</p>`).join('');
   const namaH = [...nama.querySelectorAll('i')];
   const namaMasuk = () => { box.append(nama); gerak(nama, [{ opacity: 0 }, { opacity: 1 }], { duration: 350, delay: 150 });
     namaH.forEach((e, i) => gerak(e, [{ transform: 'translateY(115%) rotate(9deg)' }, { transform: 'none' }], { duration: 850, delay: 200 + i * 38, easing: 'cubic-bezier(.16,1,.3,1)' })); };
