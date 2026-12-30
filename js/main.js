@@ -49,7 +49,7 @@ $$('.folder').forEach(s => s.insertAdjacentHTML('afterbegin', `<div class="tabs"
 
 const screen = a => a.screen ? `<div class="fs" style="background:${a.bar}">${img(a.screen, 'full', 'Tampilan aplikasi ' + a.name)}</div>` : a.splash ? `<div class="splash"><img src="img/${a.splash[0]}" alt=""><b>${a.splash[1]}</b><small>${a.splash[2]}</small></div>` : `<div class="isl"><i>Pesan baru · Halo!</i><b>09.41</b>Dynamic Island</div>`;
 const STK = ['laptop', 'rocket', 'chipS', 'trophy', 'cap'];
-$('#apps').innerHTML = APPS.map((a, i) => `<article class="app"><div class="txt"><span class="chip rv">${a.chip}</span><h3 class="rv">${appIcon(a.icon)}${a.name}</h3>
+$('#apps').innerHTML = APPS.map((a, i) => `<article class="app"><div class="txt"><span class="chip rv">${a.chip}</span><h3 class="rv ik-${a.icon}">${appIcon(a.icon)}${a.name}</h3>
 <div class="rv"><div class="lbl">About the project:</div>${a.about.map(p => `<p>${p}</p>`).join('')}<div class="lbl">${a.label}</div><p>${a.text}</p>${chips(a.tags)}</div>
 ${a.apk ? `<a class="apk rv" href="${a.apk}">${ICON.unduh}<span><small>DOWNLOAD APK · ANDROID</small><b>${a.apkInfo} ↓</b></span></a>` : ''}
 <div class="acts rv"><a class="btn" ${ext} href="${a.site || (a.link ? SITE + a.link : gh(a.repo))}">${a.link || a.site ? 'Explore project' : 'Lihat di GitHub'}${ICON.arrow}</a></div></div>
@@ -135,12 +135,18 @@ const go = (id, now) => { const el = document.getElementById(id); if (!el) retur
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); setMenu(false); const id = a.getAttribute('href').slice(1); go(id); /* alamat sengaja tidak diberi #bagian: dengan # animasi masuk dilewati saat dimuat ulang */ });
 
 /* ---------- benda yang berpindah antar proyek ---------- */
-function traveller(box, el, slotSel, onSwap, spin, ay = .5) {
+function traveller(box, el, slotSel, onSwap, spin, ay = .5, kecil = .36, tepi = false) {
   let last = NaN;
-  let pts = [], cur = -1; const slots = $$(slotSel, box), path = $('.path path', box);
-  const measure = () => { last = NaN; const b = box.getBoundingClientRect(), k = b.width / box.offsetWidth || 1; pts = slots.map(s => { const r = s.getBoundingClientRect(); return { x: (r.left + r.width / 2 - b.left) / k, y: (r.top + r.height * ay - b.top) / k, r: parseFloat(getComputedStyle(s).rotate) || 0 }; });
+  let pts = [], cur = -1, jalur = 0; const slots = $$(slotSel, box), path = $('.path path', box);
+  const measure = () => { last = NaN; const b = box.getBoundingClientRect(), k = b.width / box.offsetWidth || 1; const sm = small.matches; jalur = box.offsetWidth - (tepi ? 96 : el.offsetWidth) * kecil / 2 - 2; pts = slots.map(s => { const r = s.getBoundingClientRect(); return { h: s.offsetHeight, x: sm && tepi ? jalur : (r.left + r.width / 2 - b.left) / k, y: (r.top + r.height * ay - b.top) / k, r: parseFloat(getComputedStyle(s).rotate) || 0 }; });
     path.setAttribute('d', pts.map((p, i) => { if (!i) return `M${p.x} ${p.y}`; const q = pts[i - 1], m = (p.y + q.y) / 2; return `C${q.x} ${m} ${p.x} ${m} ${p.x} ${p.y}`; }).join('')); };
-  const frame = (top, h) => { if (small.matches || !pts.length || top === last || top + h < -200 || top > H + 200) return; last = top;
+  // HP: benda mengecil ke jalur kanan di samping teks, ikut turun bersama guliran, lalu membesar dan berputar masuk ke proyek berikutnya
+  const turun = top => { const c = H * .44 - top; let i = 0; while (i < pts.length - 1 && c >= pts[i + 1].y) i++;
+    const p = pts[i], q = pts[i + 1]; let y = p.y, k = 0, t = 0, o = p;
+    if (q && c > p.y) { const a = (c - p.y) / (p.h * .45), b = (q.y - c) / (q.h * .54); y = c; k = smooth(clamp(Math.min(a, b))); if (b < a) o = q; t = smooth(clamp(1 - ((q.y - c) / q.h - .04) / .62)); }
+    const n = t < .5 ? i : i + 1; if (n !== cur) { cur = n; onSwap(n); }
+    spin(el, lerp(o.x, jalur, k), y, t, lerp(o.r, 4, k), 1 - (1 - kecil) * k, i || calm ? 1 : smooth(clamp((H - top - p.y + p.h / 2) / (H * .62)))); };
+  const frame = (top, h) => { if (!pts.length || top === last || top + h < -200 || top > H + 200) return; last = top; if (small.matches) return turun(top);
     const v = H * .52 - top; let i = 0; while (i < pts.length - 2 && v > pts[i + 1].y) i++;
     const p = pts[i], q = pts[i + 1], t = smooth(clamp(((v - p.y) / (q.y - p.y) - .22) / .56)), n = t < .5 ? i : i + 1;
     if (n !== cur) { cur = n; onSwap(n); }
@@ -149,11 +155,11 @@ function traveller(box, el, slotSel, onSwap, spin, ay = .5) {
   return { measure, frame };
 }
 const appsBox = $('#apps'), ph = $('.trav.ph'), phb = $('.bd', ph), scs = $$('.sc', ph), glow = $('.glow');
-const trA = traveller(appsBox, ph, '.slot', n => { scs.forEach((s, i) => s.classList.toggle('on', i === n)); glow.style.color = APPS[n].color; }, (el, x, y, t, r) => {
-  el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg)`; phb.style.transform = `rotateY(${t < .5 ? t * 180 : (t - 1) * 180}deg) scale(${1 - .16 * Math.sin(Math.PI * t)})`; glow.style.transform = `translate(${x}px,${y}px)`; });
+const trA = traveller(appsBox, ph, '.slot', n => { scs.forEach((s, i) => s.classList.toggle('on', i === n)); glow.style.color = APPS[n].color; }, (el, x, y, t, r, s = 1, masuk = 1) => {
+  el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})`; phb.style.transform = `rotateY(${(t < .5 ? t * 180 : (t - 1) * 180) - (1 - masuk) * 70}deg) scale(${(1 - .16 * Math.sin(Math.PI * t)) * (.86 + .14 * masuk)})`; glow.style.transform = `translate(${x}px,${y}px)`; });
 const websBox = $('#webs'), stk = $('.trav.st'), WS = ['chipS', 'trophy', 'laptop', 'cap', 'rocket'];
 stk.innerHTML = WS.map(s => ICON[s]).join('');
-const trW = traveller(websBox, stk, '.win', n => [...stk.children].forEach((c, i) => c.style.display = i === n % 5 ? '' : 'none'), (el, x, y, t) => el.style.transform = `translate(${x}px,${y}px) rotate(${Math.sin(Math.PI * t) * 24}deg) scale(${1 + .25 * Math.sin(Math.PI * t)})`, .97);
+const trW = traveller(websBox, stk, '.win', n => [...stk.children].forEach((c, i) => c.style.display = i === n % 5 ? '' : 'none'), (el, x, y, t, r, s = 1) => el.style.transform = `translate(${x}px,${y}px) rotate(${Math.sin(Math.PI * t) * 24}deg) scale(${s * (1 + .25 * Math.sin(Math.PI * t))})`, .97, .74, true);
 
 /* ---------- galeri melengkung ---------- */
 const ring = $('#ring'), N = GALLERY.length; ring.innerHTML = GALLERY.map(n => `<figure>${img(n, '', '', '(max-width:820px) 80vw, 31vw')}</figure>`).join('');
@@ -241,11 +247,11 @@ function measure() {
   const cx = cell.offsetLeft - g9.offsetLeft * (cell.offsetParent === g9 ? 0 : 1) + cell.offsetWidth / 2, cy = cell.offsetTop - g9.offsetTop * (cell.offsetParent === g9 ? 0 : 1) + cell.offsetHeight / 2;
   zx = P.offsetWidth / 2 - (g9.offsetLeft - (P.offsetLeft && g9.offsetParent !== P ? P.offsetLeft : 0)) - cx; zy = P.offsetHeight / 2 - (g9.offsetTop - (g9.offsetParent !== P ? P.offsetTop : 0)) - cy; { const pw = cellP.offsetWidth, sw = P.offsetWidth / zs, cut = (cell.offsetWidth - sw) / 2, cutY = (cell.offsetHeight - P.offsetHeight / zs) / 2; zx += cut * zs; zp = [sw * .06 - cellP.offsetLeft, -cutY, Math.min(1, sw * .62 / pw)]; }
   g9.style.transformOrigin = `${cx}px ${cy}px`;
-  if (!small.matches) { const s = $('.slot'); ph.style.width = s.offsetWidth + 'px'; ph.style.height = s.offsetHeight + 'px'; trA.measure(); trW.measure(); }
-  $$('.own').forEach(o => o.style.visibility = small.matches ? '' : 'hidden'); ph.style.display = stk.style.display = small.matches ? 'none' : '';
+  $$('.own').forEach(o => o.style.visibility = small.matches && calm ? '' : 'hidden'); ph.style.display = stk.style.display = small.matches && calm ? 'none' : '';
+  { const s = $('.slot'); ph.style.width = s.offsetWidth + 'px'; ph.style.height = s.offsetHeight + 'px'; trA.measure(); trW.measure(); }
   ringMeasure(); susUkur(); cache();
 }
-const navA = $$('.nav nav a'), owns = $$('.own').map(o => ({ bd: o.firstChild, slot: o.parentElement }));
+const navA = $$('.nav nav a');
 // tirai gelap saat lembar tertutup lembar berikutnya (jauh lebih ringan daripada filter)
 const shades = ins.map((h, i) => { if (i === ins.length - 1) return null; const e = document.createElement('i'); e.className = 'shade'; h.append(e); return e; });
 /* Semua posisi dihitung sekali di sini, jadi saat menggulir browser tidak perlu mengukur ulang halaman. */
@@ -256,7 +262,6 @@ function cache() {
   P.sheets = sheets.map(s => ({ y: flowTop(s), stick: Math.min(0, H - s.offsetHeight) }));
   const inside = (e, k) => { const r = e.getBoundingClientRect(); return { k, off: r.top - sheets[k].getBoundingClientRect().top, h: r.height }; };
   P.zoom = inside(zoom, 3); P.apps = inside(appsBox, 1); P.webs = inside(websBox, 2);
-  owns.forEach(o => o.p = inside(o.slot, 1));
   P.nav = navA.map(a => flowTop(document.getElementById(a.hash.slice(1))));
   dirty = true;
 }
@@ -287,7 +292,6 @@ function frame(t) {
   const ht = P.hz.y - sy; if (first || (ht < H && ht + P.hz.h > 0)) { const p = pr(ht, P.hz.h), txt = `0${1 + Math.round(p * (hzN - 1))} / 0${hzN}`; track.style.transform = `translate3d(${-p * hzMax}px,0,0)`; if (!calm) hzC3.forEach(o => { const c = clamp((o.x - p * hzMax) / innerWidth - .5, -1, 1); o.e.style.transform = `perspective(1100px) translateZ(${(-Math.abs(c) * 150).toFixed(1)}px) rotateY(${(-c * 46).toFixed(2)}deg)`; }); if (txt !== hzTxt) hzC.textContent = hzTxt = txt; }
   shades.forEach((e, i) => { if (!e) return; const nx = sheetTop(i + 1, y), c = clamp((H - nx) / H); if (e._c === c) return; e._c = c; e.style.opacity = (c * .45).toFixed(3); ins[i].style.visibility = nx <= 0 ? 'hidden' : ''; });
   trA.frame(topOf(P.apps, sy), P.apps.h); trW.frame(topOf(P.webs, sy), P.webs.h);
-  if (small.matches && !calm) owns.forEach(o => { const v = topOf(o.p, sy); if (v < H + 100 && v + o.p.h > -100) { const k = smooth(clamp((H - v) / (H * .62))); o.bd.style.transform = `rotateY(${((1 - k) * -70).toFixed(2)}deg) scale(${(.86 + .14 * k).toFixed(4)})`; } });
   const zt = topOf(P.zoom, sy); if (first || (zt < H && zt + P.zoom.h > 0)) { const p = smooth(clamp((pr(zt, P.zoom.h) - .22) / .6)), s = Math.pow(zs, p), m = (s - 1) / (zs - 1); g9.style.willChange = p > 0 && p < 1 ? 'transform' : ''; g9.style.transform = p ? `translate(${zx * m}px,${zy * m}px) scale(${s})` : ''; cellP.style.transform = p ? `translate(${zp[0] * m}px,${zp[1] * m}px) scale(${lerp(1, zp[2], m)})` : ''; }
 }
 // hentikan animasi berulang di bagian yang tidak terlihat
