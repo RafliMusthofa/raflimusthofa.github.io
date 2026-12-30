@@ -91,21 +91,8 @@ const FACTS = [
   ['47', 'DESTINASI WISATA', 'EXPLORE EASTJAVA', '13 kabupaten/kota'],
   ['8', 'PERAN PENGGUNA', 'SIGRIYA', 'Hak akses dicek di server'],
 ];
-const CASES = [
-  { name: 'HOWHY AI', img: 'w-howhy', quote: '“Satu tempat untuk semua rasa penasaranmu.”', text: 'Chat, rangkum dokumen, bantuan coding, suara, hologram, sampai HoWhy Scholar untuk menulis skripsi dan jurnal dengan referensi terverifikasi.', foot: 'Node.js, Express, MySQL · Gemini, Claude, ChatGPT & OpenRouter', pics: ['w-howhy-2', 'w-howhy-3', 'w-howhy-4'] },
-  { name: 'EXPLORE EASTJAVA', img: 'w-eastjava', quote: '“Dari Bromo sampai Gili Labak, tinggal pilih paket.”', text: 'Open trip atau private trip dengan harga bertingkat, unggah bukti transfer, e-voucher, ulasan, sampai laporan pendapatan untuk admin.', foot: 'Laravel 12, MySQL, Tailwind · UAS Pemrograman Web Lanjut', pics: ['w-eastjava-2', 'w-eastjava-3', 'w-eastjava-4'] },
-  { name: 'JAVA HERITAGE PATH', img: 'w-javaheritagepath', quote: '“Pilih wilayah di peta, lihat paketnya, lalu pesan lewat WhatsApp.”', text: 'Website agen tour dengan peta wilayah interaktif, jadwal paket per hari, dan 133 bahasa. Tulisan, foto, paket, sampai testimoni bisa diganti sendiri lewat panel admin.', foot: 'PHP, SQLite, JavaScript · Dipakai klien di javaheritagepath.com', pics: ['w-javaheritagepath-2', 'w-javaheritagepath-3', 'w-javaheritagepath-4'] },
-];
-
-const SERVICES = [
-  { title: 'WEB & BACKEND', chip: 'Laravel, Node.js & React', icon: 'laptop', about: 'Website yang cepat, responsif, dan rapi di HP maupun laptop, lengkap dengan database dan API-nya.',
-    list: [['Sistem informasi', 'login, peran pengguna, laporan, ekspor data'], ['Toko & kasir', 'keranjang, stok, nota, verifikasi pembayaran'], ['Website profil', 'usaha, institusi, dan wisata'], ['PWA', 'bisa dipasang di HP seperti aplikasi']],
-    grid: ['w-simsurat', 'w-inventaris', 'w-griya', 'w-sispena', 'w-soramask', 'w-kedaighani', 'w-simsurat-2', 'w-inventaris-2', 'w-griya-2'], pics: [['w-inventaris-3', 'Data ruang · Inventaris'], ['w-griya-3', 'Layanan · SIGRIYA'], ['w-simsurat-3', 'Detail surat · SIM-Surat']] },
-  { title: 'WISATA & USAHA', chip: 'Website untuk usaha lokal', icon: 'rocket', about: 'Membantu usaha dan institusi di sekitar Banyuwangi dan Jember supaya mudah ditemukan orang.',
-    list: [['Java Heritage Path', 'agen tour & travel'], ['Trooper', 'wisata jeep Banyuwangi'], ['JekPin', 'layanan jasa serba bisa'], ['PP Hidayatul Mubtadi-in', 'pondok pesantren di Jember']],
-    grid: ['w-javaheritagepath', 'w-trooper', 'w-pesantren', 'w-jekpin', 'w-javaheritagepath-2', 'w-trooper-2', 'w-pesantren-2', 'w-eastjava-2', 'w-jekpin-2'], pics: [['w-javaheritagepath-3', 'Java Heritage Path'], ['w-pesantren-3', 'PP Hidayatul Mubtadi-in'], ['w-trooper-3', 'Trooper Banyuwangi']] },
-];
-const GALLERY = ['w-howhy', 'w-eastjava-3', 'w-trooper', 'w-soramask', 'w-unitip', 'w-javaheritagepath-4', 'w-sispena', 'w-pesantren', 'w-jekpin', 'w-kedaighani', 'w-eastjava', 'w-griya', 'w-trooper-4', 'w-soramask-3', 'w-inventaris', 'w-javaheritagepath', 'w-pesantren-4', 'w-simsurat', 'w-howhy-4', 'w-unitip-4', 'w-eastjava-4', 'w-soramask-4'];
+// layar website kecil-kecil di belakang halaman awal
+const KOLASE = ['w-howhy', 'w-eastjava-3', 'w-trooper', 'w-soramask', 'w-unitip', 'w-javaheritagepath-4', 'w-sispena', 'w-pesantren', 'w-jekpin', 'w-kedaighani', 'w-eastjava', 'w-griya', 'w-trooper-4', 'w-soramask-3', 'w-inventaris', 'w-javaheritagepath', 'w-pesantren-4', 'w-simsurat', 'w-howhy-4', 'w-unitip-4', 'w-eastjava-4', 'w-soramask-4'];
 
 // ====== CHAT DI HALAMAN AWAL ====== 'me' = pengunjung (kanan), 'r' = Rafli (kiri). img = nama gambar di folder img
 const CHAT = [

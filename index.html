@@ -14,15 +14,15 @@
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/foto.webp" as="image">
-<link rel="stylesheet" href="css/style.css?v=30h">
-<link rel="stylesheet" href="css/catur.css?v=30h">
-<script>try{if(location.hash==='#home'||(location.hash&&performance.getEntriesByType('navigation')[0].type==='reload'))history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro');history.scrollRestoration='manual';var c=document.createElement('script');c.src='js/intro3d.js?v=30h';c.async=true;c.onerror=function(){window.__introGagal=1};document.head.appendChild(c);var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='';l.href=window.__catur='img/catur-'+(innerWidth/innerHeight<.9?'h':'d')+'.mp4';document.head.appendChild(l);window.__introJaga=setTimeout(function(){document.documentElement.classList.remove('intro')},12000)}</script>
+<link rel="stylesheet" href="css/style.css?v=30s">
+<link rel="stylesheet" href="css/catur.css?v=30s">
+<script>try{if(location.hash==='#home'||(location.hash&&performance.getEntriesByType('navigation')[0].type==='reload'))history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro');history.scrollRestoration='manual';var c=document.createElement('script');c.src='js/intro3d.js?v=30s';c.async=true;c.onerror=function(){window.__introGagal=1};document.head.appendChild(c);var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='';l.href=window.__catur='img/catur-'+(innerWidth/innerHeight<.9?'h':'d')+'.mp4';document.head.appendChild(l);window.__introJaga=setTimeout(function(){document.documentElement.classList.remove('intro')},12000)}</script>
 </head>
 <body>
 <div id="intro" aria-hidden="true" data-lenis-prevent><b>RM.</b><span>Ketuk untuk lewati</span></div>
 <header class="nav" id="nav">
   <a class="nav-logo" href="#home"></a>
-  <nav><a href="#about">About</a><a href="#contents">Contents</a><a href="#s1">Works</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#about">About</a><a href="#contents">Contents</a><a href="#s1">Works</a><a href="#contact">Contact</a></nav>
   <a class="nav-cv" target="_blank" rel="noopener"></a>
 </header>
 <button class="fab" id="fab" aria-label="Buka menu" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -82,23 +82,15 @@
     <header class="f-head hweb"><span class="f-obj" data-i="code3d"></span><h2>WEB DEVELOPMENT</h2><span class="lap " aria-hidden="true"><span class="sc"><img src="img/w-eastjava-m.webp" loading="lazy" alt=""></span><span class="bs"></span></span></header>
     <div class="webs" id="webs"></div>
     <div class="more" id="more"><h3>Proyek website <mark>lainnya</mark><span class="curl" data-i="curl"></span></h3><div></div></div></div></section>
-  <section class="sheet folder dark" id="s3" data-n="3"><div class="sheet-in">
-    <header class="f-head center"><h2>FACTS<br>&amp; CASES</h2><span class="f-obj" data-i="cup"></span></header>
-    <p class="factfolio">FACTFOLIO <span data-i="curl"></span></p>
-    <div class="zoom" id="zoom"><div class="zoom-pin"><div class="grid9" id="grid9"></div></div></div>
-    <div class="cases" id="cases"></div></div></section>
-  <section class="sheet folder light" id="s4" data-n="4"><div class="sheet-in">
-    <header class="f-head one"><span class="f-obj" data-i="bag"></span><h2>WHAT I DO</h2><i></i></header>
-    <div class="services" id="services"></div></div></section>
+  <section class="sheet folder dark angka" id="angka"><div class="sheet-in">
+    <div class="zoom" id="zoom"><div class="zoom-pin"><div class="grid9" id="grid9"></div>
+      <section class="tutup" id="penutup" aria-label="Penutup">
+        <p class="sr">Semua berawal dari satu baris kode. Baris berikutnya, cerita kamu.</p>
+        <canvas aria-hidden="true"></canvas>
+        <div class="tt-rel"><span class="tt-ket">Geser untuk menjalankan</span><button class="tt-knop" role="slider" aria-label="Geser untuk mengubah kode menjadi kalimat" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button></div>
+      </section>
+    </div></div></div></section>
 </div>
-
-<div class="band" data-band="Gallery"></div>
-<section class="gal" id="gallery"><div class="gal-pin">
-  <div class="gal-head"><h2 class="big">Moments <mark>Gallery</mark><span class="curl" data-i="curl"></span></h2><p>Potongan layar dari website dan aplikasi yang pernah saya buat. Geser atau tekan panah untuk melihat semuanya.</p></div>
-  <div class="ring" id="ring"></div>
-  <div class="gal-cap"><div><h3 id="galT"></h3><p id="galD"></p></div><a id="galL" class="go" target="_blank" rel="noopener">Buka website ↗</a></div>
-  <div class="gal-foot"><span id="galCount"></span><i><b id="galBar"></b></i><button id="gPrev" aria-label="Sebelumnya">←</button><button id="gNext" aria-label="Berikutnya">→</button></div>
-</div></section>
 
 <div class="band" data-band="Thank You"></div>
 <section class="thanks" id="contact">
@@ -112,11 +104,11 @@
 </section>
 </main>
 <footer class="foot"><div class="foot-in">
-  <div><h4>Navigasi</h4><a href="#about">About</a><a href="#s1">Mobile Apps</a><a href="#s2">Web Development</a><a href="#s3">Facts &amp; Cases</a><a href="#s4">What I Do</a><a href="#gallery">Gallery</a></div>
+  <div><h4>Navigasi</h4><a href="#about">About</a><a href="#s1">Mobile Apps</a><a href="#s2">Web Development</a></div>
   <div id="fContact"><h4>Kontak</h4></div>
   <div><h4>Lokasi</h4><p id="fCity"></p><p id="clock"></p></div></div>
   <div class="foot-end"><span id="fCopy"></span><a href="#home">Kembali ke atas ↑</a></div>
 </footer>
-<script src="js/letters.js?v=30h"></script><script src="js/data.js?v=30h"></script><script src="js/icons.js?v=30h"></script>
-<script src="js/lenis.min.js?v=30h"></script><script src="js/main.js?v=30h"></script><script src="js/potret.js?v=30h"></script><script src="js/intro.js?v=30h"></script>
+<script src="js/letters.js?v=30s"></script><script src="js/data.js?v=30s"></script><script src="js/icons.js?v=30s"></script>
+<script src="js/lenis.min.js?v=30s"></script><script src="js/main.js?v=30s"></script><script src="js/potret.js?v=30s"></script><script src="js/tutup.js?v=30s"></script><script src="js/intro.js?v=30s"></script>
 </body></html>

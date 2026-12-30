@@ -14,7 +14,7 @@ $('.nav-logo').textContent = C.initials;
 const cv = $('.nav-cv'); cv.textContent = C.cv ? 'CV ↓' : 'GitHub ↗'; cv.href = C.cv || `https://github.com/${C.github}`;
 $('.role.l span').textContent = C.roleLeft; $('.role.r span').textContent = C.roleRight; $('.by h1').textContent = C.name;
 $$('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', ICON[e.dataset.i]));
-const order = [...GALLERY, 'w-howhy-2', 'w-sispena-2', 'w-jekpin-2', 'w-javaheritagepath-2', 'w-pesantren-2', 'w-griya-2', 'w-trooper-2', 'w-soramask-2', 'w-inventaris-2', 'w-simsurat-2', 'w-jekpin-3', 'w-eastjava-2', 'w-howhy-3', 'w-unitip-2', 'w-unitip-3'];
+const order = [...KOLASE, 'w-howhy-2', 'w-sispena-2', 'w-jekpin-2', 'w-javaheritagepath-2', 'w-pesantren-2', 'w-griya-2', 'w-trooper-2', 'w-soramask-2', 'w-inventaris-2', 'w-simsurat-2', 'w-jekpin-3', 'w-eastjava-2', 'w-howhy-3', 'w-unitip-2', 'w-unitip-3'];
 $('#collage').innerHTML = `<img class="main" ${set('w-javaheritagepath')} sizes="(max-width:820px) 100vw, 50vw" src="${im('w-javaheritagepath')}" alt="">` + order.filter(x => x !== 'w-javaheritagepath').slice(0, 32).map(n => `<img src="${im(n + '-s')}" alt="" decoding="async">`).join('');
 
 function letters(paths, vb, cls, bar) {
@@ -43,9 +43,9 @@ $('#aboutBody').innerHTML = `<div><h2 class="split">Meet the <mark>Developer</ma
 <div class="t rv"><h3>STACK</h3><div class="soft">${C.software.map(s => `<span>${s}</span>`).join('')}</div></div>
 <div class="t rv"><div class="conn"><i class="clover"></i><h3>LET'S CONNECT!</h3><a class="dia" href="mailto:${C.email}">${C.email}</a><a class="dia" ${ext} href="https://instagram.com/${C.ig}">${C.ig}</a><a class="dia" ${ext} href="https://github.com/${C.github}">${C.github}</a></div></div>`;
 
-const FD = [['Mobile Apps', 'Java · Flutter · PWA', 'phone3d', ['a-finora', 'a-draftpick', 'a-patungan']], ['Web Development', 'Live Websites', 'code3d', ['w-howhy', 'w-soramask', 'w-eastjava']], ['Facts & Cases', 'Angka & Studi Kasus', 'cup', ['w-howhy-2', 'w-eastjava-3', 'w-griya']], ['What I Do', 'Web · Wisata · Usaha', 'bag', ['w-simsurat', 'w-trooper', 'w-javaheritagepath']]];
+const FD = [['Mobile Apps', 'Java · Flutter · PWA', 'phone3d', ['a-finora', 'a-draftpick', 'a-patungan']], ['Web Development', 'Live Websites', 'code3d', ['w-howhy', 'w-soramask', 'w-eastjava']]];
 $('#folders').innerHTML = FD.map((f, i) => `<a class="fd rv" style="--d:${i * .1}s" href="#s${i + 1}"><div class="bx" style="--n:${i}">${f[3].map(n => img(n, n[0] === 'w' ? 'pp w' : 'pp')).join('')}<div class="fr">0${i + 1}</div><span class="ob">${ICON[f[2]]}</span></div><h3>${f[0]}</h3><p>${f[1]}</p></a>`).join('');
-$$('.folder').forEach(s => s.insertAdjacentHTML('afterbegin', `<div class="tabs">${[1, 2, 3, 4].map(n => `<a href="#s${n}" class="${n == s.dataset.n ? 'me' : ''}" aria-label="${FD[n - 1][0]}">0${n}</a>`).join('')}</div>`));
+$$('.folder[data-n]').forEach(s => s.insertAdjacentHTML('afterbegin', `<div class="tabs">${[1, 2].map(n => `<a href="#s${n}" class="${n == s.dataset.n ? 'me' : ''}" aria-label="${FD[n - 1][0]}">0${n}</a>`).join('')}</div>`));
 
 const screen = a => a.screen ? `<div class="fs" style="background:${a.bar}">${img(a.screen, 'full', 'Tampilan aplikasi ' + a.name)}</div>` : a.splash ? `<div class="splash"><img src="img/${a.splash[0]}" alt=""><b>${a.splash[1]}</b><small>${a.splash[2]}</small></div>` : `<div class="isl"><i>Pesan baru · Halo!</i><b>09.41</b>Dynamic Island</div>`;
 const STK = ['laptop', 'rocket', 'chipS', 'trophy', 'cap'];
@@ -61,9 +61,7 @@ $('#webs').innerHTML = WEBS.map(w => `<article class="web"><div class="win"><div
 <div class="txt"><h3>${w.a} <mark>${w.b}</mark></h3><p>${w.desc}</p><div class="lbl">Built with</div>${chips(w.tags)}<div class="acts"><a class="btn" ${ext} href="${w.link}">Explore project${ICON.arrow}</a></div></div></article>`).join('') + `<svg class="path"><path/></svg><div class="trav st"></div>`;
 $('#more>div').innerHTML = WEBS_MORE.map(m => `<a class="dia" ${ext} href="${m[2]}"><b>${m[0]}</b><small>${m[1]}</small></a>`).join('');
 
-$('#grid9').innerHTML = FACTS.map((f, i) => `<div class="cell ${[0, 1, 3, 4].includes(i) ? 'd' : ''}">${f[0] === '*' ? `<div class="raja">${ICON.laptop}</div>` : `<b>${f[0]}</b><strong>${f[1]}</strong><span>${f[2]}</span>${f[3] ? `<small>${f[3]}</small>` : ''}`}</div>`).join('') + `<div class="cell ph"><picture><source media="(max-width:820px)" srcset="img/m-eastjava.webp"><img src="${im('w-eastjava')}" alt="Tampilan Explore EastJava"></picture><p><em>LARAVEL · NODE.JS · PHP</em>STUDI KASUS ↓</p></div>`;
-$('#cases').innerHTML = CASES.map(c => `<article class="case"><div class="cv">${img(c.img, '', 'Tampilan ' + c.name, '92vw')}<h3 class="rv">${c.name}</h3><p class="q rv">${c.quote}</p><div class="lbl">About the project:</div><p class="rv">${c.text}</p></div><p class="ft">${c.foot}</p><div class="trio">${c.pics.map(p => img(p, 'rv')).join('')}</div></article>`).join('');
-$('#services').innerHTML = SERVICES.map(s => `<article class="srv"><div class="top"><div><h3 class="rv">${s.title} <span>${ICON[s.icon]}</span></h3>${chips([s.chip])}<div class="rv"><div class="lbl">About:</div><p>${s.about}</p><div class="lbl">Highlights</div><ul>${s.list.map(l => `<li>• <b>${l[0]}</b> — ${l[1]}</li>`).join('')}</ul></div></div><div class="g">${s.grid.map((g, i) => `<div class="rv" style="--d:${i * .06}s">${img(g)}</div>`).join('')}</div></div><div class="tri">${s.pics.map(p => `<figure class="rv">${img(p[0], '', p[1])}<figcaption>${p[1]}</figcaption></figure>`).join('')}</div></article>`).join('');
+$('#grid9').innerHTML = FACTS.map((f, i) => `<div class="cell ${[0, 1, 3, 4].includes(i) ? 'd' : ''}">${f[0] === '*' ? `<div class="raja">${ICON.laptop}</div>` : `<b>${f[0]}</b><strong>${f[1]}</strong><span>${f[2]}</span>${f[3] ? `<small>${f[3]}</small>` : ''}`}</div>`).join('') + `<div class="cell ph"><canvas aria-hidden="true"></canvas><p><em>SATU LAGI</em>BARIS <br>TERAKHIR ↓</p></div>`;
 
 $('.ig').href = `https://instagram.com/${C.ig}`; $('.connect').href = $('#chat').href = `mailto:${C.email}`;
 
@@ -125,7 +123,7 @@ $$('.web').forEach(e => ao.observe(e));
 /* ---------- gulir halus, menu, tautan ---------- */
 const lenis = !calm && matchMedia('(pointer:fine)').matches && window.Lenis ? new Lenis({ lerp: .085 }) : null;
 const menu = $('#menu'), fab = $('#fab');
-$('nav', menu).innerHTML = [['Home', 'home'], ['About', 'about'], ['Mobile Apps', 's1'], ['Web Development', 's2'], ['Facts & Cases', 's3'], ['What I Do', 's4'], ['Gallery', 'gallery'], ['Contact', 'contact']].map(([a, b]) => `<a href="#${b}">${a}</a>`).join('');
+$('nav', menu).innerHTML = [['Home', 'home'], ['About', 'about'], ['Mobile Apps', 's1'], ['Web Development', 's2'], ['Contact', 'contact']].map(([a, b]) => `<a href="#${b}">${a}</a>`).join('');
 $('p', menu).textContent = C.email;
 const setMenu = o => { menu.classList.toggle('on', o); menu.inert = !o; fab.setAttribute('aria-expanded', o); fab.setAttribute('aria-label', o ? 'Tutup menu' : 'Buka menu'); o ? lenis?.stop() : lenis?.start(); document.documentElement.style.overflow = o ? 'hidden' : ''; };
 fab.onclick = () => setMenu(!menu.classList.contains('on')); addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
@@ -141,7 +139,7 @@ function traveller(box, el, slotSel, onSwap, spin, ay = .5, kecil = .36, tepi = 
   const rels = [rel(el), ...ikut.map(e => rel(e, true))];
   let last = NaN;
   let pts = [], cur = -1, jalur = 0; const slots = $$(slotSel, box), path = $('.path path', box);
-  const measure = () => { last = NaN; const b = box.getBoundingClientRect(), k = b.width / box.offsetWidth || 1; const sm = small.matches; jalur = box.offsetWidth - (tepi ? 96 : el.offsetWidth) * kecil / 2 - 2; pts = slots.map((s, i) => { const r = s.getBoundingClientRect(); return { h: s.offsetHeight, x: sm && tepi ? (i % 2 ? box.offsetWidth - jalur : jalur) : (r.left + r.width / 2 - b.left) / k, y: (r.top + r.height * ay - b.top) / k, r: parseFloat(getComputedStyle(s).rotate) || 0 }; });
+  const measure = () => { last = NaN; const b = box.getBoundingClientRect(), k = b.width / box.offsetWidth || 1; const sm = small.matches; jalur = box.offsetWidth - (tepi ? 96 : el.offsetWidth) * kecil / 2 - 2; pts = slots.map((s, i) => { const r = s.getBoundingClientRect(); return { h: s.offsetHeight, x: sm && tepi ? jalur : (r.left + r.width / 2 - b.left) / k, y: (r.top + r.height * ay - b.top) / k, r: parseFloat(getComputedStyle(s).rotate) || 0 }; });
     if (sm && pts.length) rels.forEach(j => { j.style.top = pts[0].y + 'px'; j.style.height = pts.at(-1).y - pts[0].y + 'px'; j.firstChild.style.top = H * .44 + 'px'; });
     path.setAttribute('d', pts.map((p, i) => { if (!i) return `M${p.x} ${p.y}`; const q = pts[i - 1], m = (p.y + q.y) / 2; return `C${q.x} ${m} ${p.x} ${m} ${p.x} ${p.y}`; }).join('')); };
   // HP: benda mengecil ke samping teks (kanan dan kiri bergantian), ikut turun bersama guliran, lalu membesar dan berputar masuk ke proyek berikutnya.
@@ -158,8 +156,8 @@ function traveller(box, el, slotSel, onSwap, spin, ay = .5, kecil = .36, tepi = 
   const turun = top => { const c = H * .44 - top; let i = 0; while (i < pts.length - 1 && c >= pts[i + 1].y) i++;
     const p = pts[i], q = pts[i + 1]; let k = 0, t = 0, o = p;
     if (q && c > p.y) { const a = (c - p.y) / (p.h * .6), b = (q.y - c) / (q.h * .72); k = lembut(Math.min(a, b)); if (b < a) o = q; t = smooth(clamp(1 - ((q.y - c) / q.h - .04) / .8)); }
-    const sisi = i % 2 ? box.offsetWidth - jalur : jalur;
-    Object.assign(T, { x: lerp(o.x, sisi, k), k, t: i + t, r: lerp(o.r, i % 2 ? -5 : 5, k), m: i || calm ? 1 : smooth(clamp((H - top - p.y + p.h / 2) / (H * .62))) });
+    const kiri = !tepi && i % 2, sisi = kiri ? box.offsetWidth - jalur : jalur;  // tepi (bagian Web): selalu di kanan, tulisannya rata kiri
+    Object.assign(T, { x: lerp(o.x, sisi, k), k, t: i + t, r: lerp(o.r, kiri ? -5 : 5, k), m: i || calm ? 1 : smooth(clamp((H - top - p.y + p.h / 2) / (H * .62))) });
     if (!('x' in S) || Math.abs(T.t - S.t) > 1.3) diam();
     if (!hidup) { hidup = true; wkt = 0; requestAnimationFrame(kejar); } };
   const frame = (top, h) => { if (!pts.length || top === last || top + h < -200 || top > H + 200) return; last = top; if (small.matches) return turun(top);
@@ -179,37 +177,10 @@ const websBox = $('#webs'), stk = $('.trav.st'), WS = ['chipS', 'trophy', 'lapto
 stk.innerHTML = WS.map(s => ICON[s]).join('');
 const trW = traveller(websBox, stk, '.win', n => [...stk.children].forEach((c, i) => c.style.display = i === n % 5 ? '' : 'none'), (el, x, y, t, r, s = 1) => el.style.transform = `translate(${x}px,${y}px) rotate(${Math.sin(Math.PI * t) * 24}deg) scale(${s * (1 + .25 * Math.sin(Math.PI * t))})`, .97, .74, true);
 
-/* ---------- galeri melengkung ---------- */
-const ring = $('#ring'), N = GALLERY.length; ring.innerHTML = GALLERY.map(n => `<figure>${img(n, '', '', '(max-width:820px) 80vw, 31vw')}</figure>`).join('');
-let gK = -1; const GI = n => { const id = n.replace(/-\d$/, ''), w = WEBS.find(x => x.img === id); if (w) return [w.a + (/^(SIS|Si|Uni)$/.test(w.a) ? '' : ' ') + w.b, w.tags.join(' · '), w.link]; const q = { 'w-trooper': 'Trooper', 'w-jekpin': 'JekPin', 'w-inventaris': 'Inventaris', 'w-pesantren': 'PP Hid' }[id]; return WEBS_MORE.find(x => x[0].startsWith(q)); };
-const figs = $$('figure', ring); let gOff = 0, gCur = 0, gScroll = 0, gW = 0, gR = 0, gLast = NaN; const TH = 17;
-const ringMeasure = () => { gW = small.matches ? Math.min(innerWidth * .8, 440) : Math.min(innerWidth * .31, 560, innerHeight * .72); gR = gW / 2 / Math.tan(TH / 2 * Math.PI / 180); ring.style.setProperty('--w', gW + 'px'); gLast = NaN; };
-// pegas teredam: kartu menempel di jari, ikut kecepatan usapan saat dilepas, lalu berhenti pas di tengah
-let gVel = 0, gStill = 1e3, gPrevS = NaN;
-function ringDraw(dt) {
-  gStill = Math.abs(gScroll - gPrevS) > 1e-4 ? 0 : gStill + dt; gPrevS = gScroll;
-  const raw = gScroll + gOff, target = drag || gStill < 110 ? raw : Math.round(raw), w = drag ? 48 : gStill < 110 ? 16 : 9, s = dt / 1000, x = gCur - target, j = (gVel + w * x) * s, e = Math.exp(-w * s);
-  gVel = (gVel - w * j) * e; gCur = target + (x + j) * e; if (calm || (Math.abs(target - gCur) < .0008 && Math.abs(gVel) < .01)) { gCur = target; gVel = 0; }
-  if (gCur === gLast) return; gLast = gCur; const c = Math.round(gCur);
-  // hanya kartu yang terlihat yang digambar, dan hanya yang berubah yang ditulis: ringan untuk layar 120 Hz
-  const k = ((c % N) + N) % N, lihat = small.matches ? 2.2 : 4.7;
-  figs.forEach((f, i) => { const d = ((i - gCur) % N + N * 1.5) % N - N / 2, on = Math.abs(d) < lihat, z = 20 - Math.round(Math.abs(d));
-    if (on !== f._on) f.style.visibility = (f._on = on) ? '' : 'hidden'; if (!on) return;
-    f.style.transform = `translateZ(${-gR}px) rotateY(${d * TH}deg) translateZ(${gR}px)`; if (z !== f._z) f.style.zIndex = f._z = z; });
-  if (k !== gK) { figs[gK]?.classList.remove('c'); figs[k].classList.add('c'); gK = k; const g = GI(GALLERY[k]); $('#galCount').textContent = `${String(k + 1).padStart(2, '0')} / ${N}`; $('#galBar').style.transform = `scaleX(${(k + 1) / N})`; $('#galT').textContent = g[0]; $('#galD').textContent = g[1]; $('#galL').href = g[2]; } }
-$('#gPrev').onclick = () => gOff = Math.round(gScroll + gOff) - 1 - gScroll; $('#gNext').onclick = () => gOff = Math.round(gScroll + gOff) + 1 - gScroll;
-let drag = null;
-ring.onpointerdown = e => { if (drag || e.button) return; gOff = gCur - gScroll; drag = { id: e.pointerId, x: e.clientX, off: gOff, from: Math.round(gCur), px: e.clientX, pt: e.timeStamp, v: 0 }; ring.setPointerCapture(e.pointerId); };
-ring.onpointermove = e => { if (!drag || e.pointerId !== drag.id) return; gOff = drag.off - (e.clientX - drag.x) / gW; const d = e.timeStamp - drag.pt; if (d > 4) { drag.v = lerp(drag.v, -(e.clientX - drag.px) / gW / d * 1000, .6); drag.px = e.clientX; drag.pt = e.timeStamp; } };
-const drop = e => { if (!drag || e.pointerId !== drag.id) return; const v = e.type === 'pointerup' && e.timeStamp - drag.pt < 90 ? clamp(drag.v, -14, 14) : 0, raw = gScroll + gOff; let to = Math.round(raw + clamp(v * .2, -3, 3)); if (to === drag.from && Math.abs(v) > .6) to += Math.sign(v); if (v) gVel = v; gOff = to - gScroll; drag = null; };
-ring.onpointerup = ring.onpointercancel = drop;
-// gambar disiapkan sebelum galeri terlihat supaya tidak tersendat saat pertama muncul
-new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); $$('img', ring).forEach(m => { m.loading = 'eager'; m.decode?.().catch(() => {}); }); } }, { rootMargin: '150% 0px' }).observe(ring);
-
 /* ---------- bidak tersusun mengikuti guliran (gambar: tools/catur-hd/susun.py) ---------- */
 // Gerakannya memakai pegas dengan batas kecepatan, jadi guliran jari yang tersentak tetap menjadi gerakan yang mengalir.
 // SUSJ = besar gerak antara dua gambar bersebelahan (dibuat oleh rakit.py): waktu dibagi menurut gerak, supaya kecepatannya rata dari awal sampai akhir.
-const SUSJ = { h: [23,30,37,42,45,47,47,47,45,43,41,39,38,38,37,37,66,67,68,68,68,67,66,66,65,65,65,65,64,63,62,61,60,61,60,60,60,59,57,57,57,57,58,59,59,59,59,59,59,58,57,57,58,58,58,58,58,58,59,59,59,58,57,56,56,55,55,55,54,54,55,55,56,56,57,56,57,57,59,59,60,60,59,59,58,58,58,58,57,57,58,58,59,59,60,60,60,60,60,60,60,60,59,59,58,58,58,58,58,58,58,58,58,58,57,57,58,58,58,58,57,57,57,56,57,56,56,56,56,55,54,54,54,54,54,54,54,54,53,53,54,53,53,52,53,52,52,51,51,50,49,48,48,48,47,46,46,46,45,45,44,43,43,42,42,42,41,41,40,40,71,69,66,64,61,58,55,52,49,45,42,38,35], d: [24,32,40,46,52,55,57,58,57,55,53,51,50,49,48,49,49,50,50,50,50,50,50,51,51,50,49,48,48,47,46,46,45,44,44,43,43,43,42,42,42,41,41,41,40,40,40,39,39,39,38,38,37,37,37,36,36,36,35,35,64,64,62,62,60,59,58,57,56,56,56,55,56,56,55,55,55,55,55,56,55,56,55,54,54,53,53,53,52,51,52,53,53,53,53,54,55,54,55,55,55,55,56,56,56,57,56,56,55,54,54,54,55,55,55,55,56,56,56,55,55,55,54,54,53,52,52,51,51,51,52,53,53,53,52,52,52,51,51,50,50,50,49,49,48,48,47,47,46,46,46,46,46,47,46,47,46,46,46,46,45,45,45,45,44,44,44,43,43,43,43,43,43,43,42,43,42,42,42,42,42,42,41,40,40,40,40,39,39,38,37,37,66,64,62,59,57,54,51,48,46,43,40,37,34] };
+const SUSJ = { h: [21,27,32,36,38,39,40,39,38,37,36,34,34,34,34,34,60,62,63,63,63,63,63,63,63,64,65,65,65,65,65,65,64,64,64,65,65,65,64,63,63,62,61,60,59,59,60,59,59,59,58,58,58,57,57,57,58,58,58,59,59,60,59,59,58,58,56,56,55,55,56,56,57,57,57,57,58,58,59,58,58,57,57,57,57,57,57,57,56,57,57,58,58,58,59,59,59,60,59,59,60,59,60,60,59,58,58,58,57,57,58,57,57,56,57,56,56,57,57,57,56,57,56,57,56,56,56,55,55,55,55,55,55,55,55,55,55,55,55,55,56,55,55,55,55,54,54,53,52,51,51,50,50,49,49,48,47,46,46,46,45,45,44,43,43,43,42,41,41,40,72,70,68,65,62,59,56,53,50,46,43,39,35], d: [22,30,36,42,46,49,50,51,49,47,45,44,43,43,43,43,43,44,44,44,44,44,44,45,46,46,45,44,44,43,42,42,41,40,40,40,39,39,39,39,39,38,38,38,38,37,37,36,36,36,36,36,36,35,35,35,35,35,35,35,64,64,63,63,61,59,59,59,58,58,58,57,56,57,56,57,58,58,58,58,58,58,57,57,56,56,56,55,54,53,53,53,54,55,55,55,55,55,55,55,54,55,55,55,56,56,55,55,54,54,54,54,54,54,54,54,56,55,56,56,55,55,54,54,54,54,54,54,53,53,54,54,54,54,54,54,54,53,53,53,52,52,52,52,52,51,51,50,50,50,50,50,50,50,50,49,49,49,49,48,48,48,48,48,47,47,47,46,46,46,46,46,46,45,45,45,45,45,45,45,44,45,44,43,43,42,42,41,40,40,39,38,69,66,64,61,58,56,53,49,47,44,40,37,34] };
 const SUSW = Object.fromEntries(Object.entries(SUSJ).map(([k, g]) => { let n = 0; const w = [0, ...g.map(x => n += x)]; return [k, w.map(x => x / n)]; }));
 const sus = $('.sus'), susC = $('#susun'), susX = susC.getContext('2d', { alpha: false }), susT = $$('.sus-t p'), susB = $('.sus-b b');
 let susD = '', susW = SUSW.h, SN = susW.length, susF = [], susM = [], susBuka = 0, susP = -1, susV = 0, susKunci = '', susN = -1;
@@ -238,7 +209,7 @@ function susMuat() {
   const d = innerWidth / innerHeight < .9 ? 'h' : 'd'; if (susD === d) return; susM.forEach(m => m?.close?.()); susD = d; susW = SUSW[d]; SN = susW.length; susF = []; susM = []; susKunci = '';
   // urutan loncat (0, 16, 32, ... lalu sisanya) supaya gerakan sudah bisa dilihat walau jaringan lambat
   const urut = calm ? [SN - 1] : [16, 8, 4, 2, 1].flatMap((s, q) => [...Array(SN).keys()].filter(i => i % s === 0 && (!q || i % (s * 2))));
-  const ambil = async () => { while (urut.length && susD === d) { const i = urut.shift(); try { const r = await fetch(`img/papan/${d}${String(i).padStart(3, '0')}.webp`); if (!r.ok) continue; const b = await r.blob(); if (susD !== d) return; susF[i] = b;
+  const ambil = async () => { while (urut.length && susD === d) { const i = urut.shift(); try { const r = await fetch(`img/papan2/${d}${String(i).padStart(3, '0')}.webp`); if (!r.ok) continue; const b = await r.blob(); if (susD !== d) return; susF[i] = b;
     if (i % 16 === 0 || calm) { const m = await createImageBitmap(b); if (susD !== d || susM[i]?.width) m.close(); else { susM[i] = m; susGambar(); } } susAtur(); } catch {} } };
   for (let k = 0; k < 6; k++) ambil();
 }
@@ -254,7 +225,7 @@ new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.di
 
 /* ---------- mesin gulir ---------- */
 const hero = $('.hero'), pin = $('.hero-pin'), col = $('#collage'), hs = $$('.hs'), hb = $('.hero-burst'), nav = $('#nav');
-const hz = $('.hz'), track = $('#hzTrack'), hzN = HIGHLIGHTS.length, sheets = $$('.sheet'), ins = sheets.map(s => $('.sheet-in', s)), zoom = $('#zoom'), g9 = $('#grid9'), cell = $('.cell.ph'), cellP = $('p', cell), gal = $('.gal');
+const hz = $('.hz'), track = $('#hzTrack'), hzN = HIGHLIGHTS.length, sheets = $$('.sheet'), ins = sheets.map(s => $('.sheet-in', s)), zoom = $('#zoom'), g9 = $('#grid9'), cell = $('.cell.ph'), cellP = $('p', cell), tutup = $('.tutup'); let tutupB = false;
 let hzC3 = [], hzMax = 0, H = innerHeight, zs = 1, zx = 0, zy = 0, zp = [0, 0, 1];
 const masc = $('.mascot'), word = $('#word'), bgE = $('.hero-bg'), hzC = $('#hzCount'); let navI = -2;
 function measure() {
@@ -267,7 +238,7 @@ function measure() {
   g9.style.transformOrigin = `${cx}px ${cy}px`;
   $$('.own').forEach(o => o.style.visibility = small.matches && calm ? '' : 'hidden'); ph.style.display = stk.style.display = small.matches && calm ? 'none' : '';
   { const s = $('.slot'); ph.style.width = s.offsetWidth + 'px'; ph.style.height = s.offsetHeight + 'px'; trA.measure(); trW.measure(); }
-  ringMeasure(); susUkur(); cache();
+  susUkur(); cache();
 }
 const navA = $$('.nav nav a');
 // tirai gelap saat lembar tertutup lembar berikutnya (jauh lebih ringan daripada filter)
@@ -276,7 +247,7 @@ const shades = ins.map((h, i) => { if (i === ins.length - 1) return null; const 
 let P = {}, dirty = true;
 function cache() {
   const y = scrollY, box = e => { const r = e.getBoundingClientRect(); return { y: r.top + y, h: r.height }; };
-  P = { hero: box(hero), hz: box(hz), gal: box(gal), sus: box(sus) };
+  P = { hero: box(hero), hz: box(hz), sus: box(sus) };
   P.sheets = sheets.map(s => ({ y: flowTop(s), stick: Math.min(0, H - s.offsetHeight) }));
   const inside = (e, k) => { const r = e.getBoundingClientRect(); return { k, off: r.top - sheets[k].getBoundingClientRect().top, h: r.height }; };
   P.zoom = inside(zoom, 3); P.apps = inside(appsBox, 1); P.webs = inside(websBox, 2);
@@ -293,8 +264,6 @@ function frame(t) {
   lenis?.raf(t); const dt = Math.min(50, t - lastT || 16), y = scrollY, vv = y - lastY; lastT = t; lastY = y;
   // di HP, animasi mengejar posisi jari dengan halus; di laptop Lenis sudah menghaluskan gulirannya
   sy = lenis || calm || Math.abs(y - sy) > H * 2 ? y : sy + (y - sy) * (1 - Math.exp(-dt / 75)); if (Math.abs(y - sy) < .3) sy = y;
-  // galeri tetap bergerak saat digeser atau ditekan
-  const gt = P.gal.y - sy; if (gt < H && gt + P.gal.h > 0) { gScroll = pr(gt, P.gal.h) * (N - 1); ringDraw(dt); }
   // adegan catur punya penghalus sendiri, jadi tetap meluncur sebentar setelah guliran berhenti
   const st = P.sus.y - sy; const sl = st < H && st + P.sus.h > 0; if (!calm && (susP < 0 || sl)) susJalan(clamp((pr(st, P.sus.h) - .03) / .9), dt, !susL); susL = sl;
   const inHero = y < P.hero.h, moved = Math.abs(mx - px) + Math.abs(my - py) > .001;
@@ -310,11 +279,13 @@ function frame(t) {
   const ht = P.hz.y - sy; if (first || (ht < H && ht + P.hz.h > 0)) { const p = pr(ht, P.hz.h), txt = `0${1 + Math.round(p * (hzN - 1))} / 0${hzN}`; track.style.transform = `translate3d(${-p * hzMax}px,0,0)`; if (!calm) hzC3.forEach(o => { const c = clamp((o.x - p * hzMax) / innerWidth - .5, -1, 1); o.e.style.transform = `perspective(1100px) translateZ(${(-Math.abs(c) * 150).toFixed(1)}px) rotateY(${(-c * 46).toFixed(2)}deg)`; }); if (txt !== hzTxt) hzC.textContent = hzTxt = txt; }
   shades.forEach((e, i) => { if (!e) return; const nx = sheetTop(i + 1, y), c = clamp((H - nx) / H); if (e._c === c) return; e._c = c; e.style.opacity = (c * .45).toFixed(3); ins[i].style.visibility = nx <= 0 ? 'hidden' : ''; });
   trA.frame(topOf(P.apps, sy), P.apps.h); trW.frame(topOf(P.webs, sy), P.webs.h);
-  const zt = topOf(P.zoom, sy); if (first || (zt < H && zt + P.zoom.h > 0)) { const p = smooth(clamp((pr(zt, P.zoom.h) - .22) / .6)), s = Math.pow(zs, p), m = (s - 1) / (zs - 1); g9.style.willChange = p > 0 && p < 1 ? 'transform' : ''; g9.style.transform = p ? `translate(${zx * m}px,${zy * m}px) scale(${s})` : ''; cellP.style.transform = p ? `translate(${zp[0] * m}px,${zp[1] * m}px) scale(${lerp(1, zp[2], m)})` : ''; }
+  const zt = topOf(P.zoom, sy); if (first || (zt < H && zt + P.zoom.h > 0)) { const p = smooth(clamp((-zt / H - .26) / .72)), bk = p > .94, s = Math.pow(zs, p), m = (s - 1) / (zs - 1); g9.style.willChange = p > 0 && p < 1 ? 'transform' : ''; g9.style.transform = p ? `translate(${zx * m}px,${zy * m}px) scale(${s})` : ''; cellP.style.transform = p ? `translate(${zp[0] * m}px,${zp[1] * m}px) scale(${lerp(1, zp[2], m)})` : ''; cellP.style.opacity = clamp(1 - p * 1.7);
+    // kotak terakhir membesar sampai menjadi penutup (js/tutup.js)
+    if (bk !== tutupB) { tutupB = bk; tutup.classList.toggle('buka', bk); tutup.dispatchEvent(new CustomEvent('buka', { detail: bk })); } }
 }
 // hentikan animasi berulang di bagian yang tidak terlihat
 const off = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '120px 0px' });
-$$('.hero,.band,.about,.folder,.gal,.thanks').forEach(e => off.observe(e));
+$$('.hero,.band,.about,.folder,.thanks').forEach(e => off.observe(e));
 measure(); let rw = innerWidth, rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 120); }).observe(document.body);
 addEventListener('resize', () => { if (innerWidth !== rw || !small.matches) { rw = innerWidth; measure(); } });
 document.fonts?.ready.then(() => { measure(); if (location.hash) go(location.hash.slice(1), true); });
