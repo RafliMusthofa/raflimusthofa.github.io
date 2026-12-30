@@ -1,5 +1,3 @@
-/* font nama (RAFLI MUSTHOFA saja): Italiana, lisensi OFL */
-@font-face{font-family:Italiana;src:url(../fonts/italiana-nama.woff2) format("woff2");font-display:swap}
 /* ====== TEMA CATUR ====== marmer hitam, gading, cahaya studio. Bahan gambar: tools/catur-hd/aset.py */
 :root{--lime:#ece6da;--lime-d:#9b958a;--ink:#efeae0;--blk:#0b0b0b;--paper:#0a0a0a;--card:#131312;--mut:#a5a099;--bd:#ece6da2b;--sh:#0000;--batu:url(../img/marmer.webp);
  --kaca:linear-gradient(155deg,#1e1d1b,#0f0f0e 60%);--jatuh:inset 0 1px 0 #fff6e61f,0 28px 60px -12px #000c;--pelat:linear-gradient(150deg,#ffffff0f,#0000 45%),var(--batu) 30% 40%/620px,#0d0d0d}
@@ -100,9 +98,6 @@ mark{background:none;color:#fffaf0;padding:0;margin:0}.big,.split,.web h3,.more 
 .in-3d{opacity:0}
 
 /* nama di animasi masuk (js/intro.js) */
-.in-nama{position:absolute;left:0;right:0;bottom:0;padding:34vh 5vw calc(100lvh - var(--vh) + 74px);text-align:center;pointer-events:none;color:#f8f1e4;font-family:Italiana,serif;font-weight:400;-webkit-text-stroke:.012em;letter-spacing:.02em;font-size:min(15.6vw,15vh);white-space:nowrap;line-height:1;text-transform:uppercase;background:linear-gradient(transparent,rgba(4,4,4,.62) 45%,rgba(4,4,4,.92))}
-.in-nama p{margin:0;overflow:hidden;padding:.06em .05em 0}.in-nama i{display:inline-block;font-style:normal;will-change:transform}
-@media(min-width:821px){.in-nama{font-size:min(8vw,20vh);padding-bottom:70px}.in-nama p{display:inline-block;margin:0 .14em;vertical-align:top}}
 
 /* galeri: tinggi keterangan tetap (cukup untuk judul 2 baris + teks 2 baris), supaya judul, gambar, dan tombol tidak naik-turun saat berganti project */
 .gal-cap{height:calc(clamp(22px,2.2vw,34px)*1.2 + 34px);align-items:flex-start}
