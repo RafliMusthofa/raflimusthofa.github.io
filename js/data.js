@@ -66,11 +66,9 @@ const APPS = [
 const WEBS = [
   { img: 'w-howhy', a: 'HoWhy', b: 'AI', url: 'howhyai.me', desc: 'Platform AI multi-model dalam satu akun: chat, merangkum dokumen, bantuan coding, sampai ngobrol lewat suara.', tags: ['AI', 'Node.js', 'MySQL'], link: 'https://howhyai.me' },
   { img: 'w-sispena', a: 'SIS', b: 'PENA', url: 'bpppbanyuwangi.com/sispena', desc: 'Sistem informasi sertifikasi profesi kelautan dan perikanan: lacak status dengan NIK, cek sertifikat, dan daftar online.', tags: ['Web App', 'Database', 'Dark Mode'], link: 'https://bpppbanyuwangi.com/sispena/' },
-  { img: 'w-kedaighani', a: 'Kedai', b: 'Ghani', url: 'kedaighani.web.id', desc: 'Kasir untuk warung makan: tekan menu, terima uang, cetak nota. Stok dan laporan tercatat otomatis.', tags: ['POS', 'PWA', 'Inventory'], link: 'https://kedaighani.web.id' },
   { img: 'w-austintrip', a: 'Austin', b: 'Trip', url: 'austintrip.vercel.app', desc: 'Website agen perjalanan di Malang untuk trip ke Bromo, Kawah Ijen, dan Tumpak Sewu: 133 bahasa, formulir pemesanan yang langsung menyusun pesan WhatsApp, dan panel admin.', tags: ['PHP', 'SQLite', 'Multi-language'], link: 'https://austintrip.vercel.app' },
   { img: 'w-unitip', a: 'Uni', b: 'Tip', url: 'unitip.ct.ws', desc: 'Penitipan barang untuk mahasiswa yang mudik, KKN, atau pindah kos, dengan biaya otomatis dan pengambilan lewat kode QR. Dikerjakan bertiga, saya memegang bagian tampilan.', tags: ['Laravel 13', 'MySQL', 'Tailwind', 'QR Code'], link: 'https://unitip.ct.ws' },
   { img: 'w-eastjava', a: 'Explore', b: 'EastJava', url: 'explore-eastjava', desc: 'Website paket wisata alam Jawa Timur dengan 47 destinasi, peta satelit, pemesanan online, dan dashboard admin.', tags: ['Laravel 12', 'MySQL', 'Tailwind'], link: SITE + 'demo/eastjava/', repo: 'explore-eastjava' },
-  { img: 'w-soramask', a: 'SoRa', b: 'Mask', url: 'soramask', desc: 'Toko online masker beras dan kopi dengan kuis jenis kulit, voucher, dan pelacakan pesanan.', tags: ['Laravel 12', 'Chart.js', 'Blade'], link: SITE + 'demo/sora/', repo: 'soramask' },
   { img: 'w-simsurat', a: 'SIM', b: 'Surat', url: 'sim-surat', desc: 'Arsip surat masuk dan keluar dengan peran petugas dan pembaca, lampiran, pencarian, serta filter.', tags: ['Laravel 12', 'SQLite', 'Vite'], link: SITE + 'demo/simsurat/', repo: 'Projek_laravel' },
   { img: 'w-griya', a: 'Si', b: 'Griya', url: 'sigriya', desc: 'Sistem informasi klinik: janji temu, antrean, rekam medis, resep, sampai kasir. Masih terus saya kerjakan.', tags: ['Node.js', 'SQLite', 'RBAC'], link: SITE + 'demo/griya/', repo: 'griya' },
   { img: 'w-javaheritagepath', a: 'Java Heritage', b: 'Path', url: 'javaheritagepath.com', desc: 'Website agen tour dan travel: paket wisata Pulau Jawa, peta wilayah interaktif, 133 bahasa, pemesanan lewat WhatsApp, dan panel admin.', tags: ['PHP', 'SQLite', 'Multi-language'], link: 'https://javaheritagepath.com', repo: 'javaheritagepath' },
@@ -84,7 +82,7 @@ const WEBS_MORE = [
 
 // sel ke-5 = bintang, sel ke-9 = foto yang membesar
 const FACTS = [
-  ['21', 'PROYEK', 'WEB & ANDROID', 'Semuanya bisa dibuka di halaman ini'],
+  ['21', 'PROYEK', 'WEB & ANDROID', 'Sebagian besar bisa dibuka di sini'],
   ['14', 'WEBSITE', 'DARI KASIR SAMPAI KLINIK', ''],
   ['7', 'APLIKASI', 'JAVA, FLUTTER & PWA', ''],
   ['133', 'HERO DIANALISIS', 'DRAFTPICK', 'Enam tingkat rank'],
