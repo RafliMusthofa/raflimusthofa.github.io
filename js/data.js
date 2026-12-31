@@ -11,7 +11,7 @@ const CONFIG = {
   education: [['S1 Teknik Informatika', 'Universitas Muhammadiyah Jember', '2024 - Sekarang']],
   skills: ['Laravel', 'React', 'Node.js', 'PHP', 'Flutter', 'Java', 'Kotlin', 'TypeScript', 'Python', 'MySQL', 'REST API', 'UI/UX'],
   tools: ['Figma', 'VS Code', 'Android Studio', 'Git', 'GitHub', 'Termux', 'Linux'],
-  focus: [['Website & Web App', 'Laravel, PHP, Node.js, React', '13 proyek'],
+  focus: [['Website & Web App', 'Laravel, PHP, Node.js, React', '14 proyek'],
           ['Aplikasi Android', 'Java native, WebView, Flutter', '7 aplikasi'],
           ['Desain UI/UX', 'Dari wireframe sampai prototipe', 'Figma']],
   software: ['PHP', 'JS', 'TS', 'PY', 'JV', 'KT', 'SQL', 'GIT', 'FIG'],
@@ -19,10 +19,11 @@ const CONFIG = {
 
 // kartu yang bergeser ke samping: gambar, keterangan kecil, judul, lebar
 const HIGHLIGHTS = [
-  { mosaic: 1, meta: '2026 · Web & Android', title: '20 proyek yang sudah dibuat' },
+  { mosaic: 1, meta: '2026 · Web & Android', title: '21 proyek yang sudah dibuat' },
   { img: 'w-howhy', meta: 'AI Platform', title: 'HoWhy AI Assistant' },
   { img: 'w-sispena', meta: 'LSP BPPP Banyuwangi', title: 'SISPENA Sertifikasi Profesi' },
   { img: 'w-kedaighani', meta: 'Point of Sale · v3.3.0', title: 'Kasir Kedai Ghani' },
+  { img: 'w-austintrip', meta: 'Travel Agency · Malang', title: 'AustinTrip Wisata Jawa Timur' },
   { img: 'w-unitip', meta: 'Proyek Tim · Laravel', title: 'UniTip Penitipan Mahasiswa' },
   { img: 'w-eastjava', meta: 'UAS Pemrograman Web Lanjut', title: 'Explore EastJava' },
   { img: 'w-soramask', meta: 'Toko Online', title: 'SoRa Mask by Pama' },
@@ -66,6 +67,7 @@ const WEBS = [
   { img: 'w-howhy', a: 'HoWhy', b: 'AI', url: 'howhyai.me', desc: 'Platform AI multi-model dalam satu akun: chat, merangkum dokumen, bantuan coding, sampai ngobrol lewat suara.', tags: ['AI', 'Node.js', 'MySQL'], link: 'https://howhyai.me' },
   { img: 'w-sispena', a: 'SIS', b: 'PENA', url: 'bpppbanyuwangi.com/sispena', desc: 'Sistem informasi sertifikasi profesi kelautan dan perikanan: lacak status dengan NIK, cek sertifikat, dan daftar online.', tags: ['Web App', 'Database', 'Dark Mode'], link: 'https://bpppbanyuwangi.com/sispena/' },
   { img: 'w-kedaighani', a: 'Kedai', b: 'Ghani', url: 'kedaighani.web.id', desc: 'Kasir untuk warung makan: tekan menu, terima uang, cetak nota. Stok dan laporan tercatat otomatis.', tags: ['POS', 'PWA', 'Inventory'], link: 'https://kedaighani.web.id' },
+  { img: 'w-austintrip', a: 'Austin', b: 'Trip', url: 'austintrip.vercel.app', desc: 'Website agen perjalanan di Malang untuk trip ke Bromo, Kawah Ijen, dan Tumpak Sewu: 133 bahasa, formulir pemesanan yang langsung menyusun pesan WhatsApp, dan panel admin.', tags: ['PHP', 'SQLite', 'Multi-language'], link: 'https://austintrip.vercel.app' },
   { img: 'w-unitip', a: 'Uni', b: 'Tip', url: 'unitip.ct.ws', desc: 'Penitipan barang untuk mahasiswa yang mudik, KKN, atau pindah kos, dengan biaya otomatis dan pengambilan lewat kode QR. Dikerjakan bertiga, saya memegang bagian tampilan.', tags: ['Laravel 13', 'MySQL', 'Tailwind', 'QR Code'], link: 'https://unitip.ct.ws' },
   { img: 'w-eastjava', a: 'Explore', b: 'EastJava', url: 'explore-eastjava', desc: 'Website paket wisata alam Jawa Timur dengan 47 destinasi, peta satelit, pemesanan online, dan dashboard admin.', tags: ['Laravel 12', 'MySQL', 'Tailwind'], link: SITE + 'demo/eastjava/', repo: 'explore-eastjava' },
   { img: 'w-soramask', a: 'SoRa', b: 'Mask', url: 'soramask', desc: 'Toko online masker beras dan kopi dengan kuis jenis kulit, voucher, dan pelacakan pesanan.', tags: ['Laravel 12', 'Chart.js', 'Blade'], link: SITE + 'demo/sora/', repo: 'soramask' },
@@ -82,8 +84,8 @@ const WEBS_MORE = [
 
 // sel ke-5 = bintang, sel ke-9 = foto yang membesar
 const FACTS = [
-  ['20', 'PROYEK', 'WEB & ANDROID', 'Semuanya bisa dibuka di halaman ini'],
-  ['13', 'WEBSITE', 'DARI KASIR SAMPAI KLINIK', ''],
+  ['21', 'PROYEK', 'WEB & ANDROID', 'Semuanya bisa dibuka di halaman ini'],
+  ['14', 'WEBSITE', 'DARI KASIR SAMPAI KLINIK', ''],
   ['7', 'APLIKASI', 'JAVA, FLUTTER & PWA', ''],
   ['133', 'HERO DIANALISIS', 'DRAFTPICK', 'Enam tingkat rank'],
   ['*'],
@@ -92,7 +94,7 @@ const FACTS = [
   ['8', 'PERAN PENGGUNA', 'SIGRIYA', 'Hak akses dicek di server'],
 ];
 // layar website kecil-kecil di belakang halaman awal
-const KOLASE = ['w-howhy', 'w-eastjava-3', 'w-trooper', 'w-soramask', 'w-unitip', 'w-javaheritagepath-4', 'w-sispena', 'w-pesantren', 'w-jekpin', 'w-kedaighani', 'w-eastjava', 'w-griya', 'w-trooper-4', 'w-soramask-3', 'w-inventaris', 'w-javaheritagepath', 'w-pesantren-4', 'w-simsurat', 'w-howhy-4', 'w-unitip-4', 'w-eastjava-4', 'w-soramask-4'];
+const KOLASE = ['w-howhy', 'w-eastjava-3', 'w-trooper', 'w-soramask', 'w-austintrip', 'w-unitip', 'w-javaheritagepath-4', 'w-sispena', 'w-pesantren', 'w-jekpin', 'w-kedaighani', 'w-eastjava', 'w-griya', 'w-trooper-4', 'w-soramask-3', 'w-inventaris', 'w-javaheritagepath', 'w-pesantren-4', 'w-simsurat', 'w-howhy-4', 'w-austintrip-2', 'w-unitip-4', 'w-eastjava-4', 'w-soramask-4'];
 
 // ====== CHAT DI HALAMAN AWAL ====== 'me' = pengunjung (kanan), 'r' = Rafli (kiri). img = nama gambar di folder img
 const CHAT = [
