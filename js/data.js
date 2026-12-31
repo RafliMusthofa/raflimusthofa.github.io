@@ -12,7 +12,7 @@ const CONFIG = {
   skills: ['Laravel', 'React', 'Node.js', 'PHP', 'Flutter', 'Java', 'Kotlin', 'TypeScript', 'Python', 'MySQL', 'REST API', 'UI/UX'],
   tools: ['Figma', 'VS Code', 'Android Studio', 'Git', 'GitHub', 'Termux', 'Linux'],
   focus: [['Website & Web App', 'Laravel, PHP, Node.js, React', '14 proyek'],
-          ['Aplikasi Android', 'Java native, WebView, Flutter', '7 aplikasi'],
+          ['Aplikasi Android', 'Java native, WebView, Flutter', '8 aplikasi'],
           ['Desain UI/UX', 'Dari wireframe sampai prototipe', 'Figma']],
   software: ['PHP', 'JS', 'TS', 'PY', 'JV', 'KT', 'SQL', 'GIT', 'FIG'],
 };
@@ -21,7 +21,7 @@ const CONFIG = {
 const MOSAIK = ['w-austintrip', 'w-howhy-2', 'w-eastjava', 'w-javaheritagepath', 'w-unitip', 'w-griya', 'w-eastjava-2', 'w-sispena', 'w-trooper'];
 // kartu yang bergeser ke samping: gambar, keterangan kecil, judul, lebar
 const HIGHLIGHTS = [
-  { mosaic: 1, meta: '2026 · Web & Android', title: '21 proyek yang sudah dibuat' },
+  { mosaic: 1, meta: '2026 · Web & Android', title: '22 proyek yang sudah dibuat' },
   { img: 'w-howhy', meta: 'AI Platform', title: 'HoWhy AI Assistant' },
   { img: 'w-sispena', meta: 'LSP BPPP Banyuwangi', title: 'SISPENA Sertifikasi Profesi' },
   { img: 'w-austintrip', meta: 'Travel Agency · Malang', title: 'AustinTrip Wisata Jawa Timur' },
@@ -57,6 +57,10 @@ const APPS = [
     about: ['Tempat sampah penuh? Pindai QR-nya dan laporan langsung masuk, lengkap dengan foto bukti.', 'Tetap jalan saat offline, datanya terkirim sendiri begitu online lagi.'],
     label: 'Untuk pengelola:', text: 'Dashboard berisi grafik, peta kondisi, dan ekspor CSV.',
     tags: ['React', 'Supabase', 'PWA'], site: 'https://sampah-kampus.vercel.app', repo: 'sampah-kampus' },
+  { name: 'TRIAD AI', chip: 'Ruang Diskusi Tiga AI', icon: 'triad', color: '#6f9bff', screen: 'a-triad', bar: '#0f100f',
+    about: ['Satu masalah dibahas Gemini, ChatGPT, dan Claude: jawaban mereka saling diulas, direvisi, lalu disusun menjadi satu laporan.', 'Tanpa API key. Prompt disalin ke akun AI masing-masing, lalu jawabannya ditempel kembali.'],
+    label: 'Untuk tim:', text: 'Login, tugas bersama, dan catatan siapa mengerjakan apa. Aplikasinya perlu akun tim.',
+    tags: ['React', 'PHP', 'MySQL', 'Capacitor'], apk: 'https://github.com/RafliMusthofa/triad-ai-download/releases/latest/download/TRIAD-AI.apk', apkInfo: 'v1.0.1 · 4 MB', site: 'https://triad-ai.nfy.fyi' },
   { name: 'DYNAMIC ISLAND', chip: 'Android System UI', icon: 'pill', color: '#8b5cf6', island: 1,
     about: ['Pil hitam di sekitar kamera yang melebar saat notifikasi masuk dan bisa ditekan, dibuat untuk Poco F7.', 'Sembunyi otomatis saat bermain game atau menonton video.'],
     label: 'Status:', text: 'APK terbaru dibangun otomatis lewat GitHub Actions.',
@@ -82,9 +86,9 @@ const WEBS = [
 
 // sel ke-5 = bintang, sel ke-9 = foto yang membesar
 const FACTS = [
-  ['21', 'PROYEK', 'WEB & ANDROID', 'Semuanya bisa dibuka di halaman ini'],
+  ['22', 'PROYEK', 'WEB & ANDROID', 'Semuanya bisa dibuka di halaman ini'],
   ['14', 'WEBSITE', 'DARI KASIR SAMPAI KLINIK', ''],
-  ['7', 'APLIKASI', 'JAVA, FLUTTER & PWA', ''],
+  ['8', 'APLIKASI', 'JAVA, FLUTTER & PWA', ''],
   ['133', 'HERO DIANALISIS', 'DRAFTPICK', 'Enam tingkat rank'],
   ['*'],
   ['35+', 'AI TOOLS', 'HOWHY AI', 'Dalam satu akun'],
