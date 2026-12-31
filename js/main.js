@@ -26,7 +26,7 @@ $('#word').innerHTML = letters(LETTERS.desk, '20 20 1570 472', 'desk', 'M440 30H
 $('#ty').innerHTML = letters(LETTERS.ty, '10 10 860 356', '');
 
 $('#hzTrack').insertAdjacentHTML('beforeend', HIGHLIGHTS.map(h => {
-  if (h.mosaic) return `<article class="hz-card mz"><div class="im">${[...Array(5)].map((_, c) => `<div>${[0, 1, 2].map(r => img(order[c * 3 + r])).join('')}</div>`).join('')}</div><small>${h.meta}</small><h3>${h.title}</h3></article>`;
+  if (h.mosaic) return `<article class="hz-card mz"><div class="im">${[0, 1, 2].map(c => `<div>${[0, 1, 2].map(r => img(MOSAIK[c * 3 + r])).join('')}</div>`).join('')}</div><small>${h.meta}</small><h3>${h.title}</h3></article>`;
   const w = { ...WEBS.find(x => x.img === h.img), ...h };
   return `<article class="hz-card"><div class="fr"><div class="bar"><i></i><i></i><i></i><span>${w.url}</span></div><div class="im">${img(w.img, '', w.title, BIG)}</div></div><small>${w.meta}</small><h3>${w.title}</h3><p>${w.desc}</p><div class="tg">${w.tags.map(t => `<span>${t}</span>`).join('')}</div><a class="go" href="${w.link}" target="_blank" rel="noopener">Buka website ↗</a></article>`;
 }).join(''));

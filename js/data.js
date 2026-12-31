@@ -17,16 +17,16 @@ const CONFIG = {
   software: ['PHP', 'JS', 'TS', 'PY', 'JV', 'KT', 'SQL', 'GIT', 'FIG'],
 };
 
+// kumpulan layar di kartu pertama: 3 kolom x 3 gambar, HP hanya memakai 6 yang pertama
+const MOSAIK = ['w-austintrip', 'w-howhy-2', 'w-eastjava', 'w-javaheritagepath', 'w-unitip', 'w-griya', 'w-eastjava-2', 'w-sispena', 'w-trooper'];
 // kartu yang bergeser ke samping: gambar, keterangan kecil, judul, lebar
 const HIGHLIGHTS = [
   { mosaic: 1, meta: '2026 · Web & Android', title: '21 proyek yang sudah dibuat' },
   { img: 'w-howhy', meta: 'AI Platform', title: 'HoWhy AI Assistant' },
   { img: 'w-sispena', meta: 'LSP BPPP Banyuwangi', title: 'SISPENA Sertifikasi Profesi' },
-  { img: 'w-kedaighani', meta: 'Point of Sale · v3.3.0', title: 'Kasir Kedai Ghani' },
   { img: 'w-austintrip', meta: 'Travel Agency · Malang', title: 'AustinTrip Wisata Jawa Timur' },
   { img: 'w-unitip', meta: 'Proyek Tim · Laravel', title: 'UniTip Penitipan Mahasiswa' },
   { img: 'w-eastjava', meta: 'UAS Pemrograman Web Lanjut', title: 'Explore EastJava' },
-  { img: 'w-soramask', meta: 'Toko Online', title: 'SoRa Mask by Pama' },
   { img: 'w-javaheritagepath', meta: 'Tour & Travel', title: 'Java Heritage Path' },
   { img: 'w-pesantren', meta: 'Website Institusi', title: 'PP Hidayatul Mubtadi-in',
     url: 'pphidayatulmubtadiin.com', desc: 'Website resmi pondok pesantren di Jember.', tags: ['Institusi', 'Pesantren'], link: 'https://pphidayatulmubtadiin.com' },
