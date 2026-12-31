@@ -59,7 +59,6 @@ $('#apps').insertAdjacentHTML('beforeend', `<div class="trav ph"><div class="pho
 
 $('#webs').innerHTML = WEBS.map(w => `<article class="web"><div class="win"><div class="bar"><i></i><i></i><i></i><span>${w.url}</span></div><div class="v">${img(w.img, '', 'Tampilan ' + w.a + ' ' + w.b, BIG)}</div>${'<u></u>'.repeat(8)}</div>
 <div class="txt"><h3>${w.a} <mark>${w.b}</mark></h3><p>${w.desc}</p><div class="lbl">Built with</div>${chips(w.tags)}<div class="acts"><a class="btn" ${ext} href="${w.link}">Explore project${ICON.arrow}</a></div></div></article>`).join('') + `<svg class="path"><path/></svg><div class="trav st"></div>`;
-$('#more>div').innerHTML = WEBS_MORE.map(m => `<a class="dia" ${ext} href="${m[2]}"><b>${m[0]}</b><small>${m[1]}</small></a>`).join('');
 
 $('#grid9').innerHTML = FACTS.map((f, i) => `<div class="cell ${[0, 1, 3, 4].includes(i) ? 'd' : ''}">${f[0] === '*' ? `<div class="raja">${ICON.laptop}</div>` : `<b>${f[0]}</b><strong>${f[1]}</strong><span>${f[2]}</span>${f[3] ? `<small>${f[3]}</small>` : ''}`}</div>`).join('') + `<div class="cell ph"><canvas aria-hidden="true"></canvas><p><em>SATU LAGI</em>BARIS <br>TERAKHIR ↓</p></div>`;
 
